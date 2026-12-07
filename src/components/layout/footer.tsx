@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { AGENTIKALogo } from "@/components/branding/agentika-logo"
 
 export function Footer() {
   return (
@@ -6,8 +7,8 @@ export function Footer() {
       <div className="container px-4 pb-24 pt-12 md:px-6 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2">
-            <Link href="/" className="inline-flex">
-              <span className="text-2xl font-bold gradient-text">AGENTIKA</span>
+            <Link href="/" className="inline-flex" aria-label="Agentika, kembali ke beranda">
+              <AGENTIKALogo size="lg" />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
               Platform AI untuk UMKM Indonesia. Tools AI, tutorial otomatisasi, dan strategi side hustle.
@@ -28,7 +29,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold mb-4">Community</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="https://x.com/Agentika_ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary">Twitter / X</Link></li>
-              <li><Link href="https://github.com/veragent/Agentika" target="_blank" rel="noopener noreferrer" className="hover:text-primary">GitHub</Link></li>
+              <li><Link href="https://github.com/Agentika-IDN/Agentika" target="_blank" rel="noopener noreferrer" className="hover:text-primary">GitHub</Link></li>
             </ul>
           </div>
         </div>

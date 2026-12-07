@@ -1,0 +1,7 @@
+<svg width="512" height="512" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Agentika Spark A</title>
+  <!-- Mark transparan. Amber #FD9F07, aksen Electric Blue #405EFB. -->
+  <path d="M12 39L24 10L36 39" stroke="#FD9F07" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M24 25Q24 30 29 30Q24 30 24 35Q24 30 19 30Q24 30 24 25Z" fill="#FD9F07" />
+  <circle cx="37" cy="11" r="2.75" fill="#405EFB" />
+</svg>
