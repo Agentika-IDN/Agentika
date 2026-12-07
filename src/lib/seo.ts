@@ -2,9 +2,10 @@ import type { Metadata } from "next"
 import { BRAND } from "@/lib/brand"
 import { env } from "@/lib/env"
 
-const APP_URL = env.NEXT_PUBLIC_APP_URL ?? "https://agentika.my.id"
+const APP_URL = env.NEXT_PUBLIC_APP_URL ?? "https://www.agentika.web.id"
 const SITE_NAME = BRAND.name
 const DEFAULT_DESCRIPTION = "Platform AI untuk UMKM Indonesia. Tools AI, tutorial otomatisasi, dan strategi side hustle untuk bisnis online."
+const TWITTER_HANDLE = "@Agentika_ai"
 
 export type SeoType =
   | "website"
@@ -161,8 +162,8 @@ function buildTwitterCard(opts: {
     title: opts.title,
     description: opts.description,
     images: [opts.image],
-    creator: "@ai3myid",
-    site: "@ai3myid",
+    creator: TWITTER_HANDLE,
+    site: TWITTER_HANDLE,
   }
 }
 
@@ -216,24 +217,24 @@ export function buildIndonesianOrganizationJsonLd(): string {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${APP_URL}/#organization`,
-    name: "AGENTIKA",
+    name: "Agentika",
     description: "Platform AI untuk UMKM Indonesia. Tools AI, tutorial otomatisasi, dan strategi side hustle.",
     url: APP_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${APP_URL}/logo.png`,
+      url: `${APP_URL}/brand/agentika-mark.svg`,
       width: 512,
       height: 512,
     },
     sameAs: [
-      "https://twitter.com/ai3myid",
-      "https://github.com/ai3myid",
+      "https://x.com/Agentika_ai",
+      "https://github.com/Agentika-IDN/Agentika",
     ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       availableLanguage: ["Indonesian", "English"],
-      url: `${APP_URL}/faq`,
+      url: `${APP_URL}/kontak`,
     },
     audience: {
       "@type": "Audience",
