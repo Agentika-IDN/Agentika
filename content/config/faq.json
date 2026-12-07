@@ -1,72 +1,58 @@
 [
   {
     "id": "1",
-    "question": "Apa itu AGENTIKA?",
-    "answer": "AGENTIKA adalah platform konten all-in-one untuk UMKM dan pebisnis online Indonesia yang ingin memanfaatkan AI untuk otomatisasi kerja dan side hustle.",
+    "question": "Apa itu Agentika?",
+    "answer": "Agentika adalah platform konten untuk UMKM dan pebisnis online Indonesia yang ingin memakai AI untuk otomatisasi kerja, produktivitas, dan side hustle.",
     "category": "Umum",
     "language": "id"
   },
   {
     "id": "2",
-    "question": "Apakah konten di AGENTIKA gratis?",
-    "answer": "Ya, semua artikel, tutorial, dan materi pembelajaran di AGENTIKA sepenuhnya gratis diakses.",
+    "question": "Apakah konten di Agentika gratis?",
+    "answer": "Ya. Artikel, tutorial, direktori tools, dan learning tracks di Agentika dapat diakses gratis.",
     "category": "Umum",
     "language": "id"
   },
   {
     "id": "3",
-    "question": "Bagaimana cara memulai belajar AI di AGENTIKA?",
-    "answer": "Kunjungi halaman /learn dan pilih track yang sesuai dengan kebutuhan Anda: Prompt Engineering, AI Automation, atau No-Code Tools.",
+    "question": "Bagaimana cara memulai belajar AI di Agentika?",
+    "answer": "Mulai dari halaman Learn, lalu pilih track yang paling dekat dengan kebutuhan: AI Basics, Prompt Engineering UMKM, AI Automation, atau No-Code Tools.",
     "category": "Pembelajaran",
     "language": "id"
   },
   {
     "id": "4",
     "question": "Apakah butuh coding untuk mengikuti tutorial di sini?",
-    "answer": "Tidak. Banyak tutorial yang menggunakan tools no-code dan low-code. Ada juga track untuk yang ingin belajar coding dengan AI.",
+    "answer": "Tidak selalu. Banyak panduan Agentika memakai tools no-code atau low-code. Artikel yang membutuhkan langkah teknis akan menjelaskan batasannya sejak awal.",
     "category": "Teknis",
     "language": "id"
   },
   {
     "id": "5",
-    "question": "Bagaimana cara monetisasi dengan AI untuk UMKM?",
-    "answer": "Baca artikel di kategori 'Monetisasi' di blog kami. Kami membahas affiliate marketing, digital products, content creation, dan jasa AI.",
-    "category": "Monetisasi",
+    "question": "Apakah hasil dari contoh artikel dijamin sama?",
+    "answer": "Tidak. Simulasi, contoh angka, dan studi kasus bukan jaminan omzet, laba, atau penghematan. Hasil usaha bergantung pada produk, lokasi, harga, kualitas eksekusi, dan kondisi pasar.",
+    "category": "Disclaimer",
     "language": "id"
   },
   {
-    "id": "1-en",
-    "question": "What is AGENTIKA?",
-    "answer": "AGENTIKA is an all-in-one content platform for Indonesian MSMEs and online business owners who want to use AI for work automation and side hustles.",
-    "category": "General",
-    "language": "en"
+    "id": "6",
+    "question": "Bagaimana Agentika memakai studi kasus?",
+    "answer": "Studi kasus di Agentika diberi label sebagai wawancara terverifikasi, uji mandiri, atau simulasi ilustratif. Simulasi tidak ditulis seolah-olah berasal dari narasumber nyata.",
+    "category": "Editorial",
+    "language": "id"
   },
   {
-    "id": "2-en",
-    "question": "Is content on AGENTIKA free?",
-    "answer": "Yes, all articles, tutorials, and learning materials on AGENTIKA are completely free to access.",
-    "category": "General",
-    "language": "en"
+    "id": "7",
+    "question": "Apakah aman memasukkan data pelanggan ke AI?",
+    "answer": "Jangan memasukkan KTP, rekening, password, nomor pelanggan lengkap, atau data sensitif lain ke AI publik. Gunakan data yang disamarkan jika hanya ingin menganalisis pola umum.",
+    "category": "Keamanan",
+    "language": "id"
   },
   {
-    "id": "3-en",
-    "question": "How do I start learning AI on AGENTIKA?",
-    "answer": "Visit the /learn page and pick a track that fits your needs: Prompt Engineering, AI Automation, or No-Code Tools.",
-    "category": "Learning",
-    "language": "en"
-  },
-  {
-    "id": "4-en",
-    "question": "Do I need coding skills to follow the tutorials here?",
-    "answer": "No. Many tutorials use no-code and low-code tools. There is also a track for those who want to learn coding with AI.",
-    "category": "Technical",
-    "language": "en"
-  },
-  {
-    "id": "5-en",
-    "question": "How can MSMEs monetize with AI?",
-    "answer": "Read the articles in the 'Monetisasi' category on our blog. We cover affiliate marketing, digital products, content creation, and AI services.",
-    "category": "Monetization",
-    "language": "en"
+    "id": "8",
+    "question": "Bagaimana cara mengirim koreksi artikel?",
+    "answer": "Kirim tautan artikel, bagian yang perlu dikoreksi, dan sumber pembanding melalui halaman Kontak. Koreksi yang tervalidasi akan diterapkan pada artikel terkait.",
+    "category": "Editorial",
+    "language": "id"
   }
 ]
