@@ -107,6 +107,9 @@ const nextConfig: NextConfig = {
   // Removed/draft URLs (GSC 404 + noindex, 9 Nov 2026): 301 to the closest
   // live equivalent. Draft -en posts point at their Indonesian version; if
   // an -en post is ever published, remove its redirect first.
+  // AdSense content cleanup (7 Dec 2026): off-audience technical posts and
+  // duplicate lists were removed or merged; their URLs 301 to the closest
+  // UMKM-focused article.
   // Learn track indexes (/learn/<track>) have no category page and 404:
   // 301 to the Learn overview.
   async redirects() {
@@ -116,6 +119,11 @@ const nextConfig: NextConfig = {
       { source: "/blog/10-ai-tools-produktivitas-en", destination: "/blog/10-ai-tools-produktivitas" },
       { source: "/blog/ai-tools/perbandingan-llm-2026-en", destination: "/blog/perbandingan-llm-2026" },
       { source: "/blog/ai-tools/10-ai-tools-produktivitas-en", destination: "/blog/10-ai-tools-produktivitas" },
+      { source: "/blog/ai-agents-autonomous", destination: "/blog/otomasi-balasan-chat-wa-bisnis" },
+      { source: "/blog/rag-dan-vector-search", destination: "/blog/chatbot-cs-gratis-toko-online" },
+      { source: "/blog/llm-api-primer", destination: "/blog/perbandingan-llm-2026" },
+      { source: "/blog/10-tools-ai-umkm-indonesia-2025", destination: "/blog/10-ai-tools-produktivitas" },
+      { source: "/blog/kelola-testimoni-ulasan-ai", destination: "/blog/kelola-ulasan-pelanggan-ai" },
     ]
     const learnTrackIndexes = [
       "ai-automation",
