@@ -105,8 +105,8 @@ const nextConfig: NextConfig = {
   // Learn URLs: 301 redirect legacy /<category>/<slug> (pre-/learn/ prefix, 404 in GSC)
   // to /learn/<category>/<slug>.
   // Removed/draft URLs (GSC 404 + noindex, 9 Nov 2026): 301 to the closest
-  // live equivalent. Draft -en posts point at their Indonesian version; if
-  // an -en post is ever published, remove its redirect first.
+  // live equivalent. Unpublished -en drafts were deleted (7 Dec 2026) and
+  // point at their Indonesian version.
   // AdSense content cleanup (7 Dec 2026): off-audience technical posts and
   // duplicate lists were removed or merged; their URLs 301 to the closest
   // UMKM-focused article.
@@ -124,6 +124,16 @@ const nextConfig: NextConfig = {
       { source: "/blog/llm-api-primer", destination: "/blog/perbandingan-llm-2026" },
       { source: "/blog/10-tools-ai-umkm-indonesia-2025", destination: "/blog/10-ai-tools-produktivitas" },
       { source: "/blog/kelola-testimoni-ulasan-ai", destination: "/blog/kelola-ulasan-pelanggan-ai" },
+      // Batch 3 (7 Dec 2026): generic AI guides and duplicate prompt bank.
+      { source: "/blog/50-template-prompt-engineering-umkm", destination: "/blog/template-prompt-copywriting-produk-umkm" },
+      { source: "/blog/tips-chatgpt-power-user", destination: "/blog/prompt-engineering-seni-berbicara-ai" },
+      { source: "/blog/tips-chatgpt-power-user-en", destination: "/blog/prompt-engineering-seni-berbicara-ai" },
+      { source: "/blog/ai-image-generation-panduan", destination: "/blog/foto-produk-ai-modal-hp" },
+      { source: "/blog/ai-image-generation-panduan-en", destination: "/blog/foto-produk-ai-modal-hp" },
+      { source: "/blog/prompt-engineering-seni-berbicara-ai-en", destination: "/blog/prompt-engineering-seni-berbicara-ai" },
+      { source: "/blog/ai-tools/tips-chatgpt-power-user", destination: "/blog/prompt-engineering-seni-berbicara-ai" },
+      { source: "/blog/ai-tools/ai-image-generation-panduan", destination: "/blog/foto-produk-ai-modal-hp" },
+      { source: "/blog/prompt-engineering/50-template-prompt-engineering-umkm", destination: "/blog/template-prompt-copywriting-produk-umkm" },
     ]
     const learnTrackIndexes = [
       "ai-automation",
