@@ -1,239 +1,160 @@
 ---
-title: "Studi Kasus: Warung Makan 'Bu Siti' Naik 3x Omzet Pakai AI (6 Bulan)"
-date: "2025-02-01"
-author: "Admin"
-authors: ["admin"]
-category: "UMKM Case Study"
-tags: ["umkm", "case-study", "kuliner", "ai-automation", "marketing-digital", "omzet"]
-excerpt: "Bu Siti, pemilik warung makan di Depok, naikkan omzet dari Rp 15jt ke Rp 45jt/bln dalam 6 bulan pakai AI untuk konten, otomatisasi order, dan iklan. Inilah langkah-langkahnya."
+title: 'Simulasi Warung Makan: AI untuk Menu, Order, dan Rekap Harian'
+date: '2025-02-01'
+updated: '2026-12-07'
+author: 'Admin'
+authors: ['admin']
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'kuliner', 'ai-automation', 'marketing-digital']
+excerpt: 'Simulasi warung makan kecil yang memakai AI untuk merapikan menu, template chat, konten, dan rekap harian tanpa mengklaim omzet palsu.'
 published: true
 featured: true
+language: 'id'
+difficulty: 'beginner'
 ---
 
-# Studi Kasus: Warung Makan 'Bu Siti' Naik 3x Omzet Pakai AI (6 Bulan)
+# Simulasi Warung Makan: AI untuk Menu, Order, dan Rekap Harian
 
-> **Latar belakang:** Warung makan "Bu Siti" di Depok, Jawa Barat. Menu: Nasi Goreng, Mie Goreng, Ayam Goreng, Sop. Sebelum pakai AI: omzet Rp 15-18 juta/bulan, marketing cuma mulut ke mulut.
+Artikel ini adalah simulasi ilustratif, bukan kisah nyata dari narasumber. Nama, kota, dan angka dibuat untuk menunjukkan metode. Tidak ada klaim omzet naik 3x, tidak ada ROI, dan tidak ada testimoni yang dibuat seolah-olah nyata.
 
----
+Warung makan kecil sering punya pekerjaan padat tetapi tidak tercatat: pesanan masuk lewat chat, menu berubah, stok bahan habis mendadak, dan uang harian bercampur. AI berguna jika dipakai untuk merapikan proses kecil yang berulang, bukan untuk mengejar hasil instan.
 
-## Timeline Perjalanan
+## Yang akan kamu dapat
 
-| Bulan | Fokus | Tools | Hasil |
-|-------|-------|-------|-------|
-| **1** | Audit + Setup Dasar | ChatGPT, Canva, Google Business | Profil Google Maps lengkap, 50 review |
-| **2** | Konten Sosmed Rutin | ChatGPT, CapCut, Meta Business Suite | 1.000 follower IG, 500 WA broadcast |
-| **3** | Otomasi Order | Make, Fonnte, Google Sheets | Waktu proses order: 10 menit → 1 menit |
-| **4** | Iklan Tertarget | Meta Ads, ChatGPT (copy), Canva | ROAS 4.2x, CAC Rp 8.000 |
-| **5** | Loyalitas & Upsell | Notion, Fonnte Broadcast | Repeat order 40%, AOV naik 25% |
-| **6** | Skala & Sistem | Semua tools terintegrasi | **Omzet Rp 45 juta/bulan** |
+- Alur 14 hari untuk merapikan order dan rekap warung.
+- Prompt untuk menu, konten, dan balasan chat.
+- Contoh studi kasus simulasi yang bisa diganti dengan data warung sendiri.
 
----
+Waktu praktik: 15 menit sebelum buka, 15 menit sebelum tutup, selama 14 hari.
 
-## Detail Setiap Tahap
+## Kondisi awal simulasi
 
-### Bulan 1: Fondasi Digital (Biaya: Rp 0)
+Sebuah warung makan menjual nasi goreng, ayam goreng, sop, dan menu harian. Pesanan datang dari pelanggan sekitar, WhatsApp, dan pembeli langsung.
 
-**Masalah:** Nggak punya Google Maps, nggak punya IG, nggak punya sistem.
+| Masalah | Dampak |
+|---|---|
+| Menu ditulis berbeda di WA dan spanduk | Pelanggan bingung soal harga. |
+| Order chat tidak dicatat rapi | Pesanan mudah terlewat saat ramai. |
+| Tidak ada rekap menu laris | Belanja bahan hanya pakai perkiraan. |
+| Konten jarang dibuat | Pelanggan tidak tahu menu harian. |
 
-**Aksi:**
-1. **Daftar Google Business Profile** — Lengkapi: jam buka, menu + harga, foto makanan (hp aja), alamat lengkap
-2. **Minta Review** — Print QR code Google Review, taruh di meja + struk. Insentif: "Review + foto = gratis es teh"
-3. **Buat Instagram Bisnis** — Username: `@busiti.depok`, bio jelas + link WA order
-4. **Content Pilar 4** (ChatGPT generate 30 ide):
-   - **Produk:** Close-up makanan, BTS masak
-   - **Edukasi:** "Rahasia nasi goreng enak", "Tips pilih beras"
-   - **Social Proof:** Repost story pelanggan, screenshot review
-   - **Promo:** "Kamis Nasi Goreng 2+1", "Bundle hemat keluarga"
+## Langkah 1: satu daftar menu yang sama
 
-**Hasil Bulan 1:** 50 review Google (rating 4.8), 300 follower IG, 200 kontak WA broadcast.
+Buat daftar menu di Google Sheets: nama menu, harga, stok harian, catatan bahan, dan status aktif. Dari situ, salin ke WhatsApp Business, Instagram, dan materi cetak.
 
----
+Prompt:
 
-### Bulan 2: Sistem Konten Otomatis (Biaya: Rp 150k/bln - Canva Pro)
-
-**Masalah:** Buat konten manual capek, nggak konsisten.
-
-**Solusi: Workflow 1 Jam = 7 Hari Konten**
-
-```mermaid
-graph LR
-A[ChatGPT: 30 Ide Konten Bulanan] --> B[Canva Bulk Create: 7 Desain]
-B --> C[CapCut: 3 Reels dari 1 Video Panjang]
-C --> D[Meta Business Suite: Schedule Seminggu]
+```text
+Saya punya warung makan dengan menu berikut:
+[paste menu dan harga]
+Tugas: rapikan menjadi daftar menu yang mudah dibaca pelanggan.
+Format: kategori, nama menu, harga, catatan pedas/tidak, dan menu rekomendasi.
+Batasan: jangan mengubah harga dan jangan menambah menu baru.
 ```
 
-**Prompt ChatGPT untuk Kalender Konten:**
-```
-Buatkan kalender konten Instagram 30 hari untuk warung makan "Bu Siti" di Depok.
-Menu: Nasi Goreng, Mie Goreng, Ayam Goreng, Sop, Nasi Uduk.
-Target: Ibu rumah tangga 25-45 th, karyawan sekitar kantor.
-Format: Tabel | Tanggal | Tipe (Foto/Reels/Story) | Caption | Hashtag | CTA
-Tone: Hangat, kekinian, pake bahasa sehari-hari (nggak kaku).
-```
+## Langkah 2: template order WhatsApp
 
-**Tools & Biaya:**
-- **ChatGPT Plus** ($20/bln) — ide, caption, hashtag research
-- **Canva Pro** (Rp 180k/bln) — template brand, bulk create, magic resize
-- **CapCut Desktop** (Gratis) — auto caption, text-to-speech, template Reels
-- **Meta Business Suite** (Gratis) — schedule, analytics, manage DM
+Template order mengurangi chat bolak-balik.
 
-**Hasil Bulan 2:** 1.000 follower IG, engagement rate 4.5%, 500 kontak WA broadcast aktif.
+```text
+Halo Kak, untuk order silakan isi:
+Nama:
+Menu + jumlah:
+Ambil sendiri / antar:
+Alamat jika antar:
+Jam kirim:
+Catatan pedas/tidak:
 
----
-
-### Bulan 3: Otomasi Order WA → Sheets (Biaya: Rp 0)
-
-**Masalah:** Bu Siti manual catat order di buku, kadang salah, lama, stres jam makan siang.
-
-**Solusi: Make + Fonnte + Google Sheets (Gratis 1000 ops/bln)**
-
-**Flow Otomatis:**
-```
-Pelanggan WA "Order Nasi Goreng x2" 
-    → Webhook Make 
-    → Parse: Produk "Nasi Goreng", Qty "2" 
-    → Simpan ke Google Sheets (baris baru) 
-    → Kirim WA ke Admin: "🔔 Order: Nasi Goreng x2 - Bu Siti" 
-    → Balas ke Pelanggan: "Terima kasih! Diantar 11:30. Total Rp 25.000"
+Nanti kami cek stok dan total sebelum diproses.
 ```
 
-**Setup 15 Menit (Sudah dibahas di artikel: [Otomasi Order WA ke Google Sheets](/blog/ai-automation/otomasi-order-wa-google-sheets))**
+AI bisa membantu membuat versi yang lebih hangat, tetapi data seperti ongkir dan jam kirim harus ditentukan pemilik.
 
-**Hasil Bulan 3:**
-- Waktu proses order: **10 menit → 1 menit**
-- Error order: **5% → 0%**
-- Bu Siti bisa fokus masak, nggak stres catat manual
-- Data order tersimpan rapi → bisa analisis menu laris
+## Langkah 3: rekap harian 15 menit
 
----
+Kolom minimum:
 
-### Bulan 4: Iklan Meta Ads Tertarget (Biaya: Rp 2jt test → Rp 5jt/bln)
+| Kolom | Isi |
+|---|---|
+| Tanggal | Hari transaksi |
+| Menu | Nama menu |
+| Terjual | Jumlah porsi |
+| Pemasukan | Total rupiah |
+| Catatan | Habis, retur, komplain, atau sisa |
 
-**Masalah:** Organik lambat, butuh pelanggan baru konstan.
+Prompt rekap:
 
-**Strategi Iklan Murah Meriah:**
-
-| Kampanye | Target | Format | Budget Harian | KPI |
-|----------|--------|--------|---------------|-----|
-| **Awareness** | Radius 5km, Umur 25-45, Minat: Kuliner, Makanan Indonesia | Reels 15 detik (BTS masak + close-up makanan) | Rp 50k | Jangkauan, Video View |
-| **Traffic** | Lookalike 1% dari pengunjung web/WA | Carousel: Menu Bestseller + Harga + Promo | Rp 100k | Link Click, CPC < Rp 500 |
-| **Conversion** | Retargeting: Video viewer 3 detik + WA broadcast | Single Image: "Order Sekarang - Gratis Ongkir 5km" | Rp 150k | WA Chat, ROAS > 3x |
-
-**Copy Iklan (ChatGPT Generate):**
-```
-Tulis 3 variasi copy iklan Meta Ads untuk warung makan "Bu Siti":
-USP: Bumbu buatan sendiri, porsi melimpah, harga ramah kantong mahasiswa/karyawan.
-Format: Hook + Benefit + Social Proof + CTA + Urgency.
-Bahasa: Casual, pakai "gue/loe" ringan, emoji secukupnya.
-Panjang: Primary text 125 karakter, Headline 40 karakter.
+```text
+Ini rekap penjualan warung saya 7 hari:
+[paste tabel]
+Tugas:
+1. Urutkan menu paling laris.
+2. Menu mana yang sering sisa.
+3. Hari apa paling ramai.
+4. Satu keputusan belanja bahan untuk minggu depan.
+Batasan: jika data belum cukup, tulis data belum cukup.
 ```
 
-**Hasil Bulan 4 (1 bulan test):**
-- Total spend: Rp 2.000.000
-- Order dari iklan: 85 order
-- Revenue iklan: Rp 8.500.000
-- **ROAS: 4.25x**
-- CAC (Cost Acquire Customer): **Rp 23.500**
-- LTV (estimasi 3x order): Rp 75.000 → **LTV:CAC = 3.2x** ✅
+## Langkah 4: konten menu harian
 
----
+Warung tidak perlu konten rumit. Cukup foto menu hari ini, harga, dan cara pesan.
 
-### Bulan 5: Loyalitas & Upsell (Biaya: Rp 50k/bln - Notion + Fonnte)
+Prompt:
 
-**Masalah:** Pelanggan cuma beli 1x, nggak repeat.
-
-**Solusi: Sistem Loyalitas Sederhana**
-
-#### 1. Kartu Poin Digital (Notion + WA)
-- Beli 1x = 1 poin
-- 10 poin = Gratis 1 menu utama
-- Tracking di Notion (template gratis), notif WA otomatis via Fonnte broadcast
-
-#### 2. Broadcast Mingguan (Fonnte - Gratis 1000/bln)
-**Jadwal:**
-- **Senin 09:00** — "Menu Spesial Pekan Ini" + foto
-- **Kamis 16:00** — "Promo Jumat: Nasi Goreng 2+1"
-- **Sabtu 10:00** — "Bundle Keluarga Hemat" (paket 4 orang)
-
-#### 3. Upsell Otomatis
-- Saat order Nasi Goreng → WA bot tanya: "Mau tambah Ayam Goreng + Es Teh cuma Rp 10k?" (harga normal Rp 15k)
-
-**Hasil Bulan 5:**
-- Repeat order rate: **15% → 40%**
-- Average Order Value (AOV): **Rp 25.000 → Rp 31.000** (+24%)
-- Broadcast open rate: **65%** (WA broadcast >> email)
-
----
-
-### Bulan 6: Sistem Terintegrasi & Skala
-
-**Integrasi Semua Tools:**
-
-| Tools | Fungsi | Data Flow |
-|-------|--------|-----------|
-| **Google Business** | Review, Maps, SEO Lokal | Review → Testimoni IG/Web |
-| **Instagram** | Branding, Traffic | Link Bio → WA Order |
-| **WA + Fonnte** | Order, CS, Broadcast | Order → Sheets → Notif Admin |
-| **Make** | Otomasi | WA → Sheets → WA Admin → WA Customer |
-| **Google Sheets** | Database Order, Stok, Keuangan | Dashboard Looker Studio |
-| **Meta Ads** | Akuisisi Baru | Pixel → Retargeting → Conversion |
-| **Notion** | SOP, Loyalitas, Content Calendar | Template → Team → Eksekusi |
-
-**Dashboard Looker Studio (Gratis) — Koneksi ke Sheets:**
-- Omzet harian/mingguan/bulanan
-- Menu terlaris & margin
-- Jam peak order
-- CAC, ROAS, LTV per kampanye
-- Repeat rate per pelanggan
-
----
-
-## Ringkasan Finansial 6 Bulan
-
-| Metrik | Sebelum AI | Bulan 6 | Perubahan |
-|--------|------------|---------|-----------|
-| **Omzet Bulanan** | Rp 15.000.000 | **Rp 45.000.000** | **+200%** |
-| Order/Hari | 15-20 | **60-80** | **+300%** |
-| AOV | Rp 25.000 | **Rp 31.000** | **+24%** |
-| Repeat Rate | 15% | **40%** | **+167%** |
-| Waktu Proses Order | 10 menit | **1 menit** | **-90%** |
-| Biaya Marketing/Bln | Rp 0 | **Rp 5.500.000** | Investasi |
-| **ROI Marketing** | - | **7.3x** | Excellent |
-
-> 💰 **Total Investasi 6 Bulan:** ~Rp 35 juta (tools + iklan + waktu)
-> **Total Revenue Tambahan:** ~Rp 180 juta
-> **Net Profit Tambahan:** ~Rp 145 juta
-
----
-
-## Template yang Bisa Dipakai UMKM Lain
-
-Semua template ini **gratis diunduh**:
-
-1. **[Kalender Konten 30 Hari UMKM Makanan](/assets/templates/kalender-konten-umkm-makanan.xlsx)**
-2. **[SOP Warung Makan Lengkap (Notion Template)](/assets/templates/sop-warung-makan.notion.site)**
-3. **[Flow Make: Order WA → Sheets → Notif](/assets/templates/order-wa-sheets.json)**
-4. **[Copy Iklan Meta Ads UMKM Makanan (50+ Variasi)](/assets/templates/copy-iklan-umkm-makanan.docx)**
-5. **[Dashboard Looker Studio UMKM](/assets/templates/dashboard-umkm.lookerstudio.com)**
-
----
-
-## Kesimpulan: Pola yang Bisa Direplikasi
-
-```
-1. FUNDASI (Bulan 1): Google Maps + IG + WA Business → GRATIS
-2. KONTEN (Bulan 2): AI Generate + Schedule → Rp 150k/bln
-3. OTOMASI (Bulan 3): Make + Fonnte + Sheets → GRATIS
-4. IKLAN (Bulan 4): Meta Ads Test → Scale ROAS > 3x
-5. LOYALITAS (Bulan 5): Broadcast + Poin + Upsell → Rp 50k/bln
-6. SISTEM (Bulan 6): Dashboard + SOP + Delegasi
+```text
+Saya ingin membuat WA Status untuk menu harian warung.
+Menu hari ini: [menu]
+Harga: [harga]
+Jam ready: [jam]
+Cara pesan: [WA/order langsung]
+Tugas: buat 3 versi teks WA Status maksimal 250 karakter.
+Nada: ramah, jelas, tidak terlalu promosi.
 ```
 
-**Total Biaya Tools Bulanan (Pasca Setup):** **Rp 700.000 - 1.000.000/bln**
-**Dibandingkan:** Gaji 1 staff marketing + admin = **Rp 3.500.000 - 5.000.000/bln**
+## Studi kasus simulasi: 14 hari warung makan
 
-> 🎯 **Hemat 80% biaya operasional, omzet naik 3x.**
+Ini skenario ilustrasi, bukan klaim hasil nyata.
 
----
+| Kondisi awal | Angka simulasi |
+|---|---:|
+| Menu aktif | 24 |
+| Order chat yang dicatat rapi | Tidak konsisten |
+| Rekap harian | 0 hari per minggu |
+| Konten menu harian | 1-2 kali per minggu |
 
-*Mau diterapin ke UMKM kamu? [Konsultasi gratis 30 menit](/faq) — kami bantu audit & roadmap gratis untuk 5 UMKM pertama tiap bulan.*
+Yang dikerjakan:
+
+1. Menetapkan satu daftar menu resmi.
+2. Menyimpan template order WhatsApp.
+3. Mencatat penjualan per menu selama 14 hari.
+4. Membuat WA Status menu harian 5 kali per minggu.
+5. Mengecek menu yang sering sisa setiap malam.
+
+| Setelah 14 hari | Angka simulasi |
+|---|---:|
+| Menu aktif utama | 16 |
+| Order chat tercatat | Semua order chat baru |
+| Rekap harian | 14 hari |
+| Keputusan belanja bahan | Berdasarkan menu laris 7 hari |
+
+Yang tidak berjalan: AI menyarankan menambah banyak menu paket. Saran itu ditolak karena dapur kecil dan bahan belum siap. Keputusan yang lebih aman adalah merapikan menu yang sudah ada.
+
+Metode: angka disusun sebagai simulasi operasional untuk menunjukkan cara mencatat. Hasil nyata tergantung lokasi, harga, rasa, jam buka, dan konsistensi pelayanan.
+
+## Batasan yang perlu dipegang
+
+AI tidak menggantikan pencatatan kas. Jangan memasukkan data pribadi pelanggan tanpa alasan. Untuk klaim rasa, kesehatan, halal, atau izin usaha, gunakan bukti dan aturan yang benar. Jika belum punya bukti, jangan tulis.
+
+## Checklist 14 hari
+
+- [ ] Buat satu daftar menu resmi.
+- [ ] Simpan template order WhatsApp.
+- [ ] Catat menu terjual setiap hari.
+- [ ] Buat WA Status menu harian dari foto asli.
+- [ ] Review menu sisa setiap 7 hari.
+
+## Sumber dan metode
+
+Artikel ini adalah simulasi editorial Agentika. Tidak ada narasumber, omzet nyata, atau ROI yang diklaim. Semua angka digunakan untuk memberi format kerja praktis bagi pemilik warung makan.
+
+Baca juga: [Tutup Kas Harian](/blog/tutup-kas-harian-ai), [Rekap Mingguan Usaha](/blog/rekap-mingguan-usaha-ai), dan [Kelola Arus Kas UMKM](/blog/kelola-arus-kas-umkm-dengan-ai).
