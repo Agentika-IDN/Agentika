@@ -38,6 +38,15 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Wajib sebelum test: tests/mdx-bundle.test.ts membandingkan daftar
+      # artikel dari filesystem dengan CONTENT_BUNDLE. Bundle adalah file
+      # generated yang ikut di-commit, jadi setiap penambahan/penghapusan
+      # MDX tanpa regenerasi membuatnya basi dan test gagal. Job deploy
+      # sudah menjalankan prebuild, jadi produksi benar; job quality harus
+      # menguji bundle yang sama, bukan snapshot lama.
+      - name: Prebuild (search index + content bundle)
+        run: npm run prebuild
+
       - name: Test
         run: npm run test
 

@@ -28,5 +28,14 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # `npm run build` memicu `prebuild` (search index + content bundle),
+      # jadi setelah step ini CONTENT_BUNDLE sudah segar.
       - name: Build
         run: npm run build
+
+      # Dijalankan setelah build agar tests/mdx-bundle.test.ts membandingkan
+      # filesystem dengan bundle yang baru di-regenerate, bukan snapshot
+      # yang ter-commit. Sebelumnya test tidak pernah jalan di PR, sehingga
+      # bundle basi baru ketahuan setelah merge ke main.
+      - name: Test
+        run: npm run test
