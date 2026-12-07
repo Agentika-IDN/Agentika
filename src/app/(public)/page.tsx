@@ -129,7 +129,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,oklch(0.69_0.2_271/0.12)_0%,transparent_70%)]" />
         <h2 className="text-heading">Siap Memulai Otomatisasi dengan AI?</h2>
         <p className="max-w-2xl text-muted-foreground">
-          Bergabunglah dengan ribuan UMKM dan pebisnis online yang sudah memanfaatkan AI untuk efisiensi dan pendapatan tambahan.
+          Pelajari panduan praktis, alur kerja otomatisasi, dan materi terstruktur untuk membantu operasional harian usaha kecil Anda secara bertahap.
         </p>
         <Link href="/learn" className={buttonVariants({ size: "lg", className: "h-12 px-8 shadow-lg shadow-primary/20" })}>
           Mulai Sekarang <ArrowRight className="ml-2 h-5 w-5" />

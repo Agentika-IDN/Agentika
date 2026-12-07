@@ -23,6 +23,11 @@ function stripMdxSyntax(content: string): string {
     .replace(/[>#*_~\-]/g, " ")
 }
 
+/** Sembunyikan varian bahasa Inggris (slug berakhiran -en atau language: "en"). */
+function isEnglishVariant(slug: string, language?: string): boolean {
+  return slug.endsWith("-en") || language?.toLowerCase() === "en"
+}
+
 export function slugifyHeading(text: string): string {
   return text
     .toLowerCase()
@@ -73,6 +78,9 @@ export function getPublishedBlogPosts(): PostMetadata[] {
     .filter((post) => {
       if (post.published === false) return false
 
+      // Sembunyikan artikel duplikat bahasa Inggris
+      if (isEnglishVariant(post.slug, post.language)) return false
+
       // Auto-archive opinion/news posts older than 90 days
       if (post.category === "opinion-news" && post.date) {
         const publishedDate = new Date(post.date)
@@ -96,7 +104,9 @@ export function getPublicBlogPostBySlug(slug: string): (PostMetadata & { content
   if (!file) return null
 
   const post = file.frontMatter
-  if (post.published === false) return null
+  if (post.published === false || isEnglishVariant(slug, post.language)) {
+    return null
+  }
 
   return {
     ...post,

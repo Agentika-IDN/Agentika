@@ -38,6 +38,7 @@ export interface PostMetadata {
   coverImage?: string
   published?: boolean
   featured?: boolean
+  language?: string
   slug: string
   order?: number
 }
