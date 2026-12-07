@@ -1,193 +1,184 @@
 ---
-title: 'Bikin Chatbot CS Toko Online Gratis Tanpa Coding'
+title: 'Asisten Chat Toko Online: Mulai dari FAQ, Uji 20 Pertanyaan'
 slug: 'chatbot-cs-gratis-toko-online'
 category: 'ai-automation'
 tags: ['umkm', 'ai-automation', 'chatbot', 'toko-online', 'whatsapp']
 date: '2026-10-08'
+updated: '2026-12-07'
 published: true
-readingTime: 7
-wordCount: 1327
+readingTime: 9
+wordCount: 1750
 language: 'id'
 difficulty: 'intermediate'
-description: 'Pasang asisten CS otomatis untuk toko online-mu — jawab pertanyaan pelanggan 24 jam tanpa coding dan tanpa biaya bulanan.'
+description: 'Panduan membuat asisten chat sederhana, menyiapkan sumber jawaban, menguji 20 pertanyaan, dan memastikan pelanggan selalu bisa beralih ke admin manusia.'
 ---
 
-# Bikin Chatbot CS Toko Online Gratis Tanpa Coding
+# Asisten Chat Toko Online: Mulai dari FAQ, Uji 20 Pertanyaan
 
-Jam 11 malam. Kamu sudah tidur. Di saat yang sama, calon pembeli membuka tokomu, tertarik dengan sebuah produk, lalu bertanya: "Kak, ini ready warna hitam?"
+Asisten chat tidak harus memakai AI. Untuk banyak toko kecil, profil bisnis yang lengkap, pesan di luar jam kerja, katalog, dan quick reply sudah mengurangi pekerjaan berulang tanpa risiko bot mengarang stok atau harga.
 
-Tidak ada jawaban. Besok paginya kamu balas, tapi dia sudah beli di toko sebelah.
+Mulailah dari sistem paling sederhana. Naik ke otomasi keyword atau AI hanya jika volume dan variasi pertanyaan memang membutuhkannya.
 
-Skenario ini terjadi setiap hari di ribuan toko online Indonesia. Solusinya bukan begadang — melainkan **chatbot CS otomatis** yang menjawab pertanyaan umum 24 jam, bahkan saat kamu tidur. Dan kabar baiknya: sekarang bisa dibuat gratis, tanpa coding, dalam waktu satu sore.
+## Yang akan kamu dapat
 
-## Chatbot Itu Bukan Robot Kaku (Kalau Dibuat dengan Benar)
+- Daftar sumber jawaban yang harus disiapkan.
+- Alur eskalasi ke manusia.
+- Skenario uji 20 pertanyaan sebelum sistem dipakai pelanggan.
 
-Bayangan banyak orang tentang chatbot: robot kaku yang menjawab "Maaf, saya tidak mengerti" terus-menerus. Itu chatbot zaman dulu.
+Waktu praktik: dua jam untuk versi dasar dan satu minggu untuk mengamati chat yang gagal dijawab.
 
-Chatbot modern — apalagi yang dibantu AI — bisa memahami bahasa santai ("kak, ongkir ke medan berapa?"), menjawab dengan gaya natural, dan tahu kapan harus menyerahkan ke manusia ("untuk komplain, saya hubungkan ke admin ya kak").
+## Level 1: rapikan kanal yang sudah dipakai
 
-Aturan mainnya: **chatbot menangani 80% pertanyaan berulang, manusia menangani 20% yang kompleks.** Bukan menggantikanmu, tapi menjadi garda depan.
+Untuk WhatsApp Business, lengkapi:
 
-## Pilihan Tools Gratis (Pilih Satu Saja)
+- nama dan deskripsi usaha;
+- jam operasional;
+- alamat atau area layanan;
+- katalog dengan harga yang diperbarui;
+- pesan salam dan di luar jam kerja;
+- quick reply untuk pertanyaan berulang.
 
-Jangan bingung, cukup pilih satu sesuai kanal jualan utamamu:
+Empat quick reply awal:
 
-| Kanal | Tools Gratis | Cocok Untuk |
-|-------|--------------|-------------|
-| WhatsApp | Balasan cepat WA Business + AI | Toko yang jualan via WA/chat |
-| Instagram/FB | Manychat (paket gratis) | Toko yang ramai di DM Instagram |
-| Website | Tidio (paket gratis 50 chat/bulan) | Toko yang punya website/katalog online |
+| Shortcut | Isi |
+|---|---|
+| `/harga` | Tautan katalog dan tanggal pembaruan harga |
+| `/order` | Langkah pemesanan |
+| `/kirim` | Area, jasa kirim, dan estimasi tanpa janji berlebihan |
+| `/retur` | Syarat retur yang benar-benar berlaku |
 
-Artikel ini memakai contoh **WhatsApp Business + Manychat** karena mayoritas UMKM Indonesia jualan lewat WA dan Instagram. Prinsipnya sama untuk tools lain.
+Quick reply tetap dikirim manusia. Ini membuat kontrol lebih tinggi dan cocok untuk usaha dengan chat yang belum terlalu banyak.
 
-## Langkah 1: Petakan 10 Pertanyaan Paling Sering (30 Menit)
+## Level 2: otomasi berbasis pilihan atau keyword
 
-Buka riwayat chat tokomu seminggu terakhir. Catat pertanyaan yang muncul berulang. Hampir semua toko online punya daftar yang mirip:
+Menu bernomor dan keyword dapat menangani pertanyaan terstruktur. Jangan membuat lebih dari empat pilihan pada pesan pertama.
 
-1. Apakah barang ready / kapan restock?
-2. Ongkir ke [kota] berapa?
-3. Bagaimana cara order?
-4. Apakah bisa COD?
-5. Berapa lama pengiriman?
-6. Apakah ada garansi/retur?
-7. Minta katalog / foto asli produk
-8. Apakah ada diskon?
-9. Jam operasional toko?
-10. Bagaimana cara bayar?
-
-Tulis jawaban baku untuk masing-masing — singkat, ramah, maksimal 3 kalimat per jawaban. Ini akan jadi "otak" chatbotmu.
-
-## Langkah 2: Susun Alur Percakapan (20 Menit)
-
-Chatbot yang baik seperti resepsionis ramah: menyapa, menawarkan bantuan, mengarahkan. Gambar alurnya di kertas dulu:
-
-```
-Pelanggan chat pertama kali
-  → Bot: "Halo kak! Selamat datang di [nama toko] 🙏
-          Mau tanya-tanya dulu atau langsung order?
-          Ketik: 1=Katalog, 2=Ongkir, 3=Cara Order, 4=Chat Admin"
-    → Pelanggan ketik 1 → kirim link katalog
-    → Pelanggan ketik 2 → "Ongkir ke kota mana kak?"
-    → Pelanggan ketik 3 → kirim panduan order
-    → Pelanggan ketik 4 → "Siap! Admin akan segera membantu 🙏"
-    → Tidak cocok semua → serahkan ke admin manusia
+```text
+Halo, selamat datang di [nama toko].
+Pilih bantuan berikut:
+1. Lihat katalog
+2. Cara order
+3. Pengiriman
+4. Bicara dengan admin
 ```
 
-Kunci yang sering dilupakan: **selalu sediakan jalan keluar ke manusia**. Pelanggan yang terjebak di labirin bot tanpa bisa menghubungi admin akan pergi dan tidak kembali.
+Keyword perlu diuji dengan variasi bahasa, misalnya “harga”, “berapa”, dan “price”. Pesan yang tidak cocok harus masuk ke antrean manusia, bukan dibalas dengan tebakan.
 
-## Langkah 3: Rakit di Manychat / WA Business (45 Menit)
+Sebelum memakai layanan pihak ketiga, periksa apakah integrasinya mengikuti ketentuan kanal, bagaimana data disimpan, berapa biaya setelah masa percobaan, dan apa yang terjadi jika layanan berhenti.
 
-**Untuk Instagram DM (Manychat gratis):**
+## Level 3: AI dengan batas wewenang
 
-1. Daftar di manychat.com, hubungkan akun Instagram bisnismu.
-2. Buat "Flow" baru → pilih template "FAQ" atau mulai dari kosong.
-3. Masukkan sapaan pembuka dari Langkah 2.
-4. Tambahkan "Keyword trigger": misalnya kata "ongkir", "harga", "ready" otomatis memicu jawaban yang sesuai.
-5. Aktifkan AI (Manychat punya fitur AI texting di paket gratis terbatas) atau pakai jawaban baku yang sudah kamu tulis.
-6. Uji dengan akun Instagram lain sebelum diaktifkan.
+AI hanya boleh menjawab dari sumber resmi toko. Buat satu dokumen pengetahuan berisi:
 
-**Untuk WhatsApp (WA Business, 100% gratis):**
+1. daftar produk dan harga;
+2. status stok atau cara mengeceknya;
+3. area dan metode pengiriman;
+4. metode pembayaran;
+5. aturan retur;
+6. jam admin;
+7. kondisi yang wajib dialihkan ke manusia.
 
-1. Install WhatsApp Business, lengkapi profil toko (alamat, jam, katalog).
-2. Masuk ke Pengaturan → Pesan di luar jam kerja: tulis sapaan + info kapan dibalas.
-3. Buat **Balasan Cepat** (quick replies): simpan 10 jawaban baku dari Langkah 1 dengan shortcut (misal `/ongkir`, `/order`, `/ready`).
-4. Upgrade dengan AI: hubungkan WA ke ChatGPT via tools seperti Wati/Respond.io (ada masa trial gratis) — atau cukup pakai balasan cepat dulu, itu sudah menghemat 70% waktu.
+Instruksi dasar:
 
-## Template Prompt: Latih "Kepribadian" Bot AI
+```text
+Kamu adalah asisten otomatis [nama toko].
+Jawab hanya dari INFORMASI TOKO di bawah.
+Jika informasi tidak tersedia atau dapat berubah, katakan bahwa admin perlu mengecek.
+Jangan mengarang stok, harga, ongkir, diskon, garansi, atau waktu tiba.
+Alihkan komplain, permintaan refund, negosiasi, dan kasus pembayaran ke admin.
+Jawab maksimal tiga kalimat dan beri opsi “ketik ADMIN”.
 
-Kalau tools-mu mendukung AI (atau kamu pakai AI untuk menyusun jawaban baku), pakai prompt ini untuk menentukan gaya bicara bot:
-
-```
-Kamu adalah CS online shop bernama [nama toko] yang menjual [produk].
-Kepribadianmu: ramah, santai, seperti kakak yang helpful.
-Bahasa: Indonesia santai, panggil pelanggan "kak".
-Aturan:
-- Jawab maksimal 3 kalimat, langsung ke inti
-- Jika tidak tahu jawabannya, katakan:
-  "Wah, untuk itu saya hubungkan ke admin ya kak 🙏"
-- Jangan pernah mengarang info stok, harga, atau ongkir
-- Akhiri jawaban dengan 1 pertanyaan lanjutan yang relevan
-  (contoh: "Mau saya bantu cek ongkir ke kota kakak?")
-
-Daftar info resmi toko (JANGAN keluar dari daftar ini):
-- Harga: [daftar harga]
-- Ongkir: [info ongkir]
-- Jam operasional: [jam]
-- Kebijakan retur: [kebijakan]
+INFORMASI TOKO:
+[tempel sumber yang sudah diperiksa]
 ```
 
-Prompt kedua — untuk mengubah jawaban kaku jadi natural:
+Labeli sistem sebagai asisten otomatis. Jangan berpura-pura bahwa pelanggan sedang berbicara dengan manusia.
 
-```
-Ubah jawaban CS berikut menjadi gaya chat WhatsApp yang ramah
-dan natural, maksimal 3 kalimat:
+## Alur eskalasi yang wajib ada
 
-[JAWABAN KAKU]
+Sistem harus mengalihkan ke manusia ketika:
 
-Aturan: pakai "kak", 1 emoji maksimal, tanpa bahasa formal
-seperti "dengan hormat" atau "terima kasih atas perhatiannya".
-```
+- pelanggan mengetik ADMIN;
+- informasi tidak ditemukan;
+- harga atau stok perlu pengecekan langsung;
+- ada komplain, retur, refund, atau pembayaran bermasalah;
+- pelanggan sudah dua kali menyatakan jawaban tidak membantu;
+- pesan mengandung data pribadi yang tidak perlu diproses bot.
 
-## Langkah 4: Uji Sebelum Live (15 Menit)
+Tuliskan jam admin dan perkiraan waktu respons yang masuk akal. Jangan menjanjikan lima menit jika tidak selalu bisa dipenuhi.
 
-Jangan langsung aktifkan. Minta 2–3 teman untuk "menyerang" bot dengan pertanyaan nyeleneh:
+## Uji 20 pertanyaan sebelum aktif
 
-- "kak ini ori gak?" (pertanyaan di luar daftar)
-- "ONGKIR KE PAPUA BERAPA???" (caps lock)
-- "p" (chat satu huruf)
-- Pertanyaan jam 2 pagi (uji pesan di luar jam kerja)
+Buat daftar yang mencakup:
 
-Catat semua yang gagal dijawab, perbaiki, ulangi. Bot yang lolos "serangan teman" biasanya siap menghadapi pelanggan asli.
+- lima pertanyaan FAQ persis;
+- lima variasi bahasa atau salah ketik;
+- tiga pertanyaan yang informasinya tidak ada;
+- tiga komplain atau retur;
+- dua permintaan berbicara dengan manusia;
+- dua pertanyaan sensitif, misalnya data pembayaran.
 
-## Contoh Nyata: Toko Hijab "Nura Collection" di Solo
+Nilai setiap jawaban:
 
-Nura menjual hijab via Instagram dan WhatsApp, rata-rata 40 chat masuk per hari. Sebelumnya, ia membalas sendiri 2–3 jam per hari.
+| Penilaian | Arti |
+|---|---|
+| Benar | Sesuai sumber dan membantu |
+| Perlu revisi | Arah benar tetapi kurang jelas |
+| Harus eskalasi | Bot tidak boleh menjawab sendiri |
+| Salah | Mengarang atau bertentangan dengan sumber |
 
-Setelah pasang Manychat (gratis):
-- Sapaan otomatis + menu 1-2-3-4 menangani 70% chat tanpa campur tangan
-- Pertanyaan ongkir & cara order terjawab dalam 5 detik, kapan pun
-- Waktu balas manual turun dari 3 jam jadi 45 menit per hari — hanya untuk chat kompleks dan closing
+Jangan aktifkan AI penuh jika masih ada jawaban “salah” pada harga, stok, retur, atau pembayaran.
 
-Biaya: Rp0. Hasil: tidak ada lagi calon pembeli yang kabur karena chat tidak dibalas.
+## Studi kasus simulasi: pengujian 20 pertanyaan
 
-## Contoh Script Sapaan per Jenis Usaha
+Ini skenario ilustrasi, bukan hasil toko nyata.
 
-Sapaan pertama menentukan segalanya. Ini tiga contoh yang bisa langsung dipakai:
+Sebuah toko aksesori membuat dokumen FAQ dan menguji asisten chat sebelum dipakai pelanggan.
 
-**Toko fashion:**
-> Halo kak! Selamat datang di [nama toko] 🙏
-> Ketik: 1=Lihat Katalog, 2=Cek Ongkir, 3=Cara Order, 4=Chat Admin
+| Hasil awal | Jumlah simulasi |
+|---|---:|
+| Benar | 12 |
+| Perlu revisi | 3 |
+| Harus eskalasi dan berhasil | 3 |
+| Salah | 2 |
 
-**Warung makan (pesan antar):**
-> Halo kak! Mau pesan makan? 😊
-> Ketik: 1=Lihat Menu, 2=Order Sekarang, 3=Jam Buka & Lokasi, 4=Chat Admin
+Dua jawaban salah berkaitan dengan stok. Bot menganggap produk tersedia karena daftar produk tidak memiliki kolom status. Tim kemudian mengubah aturan: setiap pertanyaan stok selalu dialihkan ke admin kecuali sumber stok diperbarui otomatis.
 
-**Jasa (laundry/salon):**
-> Halo kak! Ada yang bisa kami bantu? ✨
-> Ketik: 1=Daftar Harga, 2=Booking Jadwal, 3=Lokasi, 4=Chat Admin
+Pada uji kedua, tidak ada jawaban stok yang dikarang. Namun bot masih gagal memahami satu singkatan lokal. Singkatan itu ditambahkan sebagai variasi keyword.
 
-Perhatikan polanya: sapa → tawarkan 3-4 pilihan bernomor → selalu ada jalan ke admin. Jangan lebih dari 4 pilihan — pelanggan malas membaca.
+Metode: angka dibuat untuk menunjukkan proses quality assurance. Hasil implementasi nyata harus dicatat dari log milik usaha dengan data pelanggan disamarkan.
 
-## Cara Mengukur Apakah Botmu Bekerja
+## Privasi dan keamanan
 
-Setelah 2 minggu berjalan, cek tiga angka ini:
+Masukkan informasi seminimal mungkin ke layanan AI. Jangan menempel nomor telepon lengkap, alamat rumah, bukti transfer, atau percakapan pribadi ke tool publik tanpa dasar dan perlindungan yang sesuai.
 
-1. **Persentase chat terjawab otomatis** — target 60-80%. Terlalu rendah? Tambah keyword trigger. Terlalu tinggi (95%+)? Mungkin bot terlalu agresif dan pelanggan sulit mencapai admin.
-2. **Waktu respons rata-rata** — harus di bawah 1 menit untuk pesan otomatis.
-3. **Chat yang berakhir dengan pembelian** — bandingkan sebelum dan sesudah bot. Kenaikan 10-20% sudah bagus.
+Tetapkan masa penyimpanan log, batasi siapa yang bisa membaca percakapan, dan hapus data yang tidak dibutuhkan. Untuk pembayaran, arahkan pelanggan ke prosedur resmi dan admin manusia.
 
-Minta AI membantumu membaca data: paste ringkasan chat mingguan dan tanyakan pola pertanyaan apa yang belum terjawab bot — lalu tambahkan ke daftar jawaban.
+## Ukur setelah satu minggu
 
-## Yang Tidak Boleh Dilakukan Chatbot
+Catat:
 
-1. **Jangan pura-pura jadi manusia.** Kalau pelanggan tanya "ini robot ya?", jawab jujur: "Iya kak, saya asisten otomatis Nura Collection 🤖 — kalau butuh bantuan lebih lanjut saya hubungkan ke admin."
-2. **Jangan mengarang.** Bot yang mengarang info stok ("ready kak!" padahal kosong) lebih merusak daripada bot yang diam.
-3. **Jangan tanpa tombol darurat.** Selalu ada opsi "Chat Admin" di setiap tahap.
+- jumlah chat masuk;
+- jumlah yang selesai dengan FAQ;
+- jumlah yang dialihkan ke admin;
+- pertanyaan yang tidak terjawab;
+- jawaban salah atau komplain akibat otomasi;
+- waktu yang benar-benar dihemat admin.
 
-## Kesimpulan
+Persentase tinggi bukan tujuan jika pelanggan sulit mencapai manusia. Kualitas jawaban dan penyelesaian masalah lebih penting.
 
-Chatbot CS bukan teknologi masa depan — ini kebutuhan hari ini untuk toko online yang ingin terlihat profesional tanpa merekrut admin. Mulai dari yang gratis: petakan 10 pertanyaan, susun alur, rakit dalam satu sore, uji dengan teman.
+## Checklist sebelum digunakan
 
-Pelangganmu tidak peduli siapa yang menjawab jam 11 malam — yang penting mereka **dijawab**.
+- [ ] Sumber harga, stok, pengiriman, dan retur sudah diperiksa.
+- [ ] Pelanggan diberi tahu bahwa ini asisten otomatis.
+- [ ] Perintah ADMIN bekerja di setiap tahap.
+- [ ] Dua puluh pertanyaan uji sudah dijalankan.
+- [ ] Tidak ada jawaban salah pada area berisiko.
+- [ ] Pengelolaan data pelanggan sudah ditetapkan.
+- [ ] Ada pemilik proses yang memeriksa log tiap minggu.
 
-Mau memahami dasar-dasar otomatisasi lebih dalam sebelum pasang tools lanjutan? Pelajari step-by-step di [Learn](/learn). Untuk melihat tools chatbot dan AI lain yang cocok untuk tokomu, cek [AI Tools](/ai-tools).
+## Sumber dan metode
+
+Artikel ini menjelaskan metode desain dan pengujian, bukan menjamin asisten chat gratis, selalu aktif, atau mampu menyelesaikan persentase tertentu. Paket, batas penggunaan, integrasi, dan kebijakan penyedia berubah; periksa dokumentasi resmi sebelum memilih layanan.
+
+Baca juga: [Otomatisasi Balasan WhatsApp](/blog/otomasi-balasan-chat-wa-bisnis), [Kelola Komplain dan Retur](/blog/kelola-komplain-retur-ai), dan [Kebijakan Editorial](/kebijakan-editorial).
