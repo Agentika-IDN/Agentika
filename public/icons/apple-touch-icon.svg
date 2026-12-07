@@ -1,11 +1,9 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="ai3-apple-gradient" x1="22" y1="158" x2="158" y2="26" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6D3CF1" />
-      <stop offset="1" stop-color="#2FA8FF" />
-    </linearGradient>
-  </defs>
-  <rect x="10" y="10" width="160" height="160" rx="50" fill="url(#ai3-apple-gradient)" />
-  <path d="M90 44L121 96H59L90 44Z" stroke="white" stroke-width="9" stroke-linejoin="round" />
-  <path d="M67 120H113" stroke="white" stroke-width="9" stroke-linecap="round" />
+<svg width="180" height="180" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Agentika</title>
+  <rect width="48" height="48" fill="#080B12" />
+  <g transform="translate(4.8 4.8) scale(0.8)">
+    <path d="M12 39L24 10L36 39" stroke="#FD9F07" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M24 25Q24 30 29 30Q24 30 24 35Q24 30 19 30Q24 30 24 25Z" fill="#FD9F07" />
+    <circle cx="37" cy="11" r="2.75" fill="#405EFB" />
+  </g>
 </svg>

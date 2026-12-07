@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AGENTIKA Hub",
-    short_name: "AGENTIKA",
-    description: "Belajar Web3 & AI dalam satu platform.",
+    name: "Agentika — Platform AI untuk UMKM Indonesia",
+    short_name: "Agentika",
+    description: "Otomatisasi kerja & side hustle dengan AI untuk UMKM Indonesia.",
     start_url: "/",
     display: "standalone",
     background_color: "#080B12",
-    theme_color: "#6D3CF1",
+    theme_color: "#FD9F07",
     icons: [
       {
         src: "/icons/icon-192.svg",
