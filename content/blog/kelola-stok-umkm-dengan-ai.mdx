@@ -1,92 +1,59 @@
 ---
-title: 'Kelola Stok UMKM Pakai AI: Berhenti Kehabisan Barang yang Laris'
+title: 'Mengelola Stok UMKM: Catat Pemakaian dan Tentukan Kapan Pesan Ulang'
 slug: 'kelola-stok-umkm-dengan-ai'
 category: 'ai-tutorial'
 tags: ['umkm', 'stok', 'ai-tutorial', 'bisnis']
 date: '2026-10-20'
+updated: '2026-12-08'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
 published: true
-readingTime: 6
-wordCount: 960
+readingTime: 3
+wordCount: 496
 language: 'id'
 difficulty: 'beginner'
-description: 'Stok habis saat ramai itu kehilangan uang, stok menumpuk itu modal mati. Catat stok di spreadsheet, lalu minta AI menghitung kapan harus pesan lagi.'
+description: 'Buat catatan stok yang cocok untuk usaha, hitung kebutuhan pesan ulang dari pemakaian dan waktu pasok, lalu tinjau dengan data aktual.'
 ---
 
-# Kelola Stok UMKM Pakai AI: Berhenti Kehabisan Barang yang Laris
+# Mengelola Stok UMKM: Catat Pemakaian dan Tentukan Kapan Pesan Ulang
 
-Barang yang paling laris justru yang paling sering habis. Pembeli datang, stok kosong, dia pindah ke toko sebelah. Sebaliknya, barang yang jarang laku dibeli banyak-banyak dan menumpuk di gudang sampai kedaluwarsa. Dua-duanya bikin rugi, cuma jalannya beda.
+Pemilik toko dapat menjual barang terakhir tanpa tahu bahwa pesanan berikutnya baru datang beberapa hari lagi. Sebaliknya, membeli terlalu banyak juga mengikat uang dan ruang. Catatan stok membantu mengambil keputusan sebelum rak kosong atau barang menumpuk, tetapi hasilnya bergantung pada data pemakaian, waktu pasok, dan musim usaha. Mulailah dari barang yang paling penting untuk layanan, hitung fisik secara berkala, dan perbarui angka saat barang datang atau keluar. Contoh rumus berikut memberi titik awal untuk percakapan dengan supplier, bukan angka otomatis. AI bisa membantu menyusun tabel, tetapi tidak mengetahui stok nyata tanpa pemeriksaan.
 
-Masalahnya jarang di niat. Kebanyakan pemilik usaha kecil memang tidak punya catatan stok yang bisa dibaca. Stok diingat-ingat, atau ditulis di buku yang entah di mana. Selama penjualan masih sedikit, cara itu jalan. Begitu produknya belasan dan pembelinya ramai, ingatan mulai kalah.
+## Yang akan kamu dapat
 
-AI tidak bisa menggantikan catatan. Tapi kalau catatannya ada, AI bisa membaca pola dari catatan itu jauh lebih cepat daripada kamu menghitung manual. Artikel ini membahas urutannya: catat dulu, baru minta AI yang mengolah.
+- Tabel stok masuk-keluar yang mudah dicocokkan dengan jumlah fisik.
+- Rumus titik pesan ulang berdasarkan pemakaian dan waktu pasok.
+- Cara menguji asumsi tanpa memakai batas hari yang berlaku untuk semua barang.
 
-## Langkah 1: Catat stok masuk dan keluar di spreadsheet
+Waktu praktik: 30–45 menit untuk membuat daftar awal dan mengecek satu kelompok barang.
 
-Tidak perlu aplikasi inventaris berbayar. Google Sheets atau Excel cukup, dengan lima kolom: tanggal, nama produk, masuk, keluar, sisa. Setiap ada barang datang, tulis di kolom masuk. Setiap penjualan, tulis di kolom keluar. Sisa adalah hasil pengurangan yang bisa dihitung otomatis pakai rumus sederhana.
+## Catat pergerakan, bukan hanya saldo
 
-Bagian tersulitnya bukan medianya, tapi disiplinnya. Catat di hari yang sama, jangan ditumpuk sampai akhir pekan, karena di situlah angka mulai dikarang dari ingatan. Lima menit sehari biasanya cukup untuk toko dengan puluhan produk.
+Gunakan SKU, satuan, saldo awal, barang masuk, barang terpakai/terjual, penyesuaian, dan saldo akhir. Catat tanggal setiap perpindahan. Cocokkan saldo buku dengan hitung fisik; tulis selisih untuk ditelusuri, bukan langsung menghapusnya. Pisahkan barang rusak atau kedaluwarsa dari stok yang siap dijual.
 
-Kalau kamu sudah punya catatan penjualan dari aplikasi kasir atau dari riwayat order marketplace, itu lebih bagus lagi. Ekspor ke spreadsheet, dan kamu langsung punya bahan untuk langkah berikutnya.
+Pastikan satuan konsisten—misalnya pak, botol, atau kilogram. Jika satu supplier mengirim per dus dan penjualan memakai satuan, tulis konversi yang disepakati agar jumlah tidak salah.
 
-## Langkah 2: Minta AI menghitung kapan harus pesan lagi
+## Jadwalkan pemeriksaan fisik
 
-Konsepnya sederhana, namanya titik pesan ulang. Kamu perlu tahu tiga angka untuk tiap produk:
+Pilih frekuensi menurut nilai, risiko, dan kecepatan pergerakan barang. Barang penting atau mudah rusak mungkin memerlukan pemeriksaan lebih sering daripada perlengkapan yang jarang berubah. Catat tanggal hitung, petugas, jumlah aktual, dan koreksi; jangan mengubah saldo tanpa menyimpan alasan.
 
-- Rata-rata penjualan per hari
-- Berapa hari supplier mengirim sejak kamu pesan
-- Stok pengaman, yaitu cadangan untuk hari-hari ramai di luar rata-rata
+## Hitung titik pesan ulang dari data usaha
 
-Rumusnya: rata-rata penjualan harian dikali lama pengiriman, lalu tambah stok pengaman. Kalau hasilnya 114, artinya begitu stok menyentuh 114, kamu pesan hari itu juga. Bukan saat stok tinggal 10.
+Rumus awal: **titik pesan ulang = pemakaian rata-rata per hari × waktu pasok + buffer yang dipilih**. Gunakan riwayat yang cukup mewakili siklus usaha; produk musiman memerlukan catatan lebih dari satu periode yang relevan. Waktu pasok adalah rentang nyata dari pemesanan sampai barang bisa dipakai, bukan hanya janji supplier. Buffer dipilih berdasarkan risiko kehabisan dan kemampuan menyimpan, bukan persentase universal.
 
-Menghitung ini manual untuk 30 produk itu membosankan dan rawan salah. Di sinilah AI kepakai. Tempel data penjualan 30 hari dari spreadsheet kamu, dan minta AI menghitung ketiga angka itu untuk semua produk sekaligus, dalam bentuk tabel.
+AI dapat menghitung tabel anonim dan menunjukkan rumus, tetapi kamu perlu memeriksa satuan, lonjakan musiman, barang rusak, dan pesanan yang belum datang. Ubah asumsi bila ada pola baru.
 
-## Langkah 3: Baca pola musiman dari data sendiri
+## Simulasi ilustratif
 
-Rata-rata saja belum cukup, karena penjualan UMKM jarang rata. Ada pola hari gajian, pola akhir pekan, pola Ramadan dan Lebaran, pola musim hujan untuk produk tertentu. Data tiga bulan biasanya sudah memperlihatkan pola kasarnya.
+Ini simulasi, bukan hasil toko nyata. Pemakaian bahan latihan 3 unit per hari, waktu pasok 4 hari, dan buffer 5 unit menghasilkan titik pesan ulang 17 unit: (3 × 4) + 5. Angka tersebut hanya menunjukkan operasi hitung. Sumber: asumsi simulasi, bukan rekomendasi stok. Yang tidak ditangkap: permintaan dapat berubah, pengiriman bisa terlambat, dan kapasitas simpan mungkin terbatas.
 
-Minta AI membandingkan penjualan per minggu dan menandai produk yang naik turunnya mengikuti pola tertentu. Hasilnya bukan ramalan pasti. Anggap saja pengingat: bulan depan produk A biasanya naik, jadi pesan lebih awal dan sedikit lebih banyak. Keputusan terakhir tetap di kamu, karena kamu yang tahu ada promo kompetitor atau jalan di depan toko sedang ditutup untuk galian.
+## Checklist pengendalian stok
 
-Contoh polanya gampang ditebak setelah data bicara. Toko bahan kue biasanya melihat tepung, mentega, dan cokelat naik dua sampai tiga minggu sebelum Lebaran, lalu turun tajam sesudahnya. Warung kopi naik di tanggal muda dan turun di tanggal tua. Kalau pola seperti itu muncul di datamu, titik pesan ulang untuk minggu-minggu ramai perlu dinaikkan sementara, bukan disamakan dengan minggu biasa.
+- [ ] Satuan dan ID barang konsisten di semua catatan.
+- [ ] Stok fisik dicocokkan dan selisih diselidiki.
+- [ ] Titik pesan ulang memakai pemakaian serta waktu pasok aktual.
+- [ ] Produk musiman, rusak, dan pesanan tertunda ditangani terpisah.
 
-## Template prompt: hitung titik pesan ulang
+## Sumber dan metode
 
-Salin prompt ini, lalu tempel data penjualanmu di bawahnya (dari spreadsheet, pilih semua, salin, tempel):
-
-```text
-Berikut data penjualan toko saya selama 30 hari terakhir.
-Kolomnya: tanggal, nama produk, jumlah terjual.
-
-Untuk setiap produk, hitung:
-1. Rata-rata penjualan per hari
-2. Perkiraan stok habis dalam berapa hari, jika stok saat ini saya tulis di bawah data
-3. Titik pesan ulang, dengan asumsi pengiriman supplier 2 hari dan stok pengaman sebesar 1 hari penjualan
-
-Sajikan hasilnya dalam tabel, urutkan dari yang paling cepat habis.
-Tandai produk yang stoknya akan habis dalam 3 hari atau kurang.
-```
-
-Sesuaikan dua angka di prompt itu dengan keadaan tokomu: lama pengiriman supplier dan stok pengaman. Supplier yang sering telat butuh pengaman lebih tebal.
-
-## Contoh perhitungan
-
-Sebuah toko kelontong menjual mi instan merek tertentu. Dari data 30 hari, rata-ratanya 38 bungkus per hari. Supplier mengirim dalam 2 hari. Stok pengaman dipatok 1 hari penjualan, yaitu 38 bungkus.
-
-Titik pesan ulangnya: 38 dikali 2, tambah 38, hasilnya 114 bungkus. Jadi pemilik toko tidak menunggu rak kosong. Begitu hitungan stok mencapai 114, dia pesan. Saat kiriman datang dua hari kemudian, stok masih tersisa sekitar 38, dan dia tidak pernah kehabisan di tengah hari ramai.
-
-Angka ini tidak sakral. Setelah sebulan, hitung ulang dari data terbaru, karena rata-rata penjualan berubah.
-
-## Yang tidak bisa dilakukan AI
-
-AI hanya membaca data yang kamu berikan. Ia tidak tahu supplier langgananmu sedang bermasalah, tidak tahu ada dua karton rusak di pojok gudang, dan tidak tahu kompetitor sebelah sedang diskon besar. Karena itu angka dari AI tetap perlu dicek dengan stok fisik, setidaknya seminggu sekali. Selisih antara catatan dan fisik itu normal, dan justru dari selisih itu kamu tahu ada yang bocor, entah karena salah catat, barang rusak, atau hilang.
-
-Satu hal lagi: jangan tempel data yang memuat informasi pribadi pelanggan ke AI publik. Untuk urusan stok, yang dibutuhkan hanya tanggal, produk, dan jumlah. Nama dan nomor HP pembeli tidak perlu ikut.
-
-## Kesalahan yang sering terjadi
-
-Kesalahan pertama, memesan berdasarkan rasa laris. Produk yang terlihat laris belum tentu paling cepat habis, dan produk yang sepi di etalase kadang justru habis duluan karena stok awalnya memang sedikit.
-
-Kesalahan kedua, menghitung rata-rata dari data yang terlalu pendek. Tiga hari penjualan tidak menggambarkan apa-apa. Pakai minimal 30 hari.
-
-Kesalahan ketiga, berhenti di perhitungan. Titik pesan ulang tidak berguna kalau tidak ada kebiasaan melihat stok setiap hari. Pasang pengingat sederhana: cek daftar produk yang mendekati titik pesan ulang setiap pagi sebelum toko buka, cukup lima menit.
-
-Mulai dari yang paling gampang: pilih 5 produk terlarismu, catat stoknya mulai hari ini, dan setelah 30 hari jalankan prompt di atas. Dari situ polanya akan kelihatan sendiri.
+Rumus titik pesan ulang adalah alat perencanaan sederhana; nominal merupakan ilustrasi aritmetika dan bukan standar industri. Keputusan akhir perlu melihat riwayat usaha sendiri. Diperbarui 8 Desember 2026. Lihat [stok yang tidak bergerak](/blog/kelola-stok-mati-ai), [mengatur produksi pre-order](/blog/jadwal-produksi-preorder-ai), [mengelola supplier](/blog/kelola-supplier-restok-ai), dan [merapikan pesanan](/blog/rapikan-pesanan-multi-channel-ai).
