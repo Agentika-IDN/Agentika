@@ -54,6 +54,9 @@ export async function generateMetadata({ params }: LearnPageProps): Promise<Meta
     title: page.title,
     description: page.excerpt,
     alternates: { canonical: `/learn/${slugPath}` },
+    robots: page.noindex
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
   }
 }
 

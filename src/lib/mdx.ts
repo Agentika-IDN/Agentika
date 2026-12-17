@@ -41,6 +41,7 @@ export interface PostMetadata {
   language?: string
   slug: string
   order?: number
+  noindex?: boolean
 }
 
 interface LearnPage {

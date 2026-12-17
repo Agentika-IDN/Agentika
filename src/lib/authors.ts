@@ -8,9 +8,9 @@ export type AuthorProfile = {
 
 const DEFAULT_AUTHOR: AuthorProfile = {
   name: "Abraham Yusuf",
-  role: "Web Developer & AI Automation Builder — Tim Veragent",
-  bio: "Pengembang web dan praktisi otomatisasi AI yang membangun ekosistem Agentika untuk membantu UMKM Indonesia memanfaatkan tools AI secara praktis dalam operasional harian.",
-  url: "https://www.agentika.web.id/tentang",
+  role: "Web Developer & AI Automation Builder",
+  bio: "Pengembang web dan praktisi otomatisasi AI yang membangun Agentika untuk membantu UMKM Indonesia memanfaatkan tools AI secara praktis dalam operasional harian. Menulis dan memeriksa setiap artikel berdasarkan uji langsung terhadap tool yang dibahas.",
+  url: "https://www.agentika.web.id/penulis/abraham-yusuf",
   sameAs: [
     "https://github.com/abraham-yusuf",
     "https://www.linkedin.com/in/abraham-yusuf",
@@ -20,6 +20,7 @@ const DEFAULT_AUTHOR: AuthorProfile = {
 
 const AUTHORS: Record<string, AuthorProfile> = {
   "abraham yusuf": DEFAULT_AUTHOR,
+  "abraham-yusuf": DEFAULT_AUTHOR,
   admin: DEFAULT_AUTHOR,
 }
 
