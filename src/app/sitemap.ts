@@ -7,7 +7,9 @@ const baseUrl = env.NEXT_PUBLIC_APP_URL ?? "https://www.agentika.web.id"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPosts = getPublishedBlogPosts()
-  const learnPages = getAllFilesMetadata("learn")
+  // Halaman learn dengan frontmatter `noindex: true` (stub yang belum
+  // dikembangkan) tidak ikut dipromosikan ke mesin pencari.
+  const learnPages = getAllFilesMetadata("learn").filter((page) => page.noindex !== true)
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { path: "", priority: 1 },
@@ -15,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/learn", priority: 0.9 },
     { path: "/faq", priority: 0.8 },
     { path: "/tentang", priority: 0.6 },
+    { path: "/penulis/abraham-yusuf", priority: 0.5 },
     { path: "/kontak", priority: 0.6 },
     { path: "/kebijakan-editorial", priority: 0.55 },
     { path: "/privasi", priority: 0.55 },

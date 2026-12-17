@@ -1,22 +1,85 @@
 ---
 title: "LLM API Primer"
 order: 3
-authors: ["admin"]
-excerpt: "Memahami request/response, token, dan streaming pada API LLM."
+author: "Abraham Yusuf"
+authors: ["abraham-yusuf"]
+excerpt: "Memahami request/response, token, biaya, dan streaming pada API LLM — kapan usaha kecil butuh API dan kapan cukup aplikasi chat."
 ---
 
 # LLM API Primer
 
-Saat integrasi ke aplikasi, kita biasanya memanggil endpoint model lewat HTTP API.
+Selama ini mungkin Anda memakai AI lewat aplikasi chat: buka web, ketik pertanyaan, dapat jawaban. **API (Application Programming Interface)** adalah pintu lain ke model yang sama — tapi untuk program, bukan manusia. Lewat API, aplikasi Anda bisa mengirim teks ke model dan menerima jawaban secara otomatis, tanpa ada orang yang membuka browser. Ini fondasi semua otomatisasi: balasan chat otomatis, rekap yang dibuat sendiri, deskripsi produk yang terbit dari spreadsheet.
 
-## Komponen request umum
+Lesson ini menjelaskan cara kerja API LLM cukup dalam untuk memutuskan kapan Anda membutuhkannya, dan cukup teknis untuk membaca dokumentasi provider mana pun.
 
-- model
-- messages / prompt
-- temperature
-- max tokens
+## Kapan butuh API, kapan cukup chat
+
+| Kebutuhan | Cukup aplikasi chat? | Butuh API? |
+|---|---|---|
+| Sesekali membuat draf caption | Ya | Tidak |
+| Membalas 5–10 chat per hari dengan template | Ya (copy-paste) | Belum |
+| Puluhan-ratusan balasan/ hari, otomatis | Tidak | Ya |
+| Deskripsi produk terbit otomatis dari spreadsheet | Tidak | Ya |
+| Chatbot di website yang menjawab dari katalog | Tidak | Ya |
+
+Aturan praktis: **API masuk akal ketika volume pekerjaan membuat copy-paste manual lebih mahal daripada biaya API plus setup.** Untuk sebagian besar UMKM, aplikasi chat plus template prompt sudah cukup — jangan membangun infrastruktur sebelum volumenya menuntut.
+
+## Anatomi request
+
+Hampir semua provider LLM memakai pola request yang sama: kirim JSON berisi model yang dipilih dan daftar pesan. Contoh bentuk umum (ilustratif, nama endpoint dan parameter bisa berbeda per provider — selalu cek dokumentasi resmi):
+
+```json
+{
+  "model": "nama-model",
+  "messages": [
+    {"role": "system", "content": "Kamu admin toko baju muslim di Solo. Jawab ramah, maksimal 3 kalimat."},
+    {"role": "user", "content": "Kak, bisa COD ke Semarang?"}
+  ],
+  "temperature": 0.4,
+  "max_tokens": 200
+}
+```
+
+Empat komponen yang wajib dipahami:
+
+- **model** — varian yang dipakai. Model besar lebih pintar tapi lebih mahal dan lambat; model kecil cukup untuk tugas sederhana seperti klasifikasi atau balasan pendek.
+- **messages** — riwayat percakapan. `system` mengatur perilaku global (setara prompt role+constraints), `user` adalah input, `assistant` adalah jawaban model sebelumnya. Untuk melanjutkan percakapan, kirim ulang riwayatnya — API pada dasarnya stateless.
+- **temperature** — tingkat "keberanian" model memilih kata. Rendah (0–0.3) untuk tugas faktual dan konsisten; tinggi (0.7+) untuk ide kreatif. Untuk balasan pelanggan, rendah lebih aman.
+- **max_tokens** — batas panjang output. Membatasi biaya dan mencegah jawaban bertele-tele.
+
+## Anatomi response dan token
+
+Response memuat teks jawaban plus **usage**: jumlah token input dan output yang terpakai. Token adalah potongan kata (bahasa Indonesia sering terpecah lebih banyak token daripada Inggris). Biaya API dihitung dari sini:
+
+```
+biaya = (token_input × harga_input) + (token_output × harga_output)
+```
+
+Contoh estimasi dengan asumsi yang harus Anda ganti dengan harga resmi provider saat membaca: jika satu balasan memakai 300 token input + 100 token output, dan harga model kecil kelas $0,1/juta token input serta $0,3/juta output (angka ilustratif, bukan harga provider mana pun), maka 1.000 balasan ≈ $0,03 + $0,03 = $0,06. Poinnya bukan angka persisnya — tapi **cara menghitungnya**: selalu mulai dari volume × token per pekerjaan × harga resmi per token. Harga berubah; cek halaman pricing provider sebelum memutuskan.
 
 ## Streaming vs non-streaming
 
-- **Non-streaming**: jawaban dikirim setelah selesai.
-- **Streaming**: jawaban dikirim bertahap agar UX terasa lebih cepat.
+- **Non-streaming**: program menunggu sampai seluruh jawaban selesai, baru diterima utuh. Simpel, cocok untuk proses background (rekap, generate deskripsi).
+- **Streaming**: jawaban dikirim potongan demi potongan (server-sent events), sehingga chatbot bisa menampilkan teks "mengetik" secara real-time. UX lebih hidup, kode sedikit lebih rumit.
+
+Untuk otomatisasi internal, non-streaming hampir selalu cukup. Streaming relevan hanya untuk antarmuka chat yang dilihat manusia langsung.
+
+## Hal operasional yang wajib ditangani
+
+1. **Error dan retry.** API bisa mengembalikan error sementara (rate limit, timeout). Program harus retry dengan jeda, bukan crash — dan tidak retry tanpa batas.
+2. **Rate limit.** Provider membatasi request per menit. Otomatisasi yang mengirim 500 pesan sekaligus harus mengantri.
+3. **Biaya runaway.** Pasang batas harian di sisi program (jumlah request maksimum), bukan hanya mengandalkan limit provider.
+4. **Keamanan API key.** Key adalah credential berbayar: simpan di environment variable/secret manager, **jangan pernah** di kode frontend, repository publik, atau log. Key yang bocor bisa dipakai orang lain atas biaya Anda.
+5. **Data pelanggan.** Sama seperti chat: jangan kirim data sensitif tanpa kebijakan privasi yang jelas dari provider.
+
+## Jalur belajar lanjutan
+
+Setelah paham bentuk request/response, langkah berikutnya adalah memilih provider dan menulis integrasi pertama — dibahas di lesson [Integrasi LLM](/learn/ai-basics/llm-integration-cost-optimization) dan track [AI Automation](/learn/ai-automation/01-pengantar-otomatisasi-umkm). Untuk sekadar memakai prompt dengan baik tanpa kode, [Prompt Engineering Fundamentals](/learn/ai-basics/prompt-engineering-fundamentals) sudah cukup.
+
+## Ringkasan
+
+- API = pintu ke model untuk program; masuk akal ketika volume membuat manual tidak efisien.
+- Request: model + messages (system/user/assistant) + temperature + max_tokens.
+- Biaya = volume × token × harga resmi; selalu hitung dengan asumsi yang ditulis.
+- Non-streaming untuk otomatisasi; streaming untuk UX chat real-time.
+- Tangani retry, rate limit, batas biaya, dan keamanan key sejak hari pertama.

@@ -136,7 +136,7 @@ AGENTIKA/
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/veragent/Agentika.git
+git clone https://github.com/Agentika-IDN/Agentika.git
 cd Agentika
 
 # 2. Install dependencies

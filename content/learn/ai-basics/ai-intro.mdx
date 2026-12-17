@@ -1,18 +1,75 @@
 ---
 title: "Pengantar AI Modern"
 order: 1
-authors: ["admin"]
-excerpt: "Mengenal konsep dasar AI, machine learning, dan LLM untuk pemula."
+author: "Abraham Yusuf"
+authors: ["abraham-yusuf"]
+excerpt: "Mengenal konsep dasar AI, machine learning, dan LLM untuk pemula — dengan contoh pekerjaan UMKM sehari-hari dan batasannya."
 ---
 
 # Pengantar AI Modern
 
-Artificial Intelligence (AI) adalah cabang ilmu komputer yang berfokus membuat mesin mampu melakukan tugas yang biasanya membutuhkan kecerdasan manusia.
+Artificial Intelligence (AI) adalah cabang ilmu komputer yang membuat mesin mampu mengerjakan tugas yang biasanya butuh kecerdasan manusia: memahami bahasa, mengenali gambar, menyusun teks, sampai mengambil keputusan sederhana. Untuk pemilik usaha kecil, AI paling terasa manfaatnya bukan sebagai robot canggih, melainkan sebagai alat bantu kerja: membalas chat pelanggan lebih cepat, membuat draf deskripsi produk, atau merangkum catatan penjualan.
 
-## Tiga istilah penting
+Lesson ini membangun fondasi istilah dan cara berpikir yang dipakai di seluruh track AI Basics. Tidak ada kode di sini — yang ada adalah pemahaman kapan AI cocok dipakai dan kapan tidak.
 
-1. **AI**: payung besar semua teknik kecerdasan buatan.
-2. **Machine Learning**: model belajar dari data.
-3. **Deep Learning**: machine learning berbasis neural network.
+## Peta istilah: AI, ML, deep learning, LLM
 
-> Tujuan awal belajar AI bukan langsung membangun model besar, tetapi memahami pola masalah yang cocok diselesaikan AI.
+Empat istilah ini sering tertukar. Hubungannya bertingkat, bukan sejajar:
+
+1. **AI (kecerdasan buatan)** — payung besar semua teknik yang membuat mesin berperilaku "cerdas", termasuk aturan sederhana yang ditulis manual.
+2. **Machine Learning (ML)** — bagian dari AI di mana model belajar pola dari data, bukan diprogram aturan satu per satu. Contoh: filter spam email belajar dari ribuan email yang ditandai pengguna.
+3. **Deep Learning** — bagian dari ML yang memakai neural network berlapis. Teknik ini yang membuat pengenalan wajah dan terjemahan mesin melompat jauh sejak 2012.
+4. **LLM (Large Language Model)** — deep learning yang dilatih pada teks sangat besar untuk memprediksi kata berikutnya. ChatGPT, Gemini, Claude, dan Llama adalah LLM. Karena dilatih pada teks, LLM bisa menulis, merangkum, menerjemahkan, dan menjawab pertanyaan.
+
+Satu istilah tambahan yang penting: **AI generatif** adalah AI yang menghasilkan konten baru (teks, gambar, audio), bukan sekadar mengklasifikasi. LLM adalah AI generatif untuk teks; tool seperti Midjourney untuk gambar.
+
+## Apa yang LLM benar-benar lakukan
+
+LLM tidak "mengetahui" sesuatu seperti database. Ia memprediksi kelanjutan teks yang paling masuk akal berdasarkan pola dari data latihnya. Dua konsekuensi praktis:
+
+- **Ia pandai bahasa, tidak pandai fakta baru.** Menulis ulang kalimat, mengubah nada, merangkum, membuat draf — sangat bisa diandalkan. Menyebutkan harga terbaru, aturan pajak yang baru berubah, atau stok toko Anda — tidak bisa, kecuali datanya diberikan.
+- **Ia bisa salah dengan yakin (hallucination).** LLM dapat mengarang nama fitur, angka, atau kutipan yang terdengar meyakinkan. Karena itu setiap output yang memuat fakta harus diverifikasi ke sumber resmi sebelum dipakai. Ini aturan main di semua artikel Agentika.
+
+## Cocok dan tidak cocok untuk pekerjaan UMKM
+
+Pola masalah yang cocok diselesaikan LLM punya ciri: berulang, berbasis teks, dan hasilnya bisa diperiksa manusia dengan cepat.
+
+| Pekerjaan | Cocok? | Alasan |
+|---|---|---|
+| Draf balasan chat pelanggan | Ya | Teks berulang, nada bisa diatur, manusia tinggal cek |
+| Deskripsi produk dari foto/catatan | Ya | Pola jelas, hasil mudah dikoreksi |
+| Merangkum rekap penjualan mingguan | Ya | Data diberikan, tugasnya meringkas |
+| Menghitung pajak atau laporan keuangan final | Tidak | Butuh akurasi angka mutlak; pakai spreadsheet, AI hanya bantu menjelaskan |
+| Menentukan harga jual berdasarkan data pasar terkini | Tidak sendiri | LLM tidak punya data pasar real-time |
+| Menyimpan dan mengingat data pelanggan | Tidak | LLM bukan database; pakai spreadsheet/aplikasi |
+
+Prinsipnya: **AI mengerjakan draf dan pola, manusia memegang keputusan dan angka.**
+
+## Token: satuan kerja dan biaya LLM
+
+LLM memproses teks dalam potongan bernama **token** — kira-kira 3/4 kata dalam bahasa Inggris, atau sekitar 1/2 kata dalam bahasa Indonesia (satu kata Indonesia sering terpecah jadi beberapa token). Dua hal praktis:
+
+- Setiap model punya **context window**: batas total token (input + output) dalam satu percakapan. Dokumen panjang bisa terpotong jika melebihi batas.
+- Layanan API menghitung biaya per token input dan output. Chat gratisan membatasi jumlah pesan; API berbayar menghitung pemakaian. Estimasi biaya selalu menyebut asumsi jumlah token — jangan percaya angka pasti tanpa rumus.
+
+## Privasi: apa yang tidak boleh dimasukkan
+
+Sebelum memakai tool AI apa pun untuk kerja usaha, pegang aturan ini:
+
+- Jangan masukkan KTP, password, nomor rekening, atau dokumen rahasia pelanggan ke AI publik.
+- Data pelanggan (nama + nomor HP + alamat) sebaiknya disamarkan dulu; banyak tool memakai input untuk pelatihan kecuali diatur lain.
+- Untuk data sensitif, pilih tool dengan kebijakan privasi bisnis yang jelas, atau jalankan model lokal.
+
+## Mulai dari satu pekerjaan, bukan dari teknologi
+
+Cara masuk yang paling sehat untuk pemilik usaha: pilih **satu** pekerjaan teks yang paling sering menyita waktu (misalnya membalas pertanyaan "masih ready?" dan "ongkir berapa?"), coba satu tool gratis untuk pekerjaan itu selama seminggu, catat waktu yang dihemat dan kesalahan yang muncul, baru putuskan lanjut atau tidak. Jangan mulai dari "saya harus pakai AI" — mulai dari "pekerjaan mana yang membosankan dan berulang".
+
+## Ringkasan
+
+- AI ⊃ ML ⊃ deep learning ⊃ LLM; LLM adalah mesin prediksi teks, bukan database fakta.
+- Kekuatan LLM: bahasa, draf, rangkuman. Kelemahan: fakta baru, angka presisi, hallucination.
+- Verifikasi setiap klaim faktual dari AI ke sumber resmi.
+- Jaga data sensitif; jangan masukkan ke AI publik.
+- Mulai dari satu pekerjaan berulang, ukur hasilnya, baru berkembang.
+
+Lesson berikutnya membahas cara memberi instruksi yang baik ke LLM: [Prompt Engineering Fundamentals](/learn/ai-basics/prompt-engineering-fundamentals).

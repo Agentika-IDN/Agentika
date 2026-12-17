@@ -1,29 +1,72 @@
 ---
 title: "RAG & Vector Search"
 order: 8
-authors: ["admin"]
-excerpt: "Menggabungkan LLM dengan retrieval supaya jawaban lebih akurat dan ter-update."
+author: "Abraham Yusuf"
+authors: ["abraham-yusuf"]
+excerpt: "Menggabungkan LLM dengan retrieval dokumen supaya jawaban berbasis data usaha sendiri — cara kerja, kapan layak dipakai, dan kapan berlebihan untuk UMKM."
 ---
 
 # RAG & Vector Search
 
-Retrieval-Augmented Generation (RAG) menambahkan konteks dari dokumen sebelum LLM menjawab.
+LLM tidak tahu katalog produk Anda, kebijakan retur toko Anda, atau isi SOP tim Anda. Jika ditanya, ia akan menjawab dari pola umum — atau mengarang. **RAG (Retrieval-Augmented Generation)** adalah pola untuk menutup celah itu: sebelum model menjawab, sistem mengambil potongan dokumen yang relevan dari data Anda sendiri, lalu menyertakannya ke prompt sebagai konteks. Jawaban menjadi berbasis sumber yang bisa diperiksa, bukan tebakan.
 
-## Kenapa RAG Penting?
+Ini pola di balik hampir semua "chatbot yang tahu dokumen perusahaan" — dan penting dipahami sebelum Anda memutuskan membangunnya, karena untuk banyak kasus UMKM ada alternatif yang jauh lebih murah.
 
-- LLM tidak selalu punya data terbaru.
-- Mengurangi hallucination.
-- Memungkinkan jawaban berbasis sumber internal.
+## Masalah yang diselesaikan RAG
 
-## Cara Kerja Singkat
+Tiga keterbatasan LLM polos:
 
-1. Ubah dokumen menjadi embedding.
-2. Simpan embedding di vector database.
-3. Ambil top-k konteks berdasarkan query.
-4. LLM menjawab dengan konteks tersebut.
+1. **Tidak punya data internal Anda.** Katalog, harga, stok, kebijakan — tidak ada di data latihnya.
+2. **Pengetahuannya berhenti di tanggal latih.** Aturan atau harga yang berubah setelah itu tidak diketahui.
+3. **Hallucination.** Tanpa sumber, model bisa mengarang jawaban yang terdengar yakin.
 
-## Kapan Dipakai?
+RAG menyerang ketiganya dengan satu ide: **beri model sumbernya setiap kali menjawab**, dan minta ia menjawab hanya dari sumber itu.
 
-- FAQ perusahaan
-- Riset dokumen panjang
-- Chatbot support pelanggan
+## Cara kerja, langkah demi langkah
+
+Misalnya Anda ingin chatbot yang menjawab pertanyaan pelanggan dari dokumen FAQ dan katalog toko:
+
+1. **Kumpulkan dokumen.** FAQ, deskripsi produk, kebijakan pengiriman — dalam bentuk teks.
+2. **Pecah jadi potongan (chunking).** Dokumen panjang dipotong jadi bagian kecil, misalnya per pertanyaan FAQ atau per produk. Potongan terlalu besar membuat retrieval tidak presisi; terlalu kecil kehilangan konteks.
+3. **Ubah tiap potongan jadi embedding.** Embedding adalah representasi angka dari "makna" teks, dihasilkan model khusus. Teks dengan makna mirip punya embedding yang berdekatan — "ongkos kirim ke Bandung" dekat dengan "biaya pengiriman ke Jawa Barat" meski kata-katanya berbeda. Inilah kenapa pencarian makna (vector search) lebih baik daripada pencarian kata kunci untuk kasus ini.
+4. **Simpan di vector database.** Pilihan umum: pgvector (PostgreSQL), Qdrant, Chroma, atau layanan managed. Untuk skala kecil, ini komponen yang bisa sangat sederhana.
+5. **Saat pertanyaan masuk:** ubah pertanyaan jadi embedding, ambil **top-k** potongan paling dekat (k biasanya 3–8), lalu susun prompt: instruksi + potongan sumber + pertanyaan.
+6. **Model menjawab dari konteks itu**, idealnya dengan menyebut sumbernya ("menurut kebijakan pengiriman, ...").
+
+## Kenapa ini mengurangi hallucination
+
+Model diminta menjawab dari teks yang ada di depan "matanya", bukan dari ingatan latihnya. Ditambah instruksi tegas — "jika jawabannya tidak ada di konteks, katakan tidak tahu" — tingkat karangan turun drastis. Turun, bukan nol: model tetap bisa salah menafsirkan sumber, jadi jawaban bernilai tinggi (harga, kebijakan) tetap perlu mekanisme pemeriksaan.
+
+## Kapan RAG layak, kapan berlebihan
+
+Ini bagian terpenting untuk pemilik usaha kecil. RAG punya biaya nyata: setup embedding + vector store, perawatan dokumen (setiap harga berubah, indeks harus diperbarui), dan pengujian retrieval.
+
+| Kondisi | Rekomendasi |
+|---|---|
+| FAQ < 30 pertanyaan, jarang berubah | **Tidak perlu RAG.** Tempel seluruh FAQ ke system prompt chatbot, atau pakai fitur "knowledge base" bawaan platform chatbot |
+| Katalog puluhan produk, update mingguan | Mulai dari spreadsheet + prompt terisi data; RAG jika volume tanya jawab tinggi |
+| Ratusan dokumen SOP/katalog, banyak yang bertanya tiap hari | RAG layak dipertimbangkan |
+| Dokumen sensitif pelanggan | Pikirkan dulu privasi dan izin sebelum mengindeks apa pun |
+
+Alternatif antara yang sering terlupa: **structured prompt** — program mengisi template prompt dengan data terbaru dari spreadsheet/database setiap kali menjawab. Tanpa embedding, tanpa vector store, dan datanya selalu segar. Untuk katalog yang terstruktur, ini sering lebih akurat daripada RAG.
+
+## Batasan RAG yang harus diketahui
+
+- **Retrieval gagal = jawaban gagal.** Jika potongan yang diambil tidak relevan, model menjawab dari konteks yang salah. Kualitas chunking dan embedding menentukan segalanya.
+- **Dokumen basi tetap berbahaya.** RAG tidak memperbarui dirinya sendiri; harus ada proses update indeks setiap sumber berubah.
+- **Biaya bertambah**: embedding saat indexing + token konteks yang lebih besar di setiap request.
+- **Bukan pengganti database.** Untuk pertanyaan presisi ("stok produk X berapa?"), query langsung ke database lebih akurat daripada retrieval teks.
+
+## Menguji retrieval sebelum dipakai pelanggan
+
+Sebelum chatbot RAG dibuka ke pelanggan, uji dengan 15–20 pertanyaan nyata yang paling sering masuk, termasuk pertanyaan jebakan: produk yang tidak dijual, kebijakan yang tidak ada di dokumen, dan pertanyaan di luar topik. Untuk setiap pertanyaan, periksa dua hal: apakah potongan sumber yang diambil benar-benar relevan, dan apakah jawaban menyebut fakta yang tidak ada di sumber. Jika lebih dari satu-dua jawaban meleset, perbaiki chunking dan instruksi dulu — jangan launch dengan harapan "nanti juga belajar sendiri", karena RAG tidak belajar dari pemakaian.
+
+## Ringkasan
+
+- RAG = ambil dokumen relevan → sertakan ke prompt → model menjawab dari sumber.
+- Vector search mencari berdasarkan makna, bukan kata kunci; embedding adalah representasi angkanya.
+- Untuk FAQ kecil dan katalog terstruktur, tempel-konteks atau structured prompt sering lebih murah dan lebih akurat.
+- RAG layak ketika dokumen banyak, berubah-ubah, dan volume pertanyaan tinggi.
+- Perawatan indeks dan pemeriksaan jawaban tetap tanggung jawab manusia.
+
+Lanjutan praktis: track [AI Automation](/learn/ai-automation/01-pengantar-otomatisasi-umkm) membahas membangun chatbot sederhana, dan [Chatbot CS Gratis untuk Toko Online](/blog/chatbot-cs-gratis-toko-online) membandingkan opsi tanpa kode.

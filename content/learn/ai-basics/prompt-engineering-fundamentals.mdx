@@ -1,22 +1,83 @@
 ---
 title: "Prompt Engineering Fundamentals"
 order: 2
-authors: ["admin"]
-excerpt: "Cara menulis prompt yang jelas, terukur, dan konsisten."
+author: "Abraham Yusuf"
+authors: ["abraham-yusuf"]
+excerpt: "Cara menulis prompt yang jelas, terukur, dan konsisten — struktur, contoh before-after untuk usaha kecil, dan cara memperbaiki output yang meleset."
 ---
 
 # Prompt Engineering Fundamentals
 
-Prompt adalah instruksi yang kita berikan ke model AI. Prompt yang baik membuat output lebih akurat.
+Prompt adalah instruksi yang kita berikan ke model AI. Kualitas output berbanding lurus dengan kejelasan instruksi: prompt yang kabur menghasilkan jawaban kabur, prompt yang spesifik menghasilkan jawaban yang bisa langsung dipakai. Kabar baiknya, menulis prompt yang baik bukan bakat — ini keterampilan dengan pola yang bisa dilatih, dan pelajaran ini membahas pola dasarnya.
 
-## Formula sederhana
+## Anatomi prompt: lima komponen
 
-Gunakan struktur: **Role + Context + Task + Constraints + Output Format**.
+Prompt yang lengkap memuat lima unsur. Tidak semua wajib setiap saat, tapi semakin banyak yang relevan diisi, semakin kecil kemungkinan output meleset:
 
-## Contoh
+1. **Role** — siapa yang harus diperankan model. ("Kamu admin toko online yang membalas chat pelanggan.")
+2. **Context** — informasi latar yang dibutuhkan. ("Toko ini menjual baju muslim, harga 80–200 ribu, pengiriman dari Solo, COD tersedia untuk area tertentu.")
+3. **Task** — satu pekerjaan yang jelas. ("Buat draf balasan untuk pertanyaan 'apakah bisa COD ke Semarang?'")
+4. **Constraints** — batasan yang harus dipatuhi. ("Maksimal 3 kalimat, jangan menjanjikan sesuatu yang tidak ada di konteks, nada ramah.")
+5. **Output format** — bentuk hasil yang diinginkan. ("Jawab langsung teks balasannya, tanpa penjelasan tambahan.")
 
-- Role: "Kamu editor teknologi"
-- Context: "Artikel untuk pembaca pemula"
-- Task: "Jelaskan smart contract"
-- Constraints: "Maksimal 300 kata"
-- Output: "Gunakan bullet list"
+## Before–after: contoh nyata pekerjaan usaha
+
+**Before (kabur):**
+
+> buatkan balasan chat pelanggan
+
+Output model akan generik, mungkin menjanjikan hal yang tidak Anda sediakan, dan nadanya tidak cocok dengan toko Anda.
+
+**After (lengkap):**
+
+> Kamu admin toko baju muslim di Solo. Harga produk 80–200 ribu. Pengiriman via JNE dan J&T, COD hanya untuk kota Solo. balas pertanyaan pelanggan: "kak bisa cod ke semarang?". Buat balasan maksimal 3 kalimat, ramah, jangan menjanjikan COD di luar Solo, tawarkan alternatif pengiriman reguler dengan estimasi ongkir dicek di ekspedisi. Tulis hanya teks balasannya.
+
+Perbedaannya bukan panjangnya — tapi **setiap keputusan yang biasanya Anda ambil sendiri sudah tertulis di prompt**, sehingga model tidak perlu menebak.
+
+## Teknik iterasi: memperbaiki output yang meleset
+
+Prompt pertama jarang sempurna. Urutan perbaikan yang efektif:
+
+1. **Tambah konteks yang kurang.** Output menyebut fitur yang tidak ada? Berarti konteks produk kurang lengkap — tambahkan, jangan marahi modelnya.
+2. **Berikan contoh (few-shot).** Tempel 1–2 contoh balasan lama yang Anda sukai, lalu minta model mengikuti pola itu. Contoh lebih kuat daripada deskripsi nada ("ramah tapi tidak lebay" sulit diinterpretasi; contoh balasan nyata tidak ambigu).
+3. **Persempit tugas.** Jika output melenceng di banyak bagian, pecah jadi dua prompt: satu untuk draf, satu untuk pemeriksaan.
+4. **Minta alternatif.** "Buat 3 versi dengan nada berbeda" lalu pilih dan gabungkan yang terbaik — sering lebih cepat daripada menyempurnakan satu versi.
+5. **Tulis larangan eksplisit.** "Jangan menyebut kata 'dijamin', jangan membuat angka diskon" — larangan spesifik lebih efektif daripada "hati-hati".
+
+## Kesalahan umum pemula
+
+| Kesalahan | Akibat | Perbaikan |
+|---|---|---|
+| Satu prompt minta 5 tugas sekaligus | Semua dikerjakan setengah-setengah | Satu prompt = satu pekerjaan |
+| Tidak menyebut audiens | Bahasa terlalu formal/terlalu santai | Sebutkan siapa pembacanya |
+| Mengandalkan "kamu tahu maksud saya" | Model menebak, hasil tidak konsisten | Tulis semua asumsi penting |
+| Tidak pernah mengecek fakta di output | Klaim palsu ikut terkirim ke pelanggan | Cek angka, harga, janji, ke sumber asli |
+| Prompt disimpan di kepala | Hasil tidak bisa diulang besok | Simpan prompt yang berhasil sebagai template |
+
+## Mengukur kualitas output
+
+Prompt yang baik menghasilkan output yang lolos checklist sederhana:
+
+- Fakta dan angka sesuai konteks yang diberikan (tidak ada yang dikarang).
+- Nada cocok dengan brand dan audiens.
+- Panjang dan format sesuai permintaan.
+- Tidak menjanjikan hal di luar kebijakan usaha.
+- Bisa dipakai dengan edit minimal — target realistis: 1–2 koreksi kecil, bukan tulis ulang total.
+
+Jika output gagal di poin yang sama berulang kali, masalahnya di prompt (konteks/kurang batasan), bukan di modelnya.
+
+## Menyimpan dan menguji template
+
+Prompt yang sudah terbukti bagus harus diperlakukan seperti aset kerja: simpan di dokumen terpisah dengan nama yang jelas (misalnya "balasan-tanya-ongkir"), catat tool dan model tempat ia diuji, dan uji ulang ketika ganti model — prompt yang bagus di satu model bisa berperilaku berbeda di model lain. Satu toko kecil biasanya cukup punya 5–10 template untuk menutup mayoritas pekerjaan teks berulang; menambah template baru hanya ketika ada jenis pekerjaan baru yang benar-benar sering muncul.
+
+## Latihan
+
+Ambil satu pertanyaan pelanggan yang paling sering masuk ke chat toko Anda. Tulis prompt dengan lima komponen di atas, jalankan di tool gratis pilihan Anda, lalu bandingkan dengan balasan manual Anda. Simpan prompt yang hasilnya paling dekat — itu template pertama Anda. Latihan lanjutan ada di track [Prompt Engineering untuk UMKM](/learn/prompt-engineering-umkm/01-pengantar-prompt-untuk-umkm).
+
+## Ringkasan
+
+- Struktur prompt: Role + Context + Task + Constraints + Output format.
+- Tulis semua keputusan yang biasanya Anda ambil sendiri; jangan biarkan model menebak.
+- Perbaiki output dengan menambah konteks dan memberi contoh, bukan mengulang perintah yang sama.
+- Satu prompt satu pekerjaan; simpan yang berhasil sebagai template.
+- Selalu verifikasi fakta sebelum output dipakai ke pelanggan.

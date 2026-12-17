@@ -26,6 +26,7 @@ export type LearnPageResult = {
   excerpt?: string
   trackTitle?: string
   sectionTitle?: string
+  noindex?: boolean
 }
 
 function titleFromSlug(slug: string) {
@@ -37,7 +38,6 @@ function titleFromSlug(slug: string) {
 
 export async function getLearnNavigation(): Promise<LearnNavTrack[]> {
   const fileTracks = getLearnStructure()
-
   return fileTracks.map((track, index) => ({
     title: track.title,
     slug: track.slug,
@@ -61,7 +61,6 @@ export async function getLearnPageBySlug(slugPath: string): Promise<LearnPageRes
   if (!filePage) return null
 
   const [trackSlug] = slugPath.split("/")
-
   return {
     title: filePage.frontMatter.title,
     slug: slugPath,
@@ -69,6 +68,7 @@ export async function getLearnPageBySlug(slugPath: string): Promise<LearnPageRes
     excerpt: filePage.frontMatter.excerpt,
     trackTitle: titleFromSlug(trackSlug ?? "learn"),
     sectionTitle: "Lessons",
+    noindex: filePage.frontMatter.noindex === true,
   }
 }
 

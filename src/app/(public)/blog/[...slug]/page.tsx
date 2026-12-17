@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <span>&bull;</span>
             <span>
               Oleh{" "}
-                <Link href="/tentang" className="font-medium text-foreground hover:underline">
+                <Link href={author.url} className="font-medium text-foreground hover:underline">
                   {author.name}
                 </Link>
             </span>

@@ -51,12 +51,12 @@ export default function KontakPage() {
             </li>
             <li>
               <a
-                href="https://github.com/veragent/Agentika"
+                href="https://github.com/Agentika-IDN/Agentika"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
-                GitHub: veragent/Agentika
+                GitHub: Agentika-IDN/Agentika
               </a>
             </li>
           </ul>
