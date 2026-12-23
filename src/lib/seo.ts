@@ -222,7 +222,7 @@ export function buildIndonesianOrganizationJsonLd(): string {
     url: APP_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${APP_URL}/brand/agentika-mark.svg`,
+      url: `${APP_URL}/brand/spark-a-mark.png`,
       width: 512,
       height: 512,
     },
