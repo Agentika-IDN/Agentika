@@ -1,0 +1,117 @@
+---
+title: 'AI untuk Warung Makan: Menu Engineering dari Catatan Penjualan'
+slug: 'ai-untuk-warung-makan-menu-engineering'
+category: 'UMKM Case Study'
+tags: ['umkm', 'menu-engineering', 'ai-tutorial', 'kuliner']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 6
+wordCount: 1340
+language: 'id'
+difficulty: 'beginner'
+description: 'Terapkan menu engineering (popularitas × margin) di warung makan: data minimum, prompt AI untuk merapikan catatan, dan keputusan per kuadrat menu.'
+---
+
+# AI untuk Warung Makan: Menu Engineering dari Catatan Penjualan
+
+Warung makan sering punya 20–40 menu, tapi tidak tahu mana yang benar-benar menyumbang. Kelihatan ramai bukan berarti untung: satu menu yang paling sering dipesan bisa punya margin paling tipis, sementara menu yang sepi bisa untung besar. **Menu engineering** adalah cara menyusun keputusan (perpanjang, promosi, atau henti) berdasarkan dua angka per menu: popularitas dan margin. AI membantu di bagian yang berulang — merapikan catatan, membuat tabel, dan merumuskan draf keputusan — tetapi angka dan keputusan tetap milik pemilik warung.
+
+Artikel ini membahas data minimum yang perlu dicatat, cara memakai AI pada catatan acak, dan satu simulasi ilustratif yang menunjukkan mekanismenya. Semua contoh angka adalah simulasi (bukan data warung nyata) dan konsisten aritmetikanya.
+
+## Konsep: dua sumbu, empat kategori
+
+Untuk setiap menu hitung:
+
+- **Popularitas** — berapa persen total unit terjual yang dipesan menu ini (atau angka unitnya, konsisten).
+- **Margin per unit** — harga jual − biaya bahan per porsi (biaya lain bisa dipisah, mis. listrik/diskon).
+
+Lalu tentukan kelas berdasarkan ambang relatif (mis. popularitas ≥50% rata-rata = "populer"; margin ≥ rata-rata = "tipe untung"). Tujuannya bukan ambang yang "benar", tapi keputusan yang konsisten dan bisa dijelaskan.
+
+| Kelas | Popularitas | Margin | Arah keputusan yang lazim |
+|---|---|---|---|
+| Bintang | Tinggi | Tinggi | Jaga ketersediaan, dorong promosi |
+| Kuda beban (workhorse) | Tinggi | Tipis | Pertahankan, perbaiki efisiensi biaya |
+| Teka-teki (puzzle) | Rendah | Tinggi | Promosi/lokasi menu, atau henti jika tidak laku |
+| Anjing (dog) | Rendah | Tipis | Evaluasi serius; sering henti atau ubah |
+
+Ambang dan nama kategori bersifat kerangka; yang penting: konsisten, dan berdasarkan data periode yang sama (mis. 4–8 minggu), bukan satu hari ramai.
+
+## Data minimum yang perlu dicatat warung
+
+1. Menu (nama, ukuran/varian jika terpisah).
+2. Jumlah terjual per periode (per hari atau per shift).
+3. Harga jual.
+4. Biaya bahan per porsi — perkiraan oke, tapi harus konsisten dan jelas asal/sumbernya (kebijakan batch, pembulatan).
+5. (Opsional) diskon/promo dan waktu pemakaian, supaya periode bisa dibandingkan.
+
+Tanpa biaya bahan, kamu hanya tahu popularitas — tidak bisa menentukan margin. Tanpa jumlah terjual, margin per menu tidak berarti apa-apa. Catatan hasil sendiri (chat/penjualan manual) sering sudah punya banyak informasi; tugas AI adalah merapikannya, bukan membuat angka.
+
+## Peran AI: merapikan catatan dan merumuskan keputusan
+
+Pola catatan warung sering berbentuk chat: "nasi goreng 24, ayam bakar 11, es teh 30, mie 6". AI bisa mengubahnya menjadi tabel kolom menu/unit/varian, dan bila kamu beri biaya per porsi, bisa menyusun tabel margin — dengan syarat kamu verifikasi: apakah unitnya porsi atau paket, apakah biaya bahan sudah termasuk sayur/tepung, dan apakah ada varian yang digabung.
+
+Prompt contoh:
+
+```text
+Kamu asisten analisis menu untuk warung makan. Data terjual per menu
+dari catatan: [tempel]. Biaya bahan per porsi: [tempel, atau cara
+menghitungnya].
+
+Tugas:
+1. Buat tabel: menu, unit terjual, harga jual (jika ada), biaya bahan
+   per porsi (jika ada), margin per unit (hitung sendiri), dan share
+   unit (%) dari total.
+2. Tandai baris yang data tidak cukup (mis. harga atau biaya tidak
+   ada) dengan "perlu data" — jangan mengarang.
+3. Tambahkan kolom kelas berdasarkan ambang: populer = share ≥ rata-rata share; margin ≥ rata-rata margin = tipe untung.
+4. Sebutkan 3 keputusan yang muncul dari tabel (perpanjang/promosi/
+   henti) dengan alasan berbasis angka, dan 1 asumsi yang paling
+   menentukan hasil.
+
+Aturan: jangan menambah menu atau harga yang tidak ada di data.
+```
+
+Perhatikan langkah 3: ambang ditetapkan pengguna, bukan model. Model akan menghitung, kamu yang menentukan definisi "populer". Setelah output, verifikasi: total unit cocok dengan catatan, margin tidak negatif tanpa alasan, dan kolom kelas konsisten dengan ambangmu.
+
+## Simulasi ilustratif: satu periode, empat menu
+
+Data sintetis (bukan warung nyata): total unit 100 dalam periode. Biaya dan harga sebagai berikut, margin per unit = harga − biaya.
+
+| Menu | Unit terjual | Share | Harga | Biaya/porsi | Margin/unit | Margin total |
+|---|---|---|---|---|---|---|
+| Nasi Goreng | 50 | 50% | 25.000 | 12.000 | 13.000 | 650.000 |
+| Ayam Bakar | 20 | 20% | 35.000 | 20.000 | 15.000 | 300.000 |
+| Es Teh | 30 | 30% | 5.000 | 1.000 | 4.000 | 120.000 |
+
+Total unit 100 (50+20+30); margin total = 650.000 + 300.000 + 120.000 = 1.070.000.
+
+Kelas dengan ambang di atas:
+- Nasi Goreng: share 50% ≥ 33,3% → populer; margin 13.000 ≥ 10.700 → tipe untung → **Bintang**. Keputusan: jaga ketersediaan bahan, pertimbangkan promo mini atau portomenya.
+- Es Teh: share 30% < 33,3% → bukan populer (teka-teki borderline); margin 4.000 < 10.700 → tipis. Karena margin unit kecil tapi volume besar, ini kasus "nggak selalu buruk": hitung margin total (120.000) — tetapkan aturan khusus jika bergantung pada total, bukan hanya margin/unit.
+- Ayam Bakar: share 20% → rendah; margin 15.000 ≥ rata-rata → tipe untung → **Teka-teki**. Keputusan: promosi terbatas (mis. set dengan menu lain) atau perbaiki posisi/merek; jangan langsung henti hanya karena share-nya rendah selama margin-nya tinggi.
+
+Pelajaran dari simulasi: dua menu bisa punya pergerakan keputusan berbeda meski di hari yang sama; dan margin/unit vs margin total bisa memberi rekomendasi berbeda (Es Teh). Ini alasan aturan keputusan harus tertulis dulu.
+
+## Batasan dan jebakan
+
+- **AI tidak tahu biaya bahan pasar terkini.** Biaya porsi harus dari catatan pembelian/kuantitas yang kamu verifikasi; berubah harga bahan = margin berubah.
+- **Kualitas dan pengalaman tidak masuk angka.** Menu dengan margin kecil bisa mempertahankan pelanggan; keputusan henti perlu pertimbangan non-angka (represi, reputasi, ketersediaan bahan).
+- **Periode pendek bisa menyesatkan.** Promo atau hujan bisa mengubah popularitas sementara; gunakan periode yang cukup dan bandingkan dengan musim yang mirip.
+- **Varian dan paket.** Nasi goreng dengan/ tanpa tambahan = produk berbeda untuk margin, atau satu menu dengan opsi? Tetapkan aturannya sebelum menghitung.
+- **Jangan biarkan AI memutus.** Output model adalah draf analisis; keputusan (apakah henti menu) tanggung jawab pemilik usaha.
+
+## Checklist 2 minggu
+
+- [ ] Catat unit terjual per menu (shift/buah) selama 2 minggu.
+- [ ] Isi biaya bahan per porsi dengan asumsi tertulis.
+- [ ] Hitung share dan margin per menu (rumus/sheets, bukan otomatis penuh).
+- [ ] Tentang ambang kelas dan aturan keputusan sebelum melihat hasil.
+- [ ] Pakai AI untuk merapikan/cek, verifikasi sampel dan total.
+- [ ] Putuskan 1–2 tindakan (promo, perbaikan menu, henti) dan catat hasilnya untuk evaluasi berikutnya.
+
+## Sumber dan metode
+
+Kerangka menu engineering (popularitas × margin, empat kelas) adalah kerangka manajemen menu yang umum dipakai di industri restoran; angka, ambang, dan contoh di artikel ini adalah simulasi ilustratif yang konsisten aritmetikanya, bukan data usaha nyata. Contoh prompt dan keputusan disusun untuk dipakai dengan data sendiri. Artikel ini bukan nasihat akuntansi. Diperbarui 17 Desember 2026. Lihat [strategi harga produk](/blog/strategi-harga-produk-ai), [stok UMKM](/blog/kelola-stok-umkm-dengan-ai), [rekap mingguan](/blog/rekap-mingguan-usaha-ai), dan [studi kasus kedai kopi](/blog/studi-kasus-kedai-kopi-ai).

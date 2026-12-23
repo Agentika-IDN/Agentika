@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   applicationName: BRAND.descriptor,
   icons: {
     icon: [
-      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/favicon-32.png", type: "image/png" },
       { url: "/favicon.ico" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", type: "image/png" }],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,

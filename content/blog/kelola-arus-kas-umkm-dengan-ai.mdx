@@ -4,15 +4,15 @@ slug: 'kelola-arus-kas-umkm-dengan-ai'
 category: 'ai-tutorial'
 tags: ['umkm', 'arus-kas', 'ai-tutorial', 'bisnis']
 date: '2026-10-21'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 485
+readingTime: 6
+wordCount: 1300
 language: 'id'
 difficulty: 'beginner'
-description: 'Susun proyeksi kas dari saldo awal, penerimaan yang diperkirakan, dan pembayaran jatuh tempo; gunakan skenario, bukan ramalan pasti.'
+description: 'Susun proyeksi kas 4 minggu dari saldo awal, penerimaan, dan jatuh tempo; uji skenario hati-hati dengan template dan prompt yang bisa langsung dipakai.'
 ---
 
 # Proyeksi Arus Kas UMKM: Lihat Kapan Uang Masuk dan Keluar
@@ -27,21 +27,101 @@ Toko bisa mencatat banyak penjualan tetapi tetap kesulitan membayar supplier ket
 
 Waktu praktik: 30–45 menit untuk mengumpulkan jadwal kas dan membuat proyeksi awal.
 
+## Pisahkan tiga jenis uang sebelum menyusun tabel
+
+Kesalahan paling umum dalam proyeksi kas adalah mencampur tiga hal yang kepastiannya berbeda:
+
+1. **Uang yang sudah ada** — saldo kas dan rekening yang bisa dicek hari ini.
+2. **Penerimaan pasti** — pembayaran yang sudah diterima atau tagihan yang jatuh temponya dekat dan pelanggannya bisa dikonfirmasi (misalnya invoice yang sudah disetujui).
+3. **Perkiraan** — penjualan yang belum terjadi, piutang yang belum ada komitmen tanggal, pesanan yang belum dibayar.
+
+Tulis ketiganya di kolom terpisah. Proyeksi yang sehat menunjukkan dua garis saldo: **saldo jika hanya penerimaan pasti yang masuk**, dan saldo jika perkiraan ikut masuk tepat waktu. Garis pertama adalah lantai pengaman; garis kedua adalah harapan. Keputusan pembayaran besar harus aman di garis pertama, bukan hanya di garis kedua.
+
 ## Buat tabel penerimaan dan pengeluaran
 
 Catat saldo awal, tanggal, keterangan, arus masuk yang diharapkan, arus keluar, tingkat kepastian, dan saldo akhir. Pisahkan penjualan yang sudah dibayar dari piutang atau pesanan yang belum lunas. Jangan memasukkan pinjaman yang belum disetujui atau penjualan yang belum terjadi sebagai kas pasti.
 
 Rumus saldo berjalan: **saldo sebelumnya + kas masuk aktual/perkiraan − kas keluar aktual/perkiraan**. Buat satu baris per tanggal penting, misalnya pembayaran supplier atau tagihan. Tandai hari saat saldo proyeksi berada di bawah kebutuhan minimum yang kamu tetapkan sendiri.
 
+## Template proyeksi 4 minggu
+
+Salin struktur ini ke spreadsheet. Satu baris per minggu, kolom kepastian dipisah, dan dua garis saldo dihitung berdampingan:
+
+| Minggu | Saldo awal | Masuk pasti | Masuk perkiraan | Keluar terjadwal | Saldo (pasti saja) | Saldo (dengan perkiraan) |
+|---|---|---|---|---|---|---|
+| M1 | saldo aktual | ... | ... | ... | awal + pasti − keluar | awal + pasti + perkiraan − keluar |
+| M2 | saldo akhir M1 | ... | ... | ... | ... | ... |
+| M3 | saldo akhir M2 | ... | ... | ... | ... | ... |
+| M4 | saldo akhir M3 | ... | ... | ... | ... | ... |
+
+Isi kolom "keluar terjadwal" dari daftar kewajiban yang tanggalnya sudah diketahui: pembayaran supplier, sewa, cicilan, gaji, listrik. Untuk pengeluaran yang tanggalnya fleksibel (belanja bahan harian), masukkan estimasi mingguan dan beri label estimasi — jangan dikosongkan hanya karena tidak pasti.
+
+## Simulasi ilustratif: dua garis saldo menyelamatkan keputusan
+
+Ini simulasi dengan nominal latihan, bukan data usaha nyata. Saldo awal Rp2.000.000. Penerimaan pasti dan perkiraan serta pengeluaran terjadwal selama 4 minggu:
+
+| Minggu | Masuk pasti | Masuk perkiraan | Keluar | Saldo (pasti saja) | Saldo (dengan perkiraan) |
+|---|---|---|---|---|---|
+| M1 | 900.000 | 600.000 | 1.500.000 | 1.400.000 | 2.000.000 |
+| M2 | 400.000 | 800.000 | 1.700.000 | 100.000 | 1.500.000 |
+| M3 | 500.000 | 700.000 | 900.000 | **−300.000** | 1.800.000 |
+| M4 | 600.000 | 900.000 | 1.200.000 | **−900.000** | 2.100.000 |
+
+Cara membaca: skenario "dengan perkiraan" terlihat aman sepanjang bulan. Tetapi jika penerimaan perkiraan mundur — hal yang biasa terjadi pada piutang — saldo menipis ke Rp100.000 di M2 dan **negatif di M3–M4**. Angka negatif bukan ramalan kebangkrutan; ini sinyal untuk bertindak sebelum M3 tiba: konfirmasi tanggal bayar pelanggan yang menyumbang perkiraan terbesar, atau sepakati dengan supplier pembayaran M3 dipecah dua tahap. Mengetahui ini di M1 memberi waktu bernegosiasi; mengetahuinya di M3 saat supplier sudah menagih tidak memberi pilihan selain darurat.
+
+Semua angka di atas adalah operasi aritmetika sederhana dari asumsi latihan: saldo minggu ini = saldo minggu lalu + masuk − keluar. Yang tidak ditangkap simulasi: biaya dadakan, perubahan harga, dan kemungkinan pelanggan membayar lebih cepat.
+
 ## Uji skenario dan cek kenyataan
 
-Buat skenario dasar dan skenario hati-hati. Misalnya, pindahkan satu penerimaan yang belum pasti ke minggu berikutnya dan lihat apakah jadwal pembayaran masih bisa dipenuhi. Jangan mengubah data aktual agar sesuai rencana. AI dapat membantu merangkum tabel anonim: “Hitung saldo berjalan, tandai transaksi perkiraan, dan bandingkan skenario jika penerimaan tertunda. Jangan menyarankan pinjaman atau menganggap pembayaran pasti.”
+Buat skenario dasar dan skenario hati-hati. Misalnya, pindahkan satu penerimaan yang belum pasti ke minggu berikutnya dan lihat apakah jadwal pembayaran masih bisa dipenuhi. Jangan mengubah data aktual agar sesuai rencana. AI dapat membantu merangkum tabel anonim: "Hitung saldo berjalan, tandai transaksi perkiraan, dan bandingkan skenario jika penerimaan tertunda. Jangan menyarankan pinjaman atau menganggap pembayaran pasti."
 
 Periksa setiap hasil dengan spreadsheet atau kalkulator. Jika ada saldo negatif, hubungi pemasok atau pelanggan lebih awal untuk membahas opsi yang disepakati; jangan menunda komunikasi sampai jatuh tempo.
 
-## Simulasi ilustratif
+## Prompt lengkap untuk menyusun dan menguji proyeksi
 
-Ini simulasi, bukan proyeksi bisnis nyata. Saldo awal Rp2.000.000, penerimaan yang diperkirakan Rp1.500.000, dan pembayaran terjadwal Rp2.800.000 menghasilkan saldo proyeksi Rp700.000: Rp2.000.000 + Rp1.500.000 − Rp2.800.000. Jika penerimaan terlambat, saldo menjadi negatif Rp800.000. Sumber: operasi aritmetika sederhana dengan nominal latihan. Yang tidak diketahui: biaya yang belum dicatat, waktu penerimaan sebenarnya, dan apakah pembayaran dapat dijadwalkan ulang.
+Gunakan prompt ini dengan data yang sudah dianonimkan (ganti nama pelanggan menjadi "Pelanggan A", tanpa nomor rekening atau data pribadi):
+
+```text
+Kamu asisten keuangan usaha kecil. Aku berikan tabel kas 4 minggu:
+saldo awal, penerimaan pasti, penerimaan perkiraan, dan pengeluaran
+terjadwal per minggu.
+
+Tugas:
+1. Hitung saldo berjalan dua versi: (a) hanya penerimaan pasti,
+   (b) pasti + perkiraan tepat waktu. Tunjukkan rumus per baris.
+2. Tandai minggu dengan saldo versi (a) di bawah nol atau di bawah
+   batas minimum yang kutentukan.
+3. Buat skenario hati-hati: geser seluruh penerimaan perkiraan
+   mundur satu minggu, hitung ulang, dan sebutkan minggu pertama
+   yang bermasalah.
+4. Sebutkan asumsi yang paling menentukan hasil.
+
+Aturan: jangan menyarankan pinjaman, jangan menganggap perkiraan
+sebagai kepastian, jangan menambah angka yang tidak ada di tabel.
+Jika data tidak cukup untuk menghitung, katakan bagian mana yang
+kurang.
+
+Data: [tempel tabel di sini]
+Batas saldo minimum: [isi, mis. Rp500.000]
+```
+
+Setelah AI menjawab, verifikasi tiga hal sebelum mempercayainya: jumlah setiap baris cocok dengan kalkulator Anda, tidak ada angka baru yang muncul dari luar tabel, dan minggu yang ditandai memang minggu dengan saldo terendah. AI berguna untuk kecepatan menyusun dan menggeser skenario; kebenaran angka tetap tanggung jawab Anda.
+
+## Tanda bahaya yang harus terlihat di proyeksi
+
+| Pola di tabel | Artinya | Langkah awal |
+|---|---|---|
+| Saldo versi pasti negatif berturut-turut | Usaha bergantung pada penerimaan yang belum komitmen | Konfirmasi tanggal bayar pelanggan terbesar; geser pengeluaran yang fleksibel |
+| Satu pelanggan menyumbang >50% perkiraan | Risiko konsentrasi | Diversifikasi pelanggan; jangan janjikan pembayaran besar ke supplier dari satu piutang |
+| Pembayaran supplier selalu mendahului penerimaan pelanggan | Kas dipakai menombok siklus | Negosiasi tempo supplier atau uang muka pelanggan |
+| Perkiraan tidak pernah meleset dalam catatan | Mungkin asumsi terlalu optimistis | Bandingkan proyeksi bulan lalu dengan realisasi; koreksi pola |
+
+## Kesalahan umum
+
+- **Mencatat penjualan sebagai kas masuk di tanggal transaksi.** Yang masuk tabel kas adalah tanggal uang diterima, bukan tanggal nota.
+- **Menghapus baris perkiraan yang meleset.** Simpan dan beri catatan — riwayat meleset adalah data untuk memperbaiki asumsi bulan depan.
+- **Proyeksi hanya dibuat saat krisis.** Proyeksi berguna justru saat tenang, karena negosiasi tempo butuh waktu.
+- **Memakai satu angka "pengeluaran bulanan" tanpa tanggal.** Jatuh tempo menentukan apakah saldo cukup di minggu kritis, bukan total bulan.
 
 ## Rutinitas pembaruan
 
@@ -52,8 +132,10 @@ Catat transaksi aktual setiap hari atau saat muncul. Tinjau proyeksi pada waktu 
 - [ ] Saldo awal cocok dengan kas dan rekening aktual.
 - [ ] Piutang dibedakan dari uang yang sudah diterima.
 - [ ] Tanggal dan kepastian transaksi terlihat di tabel.
+- [ ] Dua garis saldo (pasti saja vs dengan perkiraan) dihitung berdampingan.
+- [ ] Skenario hati-hati diuji dan minggu kritis ditandai.
 - [ ] Proyeksi diperbarui dan selisihnya ditinjau secara berkala.
 
 ## Sumber dan metode
 
-Semua angka adalah simulasi aritmetika; proyeksi dibuat dari rumus saldo kas berjalan, bukan prediksi penjualan. Artikel ini bukan nasihat akuntansi atau pinjaman. Diperbarui 8 Desember 2026. Lihat [mencatat piutang](/blog/kelola-piutang-pelanggan-ai), [utang supplier](/blog/kelola-utang-supplier-ai), [dana cadangan](/blog/dana-cadangan-usaha-ai), dan [rekap mingguan](/blog/rekap-mingguan-usaha-ai).
+Semua angka adalah simulasi aritmetika; proyeksi dibuat dari rumus saldo kas berjalan, bukan prediksi penjualan. Template dan prompt disusun untuk dipakai langsung dengan data usaha sendiri. Artikel ini bukan nasihat akuntansi atau pinjaman. Diperbarui 17 Desember 2026. Lihat [mencatat piutang](/blog/kelola-piutang-pelanggan-ai), [utang supplier](/blog/kelola-utang-supplier-ai), [dana cadangan](/blog/dana-cadangan-usaha-ai), [tutup kas harian](/blog/tutup-kas-harian-ai), dan [rekap mingguan](/blog/rekap-mingguan-usaha-ai).
