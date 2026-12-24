@@ -2,22 +2,22 @@
 title: 'Mengelola Reseller dan Stok Titipan: Catatan, Rekonsiliasi, dan Kesepakatan'
 slug: 'kelola-reseller-agen-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'reseller', 'penjualan', 'bisnis']
+tags: ['umkm', 'reseller', 'penjualan', 'stok-titipan', 'bisnis']
 date: '2026-11-05'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 471
+readingTime: 6
+wordCount: 1106
 language: 'id'
 difficulty: 'beginner'
-description: 'Atur produk titipan, harga yang disepakati, laporan penjualan, dan pembayaran reseller dalam catatan yang bisa dicocokkan.'
+description: 'Atur titipan per reseller: buku barang masuk-keluar, komisi dan selisih harga, laporan periodik, rekonsiliasi fisik, dan tindak lanjuti selisih tanpa menuduh.'
 ---
 
 # Mengelola Reseller dan Stok Titipan: Catatan, Rekonsiliasi, dan Kesepakatan
 
-Pengrajin yang menitipkan produk ke beberapa reseller perlu tahu berapa unit dikirim, terjual, rusak, atau masih tersimpan. Jika hanya mengandalkan chat, pemilik dan reseller bisa mengingat jumlah berbeda. Kesepakatan tertulis dan rekonsiliasi berkala membantu menjaga hubungan tanpa menuduh pihak lain. Sebelum menambah mitra, tentukan siapa yang menangani pembayaran, barang rusak, harga yang dipajang, dan kapan stok dihitung. Mulai dari satu siklus laporan dan tentukan kapan stok akan dihitung bersama. AI dapat merapikan ringkasan, tetapi tidak menggantikan kontrak atau nasihat hukum.
+Pengrajin yang menitipkan produk ke beberapa reseller perlu tahu berapa unit dikirim, terjual, rusak, atau masih tersimpan. Jika hanya mengandalkan chat, pemilik dan reseller bisa mengingat jumlah berbeda. Kesepakatan tertulis dan rekonsiliasi berkala membantu menjaga hubungan tanpa menuduh pihak lain. Sebelum menambah mitra, tentukan siapa yang menangani pembayaran, barang rusak, harga yang dipajang, dan kapan stok dihitung. Mulai dari satu siklus laporan dan tentukan kapan stok akan dihitung bersama. AI dapat merapikan ringkasan, tetapi tidak menggantikan kesepakatan atau nasihat hukum.
 
 ## Yang akan kamu dapat
 
@@ -33,9 +33,28 @@ Buat kolom tanggal, ID reseller, SKU, saldo awal, unit dikirim, unit terjual, re
 
 Rumus cek stok: **saldo awal + barang dikirim − barang terjual − retur ke pemilik = stok yang seharusnya tersisa**. Hitung fisik dan cocokkan dengan catatan. Selisih ditulis sebagai selisih untuk ditinjau, bukan langsung diasumsikan hilang atau salah satu pihak bersalah.
 
+Perlu dibedakan dua hal yang sering tertukar:
+
+- **Stok titipan** tetap milik pemilik sampai terjual (atau dikembalikan). Reseller tidak menjadi pemilik barang.
+- **Penjualan ke akhir pengguna (end customer)** terjadi di tangan reseller; pemilik menerima pembayaran sesuai kesepakatan (mis. setelah laporan, atau langsung bila berjalan seperti toko sendiri).
+
+Karena itu, "unit terjual" yang dilaporkan reseller harus bisa ditelusuri ke pembayaran/struk. Jika reseller menjual ke marketplace lain, sertakan kanal dan bukti penjualan agar rekonsiliasi tidak hanya mengandalkan ingatan.
+
 ## Sepakati aturan dan jadwal pencocokan
 
-Tuliskan produk dan harga yang disepakati, kepemilikan stok, komisi atau selisih harga, jadwal laporan, waktu pembayaran, penanganan barang rusak, serta cara mengakhiri titipan. Pastikan kedua pihak memahami ketentuan sebelum barang dikirim. Jika transaksi bernilai besar atau berisiko, minta bantuan profesional untuk menyusun perjanjian.
+Tuliskan produk dan harga yang disepakati, harga jual ke akhir pengguna, komisi atau selisih harga, kepemilikan stok, jadwal laporan, waktu pembayaran, penanganan barang rusak, serta cara mengakhiri titipan. Pastikan kedua pihak memahami ketentuan sebelum barang dikirim. Jika transaksi bernilai besar atau berisiko, minta bantuan profesional untuk menyusun perjanjian.
+
+Contoh isi kesepakatan (isian umum, bukan ketentuan hukum):
+
+| Poin | Contoh isian |
+|---|---|
+| Harga ke reseller | [harga pokok + margin awal] |
+| Harga jual akhir pengguna | [harga yang disepakati] |
+| Komisi/selisih | [persentase atau angka tetap] |
+| Jadwal laporan | [mingguan/bulanan, tanggal] |
+| Pembayaran | [ketika, bentuk] |
+| Barang rusak | [kapan dilaporkan, bagaimana diganti] |
+| Akhir titipan | [pengingat, tenggat kembali] |
 
 ## Rekonsiliasi pada jadwal tetap
 
@@ -43,17 +62,62 @@ Tentukan tanggal untuk membandingkan stok fisik, laporan penjualan, retur, dan p
 
 AI dapat menyusun checklist dari kesepakatan tanpa memasukkan data pribadi atau rahasia dagang. Cocokkan ringkasan dengan dokumen asli sebelum digunakan.
 
-## Simulasi ilustratif
+## Simulasi ilustratif: satu siklus titipan
 
-Ini simulasi, bukan hubungan reseller yang nyata. Pemilik menyerahkan 20 unit, catatan reseller menunjukkan 7 terjual dan 1 dikembalikan ke pemilik. Stok yang seharusnya tersisa: 20 − 7 − 1 = 12 unit. Kedua pihak menghitung stok fisik bersama dan mencatat hasil. Sumber: angka latihan aritmetika; tidak menunjukkan tingkat penjualan. Yang mungkin tidak berjalan: stok rusak, transaksi belum dilaporkan, atau satuan produk tidak cocok dengan catatan.
+Ini simulasi, bukan hubungan reseller yang nyata. Semua angka aritmetika sederhana, tidak menunjukkan tingkat penjualan.
 
-## Checklist sebelum mengirim stok
+Skenario A (stok): pemilik menyerahkan **20 unit**; catatan reseller menunjukkan **7 terjual** dan **1 dikembalikan** ke pemilik. Stok yang seharusnya tersisa: 20 − 7 − 1 = **12 unit**. Kedua pihak menghitung stok fisik bersama dan mencatat hasil.
 
-- [ ] SKU, jumlah, kondisi, dan penerima dicatat.
-- [ ] Harga, komisi, jadwal laporan, dan pembayaran disepakati tertulis.
-- [ ] Stok fisik dicocokkan dan selisih ditelusuri bersama.
+Skenario B (harga/komisi, tambahan latihan): harga ke reseller Rp50.000/unit; harga jual akhir pengguna Rp70.000; selisih Rp20.000/unit. Jika 7 unit terjual, selisih total sebelum biaya lain: 7 × Rp20.000 = **Rp140.000**. Dengan komisi misalnya 10% dari selisih (Rp14.000/unit), komisi total = 7 × Rp14.000 = **Rp98.000**; sisanya (Rp140.000 − Rp98.000 = Rp42.000) sesuai kesepakatan. Rumusnya harus sama dengan yang tertulis di kesepakatan — jika bukan, perbaiki kesepakatan atau tafsirannya, bukan angka.
+
+Yang mungkin tidak berjalan: stok rusak, transaksi belum dilaporkan, satuan produk tidak cocok dengan catatan, atau laporan lewat tenggat sehingga rekonsiliasi mundur.
+
+## Tindak lanjuti selisih tanpa mengubah catatan
+
+1. Catat selisih, tanggal, SKU, dan sumber laporan yang dibandingkan.
+2. Ulangi hitungan fisik dan hitungan laporan terpisah (bukan satu orang mengubah dua tempat).
+3. Periksa penyebab umum: unit tidak dilaporkan, retur belum masuk, satuan berbeda, barang rusak/dicuri (per prosedur), atau salah kirim.
+4. Bila penyebab terkonfirmasi, catat koreksi + alasan + tanggal pada lembar (jangan menimpa angka asli).
+5. Bila tidak terkonfirmasi, tandai "belum terurai" dan naikkan ke prosedur internal/komunikasi dengan mitra. Jangan menghapus transaksi agar angka cocok.
+
+## Prompt AI untuk merapikan laporan reseller (data dianonimkan)
+
+```text
+Kamu asisten administrasi titilan. Aku berikan laporan reseller
+(dianonimkan: "Reseller A", tanpa nama/kontak) berisi: SKU, unit
+dikirim, unit terjual per kanal, retur, rusak, dan saldo akhir.
+
+Tugas:
+1. Hitung ulang saldo akhir per baris dengan rumus:
+   awal + dikirim − terjual − retur/rusak. Tunjukkan perhitungan.
+2. Tandai baris dengan selisih antara saldo akhir laporan dan
+   saldo akhir fisik (jika ada data fisik).
+3. Sebutkan data yang kurang (mis. bukti penjualan, tanggal laporan)
+   yang mengubah keputusan.
+
+Aturan: jangan menambah unit/angka yang tidak ada, jangan menyimpulkan
+siapa yang salah, jangan menyarankan menghapus catatan.
+```
+
+Verifikasi: setiap baris bisa dihitung ulang, tidak ada angka baru, dan klaim "selisih" hanya muncul bila ada data fisik sebagai pembanding.
+
+## Kesalahan umum
+
+- **Stok titipan dihitung seperti stok milik reseller** → pemilik mengira stoknya sudah hilang/terjual.
+- **Laporan hanya dari chat, tanpa bukti penjualan** → selisih sulit ditelusuri.
+- **Harga/ketentuan berubah tanpa catatan** → selisih bukan soal stok, tapi soal kesepakatan.
+- **Rekonsiliasi hanya saat mau tutup buku** → selisih besar butuh waktu dan kepercayaan untuk diperbaiki.
+- **Mengganti angka agar cocok** → menghilangkan jejak; koreksi harus tercatat.
+
+## Checklist
+
+- [ ] SKU, jumlah, kondisi, dan penerima dicatat saat pengiriman titipan.
+- [ ] Harga, komisi/selisih, jadwal laporan, dan pembayaran disepakati tertulis.
+- [ ] Stok fisik dicocokkan dan selisih ditelusuri bersama pada jadwal tetap.
 - [ ] Data mitra hanya dapat dilihat orang yang membutuhkan.
+- [ ] Perubahan kesepakatan tersimpan dengan tanggal dan persetujuan.
+- [ ] Titipan yang tidak bergerak punya pengingat/akhir kesepakatan.
 
 ## Sumber dan metode
 
-Contoh angka adalah simulasi inventaris sederhana, bukan data penjualan atau klaim laba. Ketentuan kerja sama harus menyesuaikan kesepakatan dan aturan yang berlaku. Diperbarui 8 Desember 2026. Bacaan terkait: [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [mengelola utang supplier](/blog/kelola-utang-supplier-ai), [merapikan pesanan multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), dan [mencatat piutang](/blog/kelola-piutang-pelanggan-ai).
+Contoh angka adalah simulasi inventaris sederhana, bukan data penjualan atau klaim laba; aritmetika diperiksa ulang (20−7−1=12; 7×20.000=140.000; 7×14.000=98.000). Ketentuan kerja sama harus menyesuaikan kesepakatan dan aturan yang berlaku; untuk nilai besar/kompleks, konsultasikan profesional. Diperbarui 17 Desember 2026. Bacaan terkait: [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [mengelola utang supplier](/blog/kelola-utang-supplier-ai), [merapikan pesanan multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [mencatat piutang](/blog/kelola-piutang-pelanggan-ai), dan [mengatur pengiriman](/blog/kelola-pengiriman-pesanan-ai).

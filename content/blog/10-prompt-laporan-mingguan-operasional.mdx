@@ -1,0 +1,106 @@
+---
+title: '10 Prompt Laporan Mingguan dari Data Operasional UMKM'
+slug: '10-prompt-laporan-mingguan-operasional'
+category: 'ai-tutorial'
+tags: ['umkm', 'prompt', 'laporan-mingguan', 'operasional', 'ai-tutorial']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 833
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt siap pakai untuk laporan mingguan: penjualan, stok, pengiriman, retur, ulasan, kas, dan daftar tindakan — dengan aturan verifikasi dan anonimisasi.'
+---
+
+# 10 Prompt Laporan Mingguan dari Data Operasional UMKM
+
+Laporan mingguan berguna kalau pendekatannya sama setiap minggu: sumber data, periode, rumus, dan pembaca tindakan. Tanpa itu, setiap laporan jadi cerita berbeda dan tidak bisa dibandingkan. Sepuluh prompt berikut dipakai untuk membuat draf laporan dari data operasional (penjualan, stok, pengiriman, retur, ulasan, kas) — dengan aturan: angka dihitung dari data, tidak ada tambahan tanpa dasar, data pribadi dianonimkan, dan selisih ditandai untuk ditelusuri.
+
+Gunakan satu blok konteks sama setiap minggu (periode, kanal, definisi status, ambang tindakan). AI mempercepat penyusunan draf; verifikasi angka dan kesimpulan dengan sumber asli.
+
+## Aturan pakai (semua prompt)
+
+- **Satu periode, satu sumber per metrik** (mis. penjualan dari laporan penjualan, kas dari laporan kas).
+- **Dianonimkan**: "Pelanggan A", tanpa nomor HP/alamat/ID transaksi yang perlu.
+- **Jangan mengarang**: jika data kurang, minta output menandai "data kurang".
+- **Verifikasi**: hitung ulang total, cek jumlah baris, cek selisih, baca kutipan/data hasil.
+- **Tindakan butuh pemilik & tenggat**; laporan tidak memutuskan sendiri.
+
+## 10 prompt
+
+1. **Rekap penjualan mingguan**
+```text
+Buat rekap mingguan untuk [periode]. Data: omzet per kanal, unit terjual, jumlah transaksi, rata-rata/item (jika ada), dan total. Tugas: hitung ulang total dan persentase per kanal; tandai kanal dengan kontribusi tertinggi/terendah; sebut data kurang. Jangan menambah angka.
+```
+
+2. **Gerak stok & titik pesan ulang**
+```text
+Data mingguan: SKU, saldo awal, masuk, keluar/terjual, saldo akhir, waktu pasok (jika ada). Tugas: hitung saldo akhir per SKU; tandai SKU di bawah titik pesan ulang (rumus: pemakaian/hari × waktu pasok + buffer, bila data cukup); sebut data kurang. Jangan menebak pemakaian/waktu pasok.
+```
+
+3. **Anomali pengiriman**
+```text
+Data: ID pesanan (dianonimkan), status, tanggal update terakhir, kanal kurir (jika ada). Tugas: buat daftar "perlu tindak lanjut" (status tertahan/gagal/alamat keliru) urut berdasarkan lama sejak update terakhir; sebutkan data yang kurang untuk memastikan. Jangan menebak posisi fisik paket.
+```
+
+4. **Retur & komplain**
+```text
+Data: jumlah retur/komplain per alasan (dari kategori yang ada), kanal, dan apakah ada bukti. Tugas: hitung frekuensi per alasan; pisahkan retur vs komplain; sebut alasan yang perlu dicek proses; jangan menyimpulkan penyebab tanpa data.
+```
+
+5. **Pola ulasan (ringkas)**
+```text
+Data: ulasan dianonimkan, [n] ulasan, periode [X]. Tugas: kelompokkan ke tema [daftar tema/lainnya], hitung frekuensi, kutipan 1-2 contoh dianonimkan, sebut temuan rawan menyesatkan. Jangan menambah keluhan atau data pribadi.
+```
+
+6. **Ringkasan kas/arus kas mingguan**
+```text
+Data: saldo awal, penerimaan per metode, pengeluaran per kategori, prive, saldo aktual per kanal. Tugas: hitung kas yang diharapkan (rumus yang diberikan), selisih per kanal, dan daftar pemeriksaan urutan untuk selisih. Jangan mengubah angka atau menyimpulkan penyebab tanpa data.
+```
+
+7. **Pemasok & pengadaan**
+```text
+Data: pemasok, item, terima terlambat, jumlah sesuai, biaya tambahan (jika ada). Tugas: buat tabel singkat dan tandai item yang perlu dipantau/dinilai ulang; sebut data kurang. Jangan memberi saran hukum/kontrak.
+```
+
+8. **Pertanyaan pelanggan teratas**
+```text
+Data: daftar pertanyaan/komplain pelanggan (dianonimkan, tanpa data pribadi). Tugas: kelompokkan topik, hitung frekuensi, susun [5] jawaban template singkat untuk topik teratas (hanya pakai kebijakan/fakta yang diberikan). Jangan menjanjikan hal di luar kebijakan.
+```
+
+9. **Daftar tindakan (OPS)**
+```text
+Berdasarkan temuan laporan mingguan ini [tempel temuan], buat [maks 7] tindakan: temuan, tindakan, pemilik (jabatan, bukan nama), tenggat, dan bukti keberhasilan. Aturan: tanpa data/angka baru; tandai asumsi.
+```
+
+10. **Ringkasan manajerial 1 halaman**
+```text
+Ringkas data mingguan [tempel ringkasan] menjadi 1 halaman: (a) 3 angka kunci, (b) 3 temuan, (c) 3 tindakan dengan pemilik/tenggat, (d) data kurang/risiko. Gaya ringkas, tanpa klaim tidak terverifikasi.
+```
+
+## Template keluaran yang konsisten
+
+Satu format per minggu: **Orientasi (periode/kanal) → Angka kunci (total & per kanal) → Temuan (tema + data) → Tindakan (pemilik/tenggat) → Data kurang/risiko.** Simpan hasil dengan tanggal; bandingkan minggu lalu dengan definisi sama (perubahan definisi metrik membuat tren tidak sah).
+
+## Kesalahan umum
+
+- **Metrik berubah antar minggu** → perbandingan menyesatkan.
+- **Data campur sumber/periodenya** → total tidak cocok dengan laporan mana pun.
+- **Menerima angka AI tanpa hitung ulang** → kesalahan aritmetika/referensi sel.
+- **Tindakan tanpa pemilik/tenggat** → laporan jadi dekorasi.
+- **Data pribadi masuk prompt** → risiko privasi; dianonimkan dulu.
+
+## Checklist
+
+- [ ] Periode/kanal/definisi status sama dengan minggu sebelumnya.
+- [ ] Setiap angka punya sumber dan dihitung ulang (total/frekuensi/selisih).
+- [ ] "Data kurang" ditampilkan, bukan diisi dugaan.
+- [ ] Tindakan punya pemilik (jabatan), tenggat, dan cara membuktikan hasil.
+- [ ] Laporan disimpan dengan tanggal untuk tren.
+
+## Sumber dan metode
+
+Prompt kerangka umum untuk pelaporan operasional UMKM; angka dalam contoh kalimat ilustratif (tidak ada data nyata), dan fitur/tools berubah — periksa dokumentasi resmi layanan yang dipakai. Artikel ini bukan nasihat hukum/keuangan. Diperbarui 17 Desember 2026. Bacaan terkait: [rekap mingguan usaha](/blog/rekap-mingguan-usaha-ai), [mengelola ulasan pelanggan](/blog/kelola-ulasan-pelanggan-ai), [AI untuk menilai ulasan](/blog/ai-menilai-ulasan-pelanggan-pola), dan [tutup kas harian](/blog/tutup-kas-harian-ai).
