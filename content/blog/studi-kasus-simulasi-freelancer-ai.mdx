@@ -1,0 +1,71 @@
+---
+title: 'Studi Kasus Simulasi Freelancer: Proyek, Invoice, dan Kas'
+slug: 'studi-kasus-simulasi-freelancer-ai'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'freelancer', 'invoice', 'simulasi']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 679
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi freelancer kecil: dua proyek, DP dan sisa, tagihan, kas harian, dan piutang — angka konsisten untuk dicoba dengan data sendiri.'
+---
+
+# Studi Kasus Simulasi Freelancer: Proyek, Invoice, dan Kas
+
+Artikel ini simulasi ilustratif, bukan kisah nyata. Fokusnya: cara proyek, DP/deposit, tagihan, dan kas menyambung — plus hal yang sering salah (menganggap DP = pembayaran penuh, atau kas masuk = laba). Ganti angka dengan proyek kamu dan jalankan siklus yang sama.
+
+## Kondisi awal simulasi
+
+Freelancer kecil (desain/content) dengan 2 proyek berjalan dalam sebulan. Asumsi: satu klien membayar DP 50% untuk Proyek A, sisa saat serah; Proyek B lunas lewat transfer. Biaya langsung proyek (mis. lisensi/asset) dan biaya operasional (langganan/tools, transport) dipisahkan.
+
+| Item | Nilai simulasi |
+|---|---:|
+| Proyek A (kontrak) | 3.000.000 |
+| DP Proyek A (50%) | 1.500.000 |
+| Sisa Proyek A (saat serah) | 1.500.000 |
+| Proyek B (lunas) | 2.000.000 |
+| Biaya langsung proyek (asumsi) | 1.200.000 |
+| Biaya operasional (asumsi) | 400.000 |
+
+## Alur & perhitungan konsisten
+
+Masuk kas (simulasi): DP 1.500.000 (pertengahan bulan) + sisa Proyek A 1.500.000 + Proyek B 2.000.000 = total penerimaan 5.000.000. Keluar: biaya langsung 1.200.000 + operasional 400.000 = 1.600.000. Saldo awal 1.000.000 → penutup kas: 1.000.000 + 5.000.000 − 1.600.000 = **4.400.000**.
+
+Bedakan konsep (penting): **kas** = uang masuk/keluar pada periode itu; **pendapatan** = akrual sesuai pencapaian/kesepakatan (cara akuntansi yang dipakai); **laba** = pendapatan − biaya (periode). DP adalah kas masuk, bukan otomatis laba/penuh. Untuk kesederhanaan artikel ini, angka biaya adalah asumsi; perlakuan akrual/kas perlu mengikuti kebijakan dan bentuk usaha (konsultasikan bila perlu).
+
+Contoh "kas vs laba": jika Proyek A dibayar DP 1.500.000 di bulan 1 tapi sisa 1.500.000 masuk bulan 2, kas bulan 1 lebih tinggi dibanding pendapatan yang diakui bulan itu (tergantung kebijakan). Karena itu, jangan menyimpulkan profit dari saldo rekening.
+
+## Siklus kerja (yang bisa diulang)
+
+1. **Kontrak & DP**: pastikan nilai, tenggat, apa yang termasuk, syarat serah, dan kondisi pembayaran sisa (mis. 50% di akhir). Simpan bukti.
+2. **Eksekusi & catat**: catat biaya langsung per proyek (jangan campur operasional).
+3. **Tagihan & invoice**: nomor, periode, rincian, status (DP/sisa/lunas), kanal pembayaran. Cocokkan dengan bukti transfer.
+4. **Tutup kas**: cocokkan fisik/rekmentransaksi, catat selisih, dan pembulatan (lihat [tutup kas harian](/blog/tutup-kas-harian-ai)).
+5. **Review bulan**: bandingkan kontrak vs pembayaran, sisa piutang, dan biaya; pilih 1–2 tindakan (mis. wajib DP lebih besar untuk proyek kecil, atau batas jumlah proyek paralel).
+
+## Piutang & batas risiko
+
+Jika sisa pembayaran tidak masuk tepat waktu: catat jatuh tempo, kirim pengingat sopan (lihat [mencatat piutang](/blog/kelola-piutang-pelanggan-ai)), dan tetapkan batas (mis. proyek baru hanya dengan DP untuk klien yang belum lunas). Ini keputusan bisnis, bukan otomatis. Jangan menambah biaya/bunga tanpa kesepakatan.
+
+## Simulasi: apa yang berjalan / tidak
+
+- **Berjalan (simulasi):** memisahkan biaya per proyek membuat keuntungan per proyek terlihat (mis. Proyek A: 3.000.000 − biaya A; Proyek B: 2.000.000 − biaya B; asumsi biaya dibagi jelas). DP membantu kas sebelum kerja besar.
+- **Tidak berjalan (simulasi):** menganggap DP = lunas → memakai uang klien untuk biaya lain lalu kehilangan kas saat sisa jatuh; dan mencampur biaya operasional ke biaya proyek → margin per proyek salah.
+
+## Checklist cepat
+
+- [ ] Kontrak: nilai, DP, syarat serah, tenggat, sisa pembayaran.
+- [ ] Biaya langsung per proyek dicatat terpisah dari operasional.
+- [ ] Invoice cocok dengan bukti transfer; status diperbarui (DP/sisa/lunas).
+- [ ] Kas ditutup (fisik/transaksi) dengan basis konsisten.
+- [ ] Sisa piutang ditinjau; batas DP untuk klien baru/belum lunas.
+- [ ] Review bulanan → 1–2 tindakan dengan pemilik/tenggat.
+
+## Sumber dan metode
+
+Semua angka simulasi aritmetika konsisten (penerimaan 1.500.000+1.500.000+2.000.000=5.000.000; keluar 1.200.000+400.000=1.600.000; kas 1.000.000+5.000.000−1.600.000=4.400.000) dan bukan data nyata atau klaim laba. Perlakuan pendapatan/pajak perlu mengikuti aturan yang berlaku; konsultasikan profesional bila perlu. Diperbarui 17 Desember 2026. Bacaan terkait: [mencatat piutang](/blog/kelola-piutang-pelanggan-ai), [tutup kas harian](/blog/tutup-kas-harian-ai), [laporan keuangan sederhana](/blog/laporan-keuangan-umkm-ai), dan [mengelola utang supplier](/blog/kelola-utang-supplier-ai).

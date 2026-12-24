@@ -1,0 +1,100 @@
+---
+title: '10 Prompt Ulasan Jadi Konten: Dari Keluhan ke Konten Pakai'
+slug: '10-prompt-ulasan-jadi-konten'
+category: 'ai-tutorial'
+tags: ['umkm', 'prompt', 'ulasan', 'konten', 'marketing']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 734
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt mengubah tema ulasan (anonim) jadi konten: caption, poin carousel, FAQ, script pendek, dan buletin — dengan aturan fakta, kutipan, dan klaim.'
+---
+
+# 10 Prompt Ulasan Jadi Konten: Dari Keluhan ke Konten Pakai
+
+Ulasan menyimpan bahan konten yang sudah nyata: kendala pelanggan, hal yang diuji, dan hal yang diapresiasi. Masalahnya, memakainya rawan dua hal: mengutip terlalu raya (privasi) dan mengubah keluhan menjadi klaim produk yang tidak pernah diuji. Prompt membantu mengubah tema ulasan (sudah dianonimkan) menjadi format konten — dengan aturan: fakta hanya dari data, kutipan wajar/dipotong, tanpa janji, dan tanpa menambah klaim yang tidak ada.
+
+Aturan lintas: dianonimkan dulu (tanpa nama/nomor order/ayat identifikasi); jangan menulis testimoni palsu atau mengedit kutipan sehingga makna berubah; jangan menjanjikan hasil/kesehatan/kekuatan; verifikasi sebelum publikasi. Untuk taktik ulasan & privasi, lihat [mengelola ulasan](/blog/kelola-ulasan-pelanggan-ai) dan [menilai pola ulasan dengan AI](/blog/ai-menilai-ulasan-pelanggan-pola).
+
+## 10 prompt
+
+1. **Tema ulasan → 3 poin edukasi**
+```text
+Data: tema ulasan dianonimkan [daftar tema + kutipan singkat tanpa identitas]. Buat 3 poin edukasi untuk pembeli (apa yang diperiksa sebelum membeli). Hanya dari data; jangan menambah klaim produk; maksimal [25] kata/poin.
+```
+
+2. **Caption feed dari keluhan umum (nada belajar, tidak menyalahkan)**
+```text
+Buat 1 caption (maks [60] kata) untuk keluhan umum [tema]. Nada: jujur, tanpa menyalahkan pelanggan/penyedia. Sebut langkah pemakaian/cara menghindari (jika fakta tersedia). Jangan janji hasil dan jangan kutipan identitas.
+```
+
+3. **Carousel 5 slide (tema + langkah)**
+```text
+Buat outline 5 slide: (1) hook masalah, (2-3) poin/fakta dari data, (4) langkah praktis, (5) ajakan netral (lihat/detail). Setiap slide maks [15] kata. Tanpa klaim berlebihan.
+```
+
+4. **FAQ konten dari pertanyaan ulasan**
+```text
+Data: pertanyaan/keluhan [daftar]. Buat 4 FAQ jawaban singkat (maks [30] kata/FAQ) hanya memakai fakta/kebijakan yang diberikan; jika kurang, tulis "perlu konfirmasi".
+```
+
+5. **Script konten pendek (30-45 detik)**
+```text
+Buat script [30-45] detik (hook, 2 poin, CTA) untuk [platform] berdasarkan tema [tema]. Format narasi singkat; tanpa klaim medis/kekuatan; tanpa data pribadi.
+```
+
+6. **Ulasan positif → konten "cara pakai" (bukan clip testimoni)**
+```text
+Dari ulasan positif [tema/fitur], buat konten "cara pakai/benefit" tanpa mengutip nama: 3 langkah/poin manfaat yang bersandar pada fakta yang diberikan. Jangan membuat testimoni palsu.
+```
+
+7. **Buletin/email ringkas (1 paragraf + 3 poin)**
+```text
+Buat ringkasan buletin: 1 paragraf konteks + 3 poin dari tema ulasan (fakta/langkah). Nada mengedukasi, maks [120] kata. Tanpa promosi berlebihan dan tanpa janji.
+```
+
+8. **Balasan internal: dari keluhan ke perbaikan proses**
+```text
+Berdasarkan tema [tema], buat daftar 3 pemeriksaan proses (bukan kontrak) yang perlu dicek, dengan bukti/data yang diperlukan. Jangan menyimpulkan penyebab tunggal.
+```
+
+9. **Varian konten untuk kanal ketat (karakter/klaim)**
+```text
+Tulis ulang konten [tema] untuk kanal yang membatasi klaim: hapus klaim berisiko, pertahankan fakta, maks [X] kata. Sebutkan klaim yang dihapus dan alasannya (singkat).
+```
+
+10. **Rangkaian 4 bagian (seri singkat)**
+```text
+Buat rencana seri 4 bagian dari tema [tema]: judul per bagian + 1 poin inti + CTA netral. Konsisten nada; tanpa klaim berlebihan; tanpa data pribadi.
+```
+
+## Aturan hasil (cek sebelum terbit)
+
+- **Fakta**: setiap klaim bersandar pada data/kebijakan yang diberikan; kalau tidak, hapus.
+- **Kutipan**: dipotong wajar, tanpa identitas, tanpa mengubah makna; jangan menambahkan kata.
+- **Tanpa janji**: tidak ada "pasti", "paling", klaim kesehatan/kekuatan tanpa dasar.
+- **Privasi**: tidak ada nama/nomor order/ayat yang bisa mengidentifikasi.
+- **Kanal**: batas karakter & aturan kanal diperiksa.
+
+## Kesalahan umum
+
+- **Kutipan lengkap dengan nama** → risiko privasi; ringkas & anonimkan.
+- **Keluhan diubah jadi iklan produk** → kehilangan kepercayaan; buat konten proses/pedoman.
+- **AI menambah klaim** ("awet", "anti air") → hapus/verifikasi.
+- **Semua konten dari satu tema** → kebosanan; pakai berbagai tema dengan frekuensi wajar.
+
+## Checklist
+
+- [ ] Data dianonimkan; kutipan dipotong & tanpa identitas.
+- [ ] Setiap klaim bisa ditelusuri ke data/kebijakan.
+- [ ] Tidak ada janji/klaim berisiko; kanal & batas karakter diperiksa.
+- [ ] Kontrok disimpan (tema/sumber) untuk siklus bulan berikutnya.
+
+## Sumber dan metode
+
+Prompt kerangka untuk mengubah tema ulasan (dianonimkan) menjadi konten; contoh ilustratif tanpa data nyata. Kebijakan kanal & aturan iklan/ulasan mengikuti platform yang dipakai — periksa dokumen resmi (diakses 17 Desember 2026). Artikel ini bukan nasihat hukum. Diperbarui 17 Desember 2026. Lihat [mengelola ulasan](/blog/kelola-ulasan-pelanggan-ai), [menilai pola ulasan](/blog/ai-menilai-ulasan-pelanggan-pola), [10 prompt balasan ulasan/komplain](/blog/10-prompt-balasan-ulasan-komplain), dan [10 prompt laporan mingguan](/blog/10-prompt-laporan-mingguan-operasional).
