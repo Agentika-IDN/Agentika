@@ -24,7 +24,7 @@ function findFileByBasename(dir: string, fileName: string): string | null {
   return null
 }
 
-export type ContentType = "blog" | "learn" | "airdrop"
+export type ContentType = "blog" | "learn" | "learn-paths" | "airdrop"
 
 export interface PostMetadata {
   title: string

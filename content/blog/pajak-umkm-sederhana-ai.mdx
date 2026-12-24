@@ -4,12 +4,12 @@ slug: 'pajak-umkm-sederhana-ai'
 category: 'ai-tutorial'
 tags: ['umkm', 'pajak', 'keuangan', 'bisnis']
 date: '2026-11-11'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 499
+readingTime: 4
+wordCount: 855
 language: 'id'
 difficulty: 'beginner'
 description: 'Siapkan rekap omzet dan dokumen transaksi untuk ditinjau. Aturan pajak berubah dan bergantung pada kondisi wajib pajak, jadi verifikasi selalu lewat DJP.'
@@ -21,7 +21,7 @@ Pemilik usaha yang menjelang tutup tahun mencari angka omzet dari buku, mutasi r
 
 ## Yang akan kamu dapat
 
-- Format rekap penjualan bulanan dengan sumber angka yang bisa ditelusuri.
+- Format rekap penjualan bulanan per kanal + retur, dengan sumber angka yang bisa ditelusuri.
 - Daftar dokumen dan transaksi yang perlu ditandai untuk diperiksa.
 - Prompt AI untuk merapikan catatan anonim tanpa menghitung kewajiban pajak.
 
@@ -29,13 +29,19 @@ Waktu praktik: 30–60 menit untuk menyiapkan rekap satu bulan; waktu penelaahan
 
 ## Susun rekap dari bukti transaksi
 
-Buat kolom periode, penjualan tunai, penjualan transfer, penjualan melalui platform, retur atau pembatalan, total rekap, dan sumber bukti. Jelaskan cara menangani transaksi yang masih tertunda atau dikembalikan agar tidak dihitung dua kali. Cocokkan total dengan catatan kas dan rekening, lalu simpan bukti yang mendukung angka.
+Buat kolom periode, kanal (tunai, transfer, platform), penjualan, retur/pembatalan, total bersih, dan sumber bukti. Jelaskan cara menangani transaksi yang masih tertunda atau dikembalikan agar tidak dihitung dua kali. Cocokkan total dengan catatan kas dan rekening, lalu simpan bukti yang mendukung angka.
 
-Jangan menebak tarif, ambang omzet, masa berlaku fasilitas, atau bentuk pelaporan hanya dari artikel lama. Status orang pribadi dan badan dapat berbeda, dan aturan bisa berubah. Tandai pertanyaan yang belum pasti untuk diperiksa pada sumber resmi.
+Contoh kolom (format, bukan angka nyata): periode; kanal; nilai penjualan; retur; bersih = penjualan − retur; bukti. Susun per bulan dan per kanal, lalu jumlahkan kanal untuk total bulanan. Pisahkan retur sebagai baris/ kolom sendiri (jangan diperlakukan sebagai penjualan negatif bila sistemmu butuh itu — konsisten).
+
+Simulasi ilustratif (aritmetika, bukan data usaha): tunai 12.000.000 + transfer 28.000.000 + platform 9.000.000 = 49.000.000 penjualan; retur 2.000.000 → total bersih 47.000.000. Cek: 12.000.000+28.000.000+9.000.000 = 49.000.000 ✓; 49.000.000−2.000.000 = 47.000.000 ✓. Yang tidak bisa disimpulkan: apakah angka ini wajib dilaporkan, dengan tarif apa, atau dalam bentuk apa — itu tetap untuk sumber resmi/kondisi wajib pajak.
+
+Jangan menebak tarif, ambang omzet, masa berlaku fasilitas, atau bentuk pelaporan hanya dari artikel lama. Status orang pribadi dan badan dapat berbeda, dan aturan bisa berubah. Tandai pertanyaan yang belum pasti untuk diperiksa pada sumber resmi. Jangan memasukkan piutang (penjualan yang belum diterima) sebagai omzet kas; bedakan kas vs piutang seperti di [piutang pelanggan](/blog/kelola-piutang-pelanggan-ai) dan utang supplier seperti di [utang supplier](/blog/kelola-utang-supplier-ai).
 
 ## AI sebagai perapi data, bukan penasihat pajak
 
 Sebelum menggunakan AI, hapus nama, nomor identitas, alamat, nomor rekening, dan rincian pelanggan. Prompt: “Rapikan tabel transaksi anonim berikut menurut bulan dan kanal. Jangan menentukan tarif, status wajib pajak, atau jumlah pajak. Tampilkan transaksi duplikat/ambigu dan pertahankan nominal sumber.” Periksa semua hasil dengan dokumen dan kalkulator.
+
+Prompt yang lebih lengkap (batch): “Untuk data anonim ini: (1) keluarkan baris bersih + baris bermasalah terpisah; (2) hitung subtotal per kanal dan total; (3) tunjukkan operasi penjumlahan/pengurangan; (4) tandai baris ambigu. Jangan mengubah nominal dan jangan menghitung pajak.” Verifikasi: jumlah baris bersih+bermasalah = sumber; subtotal kanal = total; retur dipisah dan tidak terhitung dua kali.
 
 Jangan meminta AI memutuskan kelayakan fasilitas, menyusun posisi pajak, atau memberi jawaban final atas sengketa. Konsultasikan pertanyaan tersebut kepada DJP atau tenaga profesional.
 
@@ -47,13 +53,22 @@ Ini simulasi pencatatan, bukan perhitungan pajak. Sebuah usaha mencatat pemasuka
 
 Catat bentuk usaha, periode yang ditanyakan, jenis transaksi, dokumen yang tersedia, dan pertanyaan spesifik. Jangan kirim data pribadi melalui kanal yang tidak aman. Simpan jawaban serta tanggal pengecekan; tinjau ulang saat aturan atau kondisi usaha berubah.
 
+## Kesalahan umum
+
+- **Piutang dihitung sebagai omzet kas** → rekap kas & omzet tidak cocok.
+- **Retur dihitung dua kali** (baris penjualan + baris retur dengan logika ganda) → total salah.
+- **Mencampur kewajiban pribadi** → dokumen usaha membingungkan.
+- **Bukti tersebar/akses luas** → sulit diaudit; simpan terpusat & terbatas.
+- **Menilai siap ajar dari satu rekap** → periode/kanal belum lengkap.
+
 ## Checklist persiapan pajak
 
-- [ ] Rekap omzet cocok dengan sumber transaksi dan periode jelas.
+- [ ] Rekap omzet per kanal + retur cocok dengan sumber transaksi dan periode jelas.
+- [ ] Total bersih = penjualan − retur; cocokkan kas/rekening (bukan menentukan pajak).
 - [ ] Dokumen pendukung disimpan dan aksesnya dibatasi.
 - [ ] Ketentuan terbaru diverifikasi melalui sumber resmi.
 - [ ] Pertanyaan khusus ditinjau DJP atau profesional, bukan diputuskan AI.
 
 ## Sumber dan metode
 
-Artikel ini membahas persiapan catatan, bukan tarif, ambang omzet, atau nasihat pajak. Simulasi hanya menjelaskan rekonsiliasi dan tidak menghitung kewajiban. Diperbarui 8 Desember 2026. Mulai pemeriksaan aturan dari situs resmi [Direktorat Jenderal Pajak](https://www.pajak.go.id/) dan layanan DJP; cari halaman atau peraturan terkini untuk situasimu. Bacaan terkait: [laporan keuangan](/blog/laporan-keuangan-umkm-ai), [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [memisahkan uang](/blog/pisahkan-uang-usaha-pribadi-ai), dan [rekap mingguan](/blog/rekap-mingguan-usaha-ai).
+Artikel ini membahas persiapan catatan, bukan tarif, ambang omzet, atau nasihat pajak. Simulasi hanya menjelaskan rekonsiliasi (12+28+9=49 juta; 49−2=47 juta) dan tidak menghitung kewajiban. Diperbarui 17 Desember 2026. Mulai pemeriksaan aturan dari situs resmi [Direktorat Jenderal Pajak](https://www.pajak.go.id/) dan layanan DJP; cari halaman atau peraturan terkini untuk situasimu. Bacaan terkait: [laporan keuangan](/blog/laporan-keuangan-umkm-ai), [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [memisahkan uang](/blog/pisahkan-uang-usaha-pribadi-ai), [rekap mingguan](/blog/rekap-mingguan-usaha-ai), [utang supplier](/blog/kelola-utang-supplier-ai), dan [piutang pelanggan](/blog/kelola-piutang-pelanggan-ai).
