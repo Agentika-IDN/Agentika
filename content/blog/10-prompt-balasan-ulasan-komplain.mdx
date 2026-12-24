@@ -1,0 +1,98 @@
+---
+title: '10 Prompt Balasan Ulasan dan Komplain: Nada Netral, Tanpa Data Pribadi'
+slug: '10-prompt-balasan-ulasan-komplain'
+category: 'ai-tutorial'
+tags: ['umkm', 'prompt', 'ulasan', 'komplain', 'cs']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 841
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt balas ulasan/komplain: apresiasi, keluhan, produk rusak, pengiriman, nilai harga, eskalasi, dan langkah privat — dengan aturan fakta, janji, dan privasi.'
+---
+
+# 10 Prompt Balasan Ulasan dan Komplain: Nada Netral, Tanpa Data Pribadi
+
+Balasan ulasan/komplain sering ditulis saat buru-buru, sehingga mudah defensif atau berlebihan janji. Prompt membantu menghasilkan draf yang lebih stabil — asalkan kamu beri fakta, batas kebijakan, dan aturan privasi. AI tidak boleh menambah alasan, mengaku tahu status transaksi, atau meminta data sensitif. Semua draf wajib diperiksa manusia sebelum publik; kasus sensitif (cedera, fraud, masalah hukum/payment, ancaman) perlu jalur/eskalasi, bukan sekadar balasan.
+
+Aturan lintas: satu tema per balasan, maksimal 3–5 kalimat untuk publik, jangan membuka data pribadi (nama penuh/alamat/nomor order lengkap di jawaban umum), jangan janji di luar kebijakan, dan jangan menyangkal tanpa bukti. Untuk data transaksi, arahkan ke kanal privat resmi.
+
+## 10 prompt
+
+1. **Ulasan positif (sapa spesifik)**
+```text
+Buat balasan 1-2 kalimat untuk ulasan positif. Fakta yang boleh disebut: [daftar detail yang pelanggan sebut]. Nada: hangat-sederhana. Jangan menambah klaim/testimoni lain dan jangan meminta review ulang.
+```
+
+2. **Keluhan waktu tunggu (akui + jalur privat)**
+```text
+Buat balasan sopan untuk keluhan "terlalu lama menunggu". Data: [konteks layanan, tanpa data pribadi]. Isi: akui pengalaman, maaf bila sesuai, tawarkan pemeriksaan lewat [kanal resmi] dengan [ID minimal], sebut langkah berikutnya. Jangan menyalahkan staf/kurir secara spesifik dan jangan janji kompensasi di luar kebijakan.
+```
+
+3. **Produk rusak/kurang sesuai (proses, bukan debat)**
+```text
+Buat balasan untuk keluhan produk rusak/kurang sesuai. Fakta/kebijakan yang boleh dipakai: [daftar: opsi pengganti/refund sesuai kebijakan]. Tawarkan langkah privat dan minta info minimal yang diperlukan (mis. foto melalui kanal resmi). Jangan mengakui kerusakan sebelum dicek dan jangan janji tanggal tepat.
+```
+
+4. **Pengiriman tertahan/gagal (status apa adanya)**
+```text
+Data: pesanan [dianonim], status [status resmi], langkah yang diambil [ringkas], langkah berikutnya [jika diketahui]. Buat 2 draf: (a) status dalam pelacakan, (b) gagal/tertahan. Aturan: tanpa janji tanggal tiba pasti, tanpa minta OTP/kredensial, tanpa klaim diterima tanpa bukti.
+```
+
+5. **Keluhan harga/nilai (mis. "mahal")**
+```text
+Buat balasan netral untuk keluhan harga/nilai. Data: [bahan/ukuran/isi yang benar], [kebijakan]. Nada: jelaskan nilai tanpa membenarkan merendahkan pelanggan; tawarkan opsi sesuai kebijakan (mis. ukuran/varian) bila relevan. Jangan menghapus pengalaman pelanggan dan jangan potong diskon di luar kebijakan.
+```
+
+6. **Permintaan klarifikasi (butuh info, diminta sopan)**
+```text
+Buat balasan permintaan klarifikasi untuk [tema]. Minta [2-3 info minimal] lewat [kanal resmi], beri alasan singkat kenapa dibutuhkan, dan sebut langkah setelah informasi masuk. Jangan minta data sensitif berlebihan (PIN/kartu penuh/OTP).
+```
+
+7. **Ulasan dengan data pribadi (siapkan draf tanpa menyebarkan)**
+```text
+Ulasan memuat data pribadi/kutipan yang saya sebutkan (anonimkan dulu). Buat draf balasan yang tidak mengulang data pribadi dan tidak mengonfirmasi detail transaksi; arahkan ke kanal privat. Sebutkan juga langkah internal: simpan/arsip sesuai kebijakan dan jangan membagikan ke pihak luar.
+```
+
+8. **Komplain tinggi/emosi (deeskalasi)**
+```text
+Tulis balasan untuk komplain keras/emosi (tanpa data pribadi). Nada: tenang, mengakui kesal, tidak membela diri, tawarkan langkah konkret dan kanal privat. Maksimal 4 kalimat. Jangan menjanjikan hasil yang belum diputuskan dan jangan mengancam/menghina balasan.
+```
+
+9. **Permintaan refund/pengembalian (kebijakan + langkah)**
+```text
+Kebijakan refund: [ringkas aturan]. Buat balasan untuk permintaan refund: akui permintaan, jelaskan kondisi/kriteria, langkah dan kanal, serta apa yang perlu dipastikan lebih dulu. Jangan janji persetujuan sebelum prosedur selesai dan jangan menyebut nomor order di jawaban umum.
+```
+
+10. **Ulasan mencurigakan/faktual (netral, tanpa serangan)**
+```text
+Ulasan tampak tidak sesuai/mencurigakan (mis. isi bertentangan dengan keterangan). Buat draf netral: terima kasih, nyatakan akan meninjau informasi, dan arahkan ke kanal privat/kanal resmi untuk verifikasi. Jangan menuduh pelanggan/fake, jangan menghapus/mengancam, dan jangan mengonfirmasi kebenaran di publik.
+```
+
+## Format keluaran yang konsisten
+
+**Sapa/netral → akui pengalaman → langkah/kanal → penutup singkat.** Pisahkan versi publik (singkat, tanpa data) dan pesan privat (detail, lewat kanal resmi). Setelah draf: cek (a) fakta kebijakan, (b) tidak ada data pribadi, (c) tidak ada janji di luar kebijakan, (d) kasus sensitif → eskalasi manusia.
+
+## Kesalahan umum
+
+- **Nada defensif/sangkal** → memperbesar pertikaian.
+- **Janji kompensasi/tanggal** di luar kebijakan → komitmen yang tidak bisa ditepati.
+- **Membuka detail transaksi** di jawaban publik → risiko privasi.
+- **AI menambah alasan/fakta** → verifikasi wajib; hapus kalimat yang tidak ada di data.
+- **Membalas semua dengan templat identik** → keluhan spesifik butuh respons spesifik.
+
+## Checklist
+
+- [ ] Data dianonimkan sebelum masuk AI publik.
+- [ ] Fakta/kebijakan diberikan ke prompt; draf di-review manusia.
+- [ ] Tidak ada janji di luar kebijakan; kasus sensitif → eskalasi.
+- [ ] Publik singkat; detail transaksi di kanal privat.
+- [ ] Balasan dicatat (tanggal/kanal) untuk pemantauan tema berulang.
+
+## Sumber dan metode
+
+Prompt kerangka untuk penanganan ulasan/komplain UMKM; contoh ilustratif, tanpa data nyata. Kebijakan kanal (ulasan/refund/pengiriman) mengikuti platform yang dipakai — periksa dokumen resmi dan pembaruannya (diakses 17 Desember 2026). Artikel ini bukan nasihat hukum. Diperbarui 17 Desember 2026. Lihat [mengelola ulasan](/blog/kelola-ulasan-pelanggan-ai), [komplain/retur](/blog/kelola-komplain-retur-ai), [AI untuk menilai ulasan](/blog/ai-menilai-ulasan-pelanggan-pola), dan [rekap mingguan](/blog/rekap-mingguan-usaha-ai).
