@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "", priority: 1 },
     { path: "/blog", priority: 0.9 },
     { path: "/learn", priority: 0.9 },
+    { path: "/learn-paths", priority: 0.85 },
     { path: "/faq", priority: 0.8 },
     { path: "/tentang", priority: 0.6 },
     { path: "/penulis/abraham-yusuf", priority: 0.5 },
@@ -44,10 +45,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
   }))
 
+  const learnPathPages = getAllFilesMetadata("learn-paths").filter(
+    (page) => page.published !== false && page.noindex !== true,
+  )
+  const learnPathRoutes: MetadataRoute.Sitemap = learnPathPages.map((page) => ({
+    url: `${baseUrl}/learn-paths/${page.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }))
+
   return [
     ...staticRoutes,
     ...blogRoutes,
     ...learnRoutes,
+    ...learnPathRoutes,
   ]
 }
 

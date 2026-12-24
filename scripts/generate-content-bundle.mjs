@@ -40,6 +40,14 @@ for (const file of walk(path.join(contentDir, "learn"))) {
   bundle[`learn/${rel}`] = { content, frontMatter: data };
 }
 
+// Learn paths: flat key learn-paths/<basename> (public URL /learn-paths/<slug>).
+for (const file of walk(path.join(contentDir, "learn-paths"))) {
+  const base = path.basename(file).replace(/\.mdx$/, "");
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  if (bundle[`learn-paths/${base}`]) console.warn(`duplicate learn-paths slug: ${base}`);
+  bundle[`learn-paths/${base}`] = { content, frontMatter: data };
+}
+
 // Blog: flat key blog/<basename> (public URLs are flat).
 for (const file of walk(path.join(contentDir, "blog"))) {
   const base = path.basename(file).replace(/\.mdx$/, "");

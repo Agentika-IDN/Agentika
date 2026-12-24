@@ -1,6 +1,8 @@
 # Learning Paths — Draf Struktur (Agentika)
 
-Status: **DRAFT** (belum di-wire ke /learn; untuk tinjauan). Diperbarui 17 Desember 2026.
+Status: **IMPLEMENTED** via `/learn-paths` (halaman index + 5 halaman jalur MDX; diperbarui 17 Desember 2026).
+
+Draf awal ini menjadi sumber struktur; build sekarang memakai `content/learn-paths/*.mdx`. Perubahan urutan/kriteria lulus: perbarui file MDX (dan bila perlu dokumen ini), bukan berulang kali mengedit draf.
 
 Tujuan: membentuk jalur belajar berurutan (bukan artikel terpisah) yang menghubungkan pelajaran /learn dengan artikel blog, dengan prasyarat, estimasi waktu, dan kriteria "lulus" (apa yang bisa dilakukan setelah menyelesaikan jalur). Artikel berulang antar jalur ditandai; urutan disusun dari fondasi → operasional → keputusan.
 
