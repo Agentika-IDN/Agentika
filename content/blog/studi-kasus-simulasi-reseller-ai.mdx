@@ -1,0 +1,81 @@
+---
+title: 'Studi Kasus Simulasi Reseller: Katalog, Titipan, dan Komisi'
+slug: 'studi-kasus-simulasi-reseller-ai'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'reseller', 'titipan', 'simulasi']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 699
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi terbuka toko reseller: 3 mitra, 40 unit titipan, laporan mingguan, dan rekonsiliasi komisi — angka konsisten untuk dicoba dengan data sendiri.'
+---
+
+# Studi Kasus Simulasi Reseller: Katalog, Titipan, dan Komisi
+
+Artikel ini simulasi ilustratif, bukan kisah nyata dari narasumber. Nama toko/mitra dan angka dibuat untuk menunjukkan cara kerja yang bisa diuji: katalog minimal, titipan per reseller, laporan mingguan, dan rekonsiliasi komisi. Tidak ada klaim omzet naik, ROI, atau testimoni nyata. Tujuannya: kamu mengganti angkanya dengan data toko sendiri dan menjalankan siklus yang sama.
+
+## Kondisi awal simulasi
+
+Sebuah pengrajin kecil (mis. aksesori/kain) memiliki 40 unit titipan untuk 3 reseller. Produk utama: satu SKU dengan harga ke reseller Rp50.000/unit dan harga jual akhir pengguna Rp70.000/unit (selisih Rp20.000/unit). Kesepakatan komisi: 10% dari selisih harga per unit terjual. Laporan mingguan wajib: unit terjual per kanal, retur, rusak, saldo akhir.
+
+| Kondisi awal | Angka simulasi |
+|---|---:|
+| SKU aktif | 1 |
+| Unit titipan total | 40 |
+| Jumlah reseller | 3 |
+| Harga ke reseller / jual akhir | Rp50.000 / Rp70.000 |
+| Komisi | 10% dari selisih/unit terjual |
+
+## Siklus 14 hari (langkah)
+
+1. **Kirim titipan**: 40 unit dibagi 3 mitra (mis. 14/14/12) — catat penerima, tanggal, kondisi.
+2. **Setiap hari/minggu**: mitra melaporkan unit terjual per kanal, retur, rusak, dan saldo akhir (bukan hanya "sudah laku").
+3. **Rekonsiliasi tengah minggu**: bandingkan saldo awal + dikirim − terjual − retur/rusak dengan laporan; selisih ditandai untuk ditelusuri.
+4. **Hitung komisi**: selisih/unit × unit terjual × 10%, sesuai kesepakatan.
+5. **Tutup siklus**: hitung fisik bersama, cocokkan pembayaran, catat yang belum terjual untuk pengiriman kembali atau lanjutan.
+
+## Hasil simulasi (angka konsisten)
+
+Asumsi: total terjual 18 unit, retur 2 unit, rusak 0; saldo fisik cocok dengan laporan.
+
+| Item | Perhitungan | Hasil |
+|---|---|---:|
+| Unit titipan | — | 40 |
+| Terjual | — | 18 |
+| Retur ke pemilik | — | 2 |
+| Stok seharusnya tersisa | 40 − 18 − 2 | **20** |
+| Selisih harga/unit | 70.000 − 50.000 | Rp20.000 |
+| Nilai selisih total | 18 × 20.000 | Rp360.000 |
+| Komisi 10% | 360.000 × 10% | Rp36.000 |
+
+Bentuk pembayaran disesuaikan kesepakatan (mis. komisi dipotong dari payout). Yang penting: rumus dan definisi sama di dokumen, laporan, dan pembayaran. Jika ada selisih fisik (mis. fisik 19), jangan ubah angka terjual; catat selisih 1 unit dan telusuri (retur belum dilaporkan, salah hitung, rusak).
+
+## Yang berjalan / tidak berjalan (simulasi)
+
+- **Berjalan:** laporan per kanal memudahkan melihat apakah satu mitra kehilangan penjualan di kanal tertentu (mis. marketplace vs offline); rekonsiliasi tengah minggu mencegah selisih menumpuk di akhir bulan.
+- **Tidak berjalan (dalam simulasi):** satu mitra hanya melaporkan total, tanpa per kanal → sulit membedakan masalah kanal vs mitra; dan komisi dihitung dari "harga jual" tanpa memastikan apakah retur dikompensasi. Keduanya diperbaiki dengan format laporan yang lebih ketat, bukan dengan berdagang angkanya.
+
+## Aturan yang dipakai (dan boleh disesuaikan)
+
+- Titipan tetap milik pemilik sampai terjual/dikembalikan.
+- Retur/rusak dicatat terpisah dari terjual; tidak dianggap penjualan.
+- Komisi dihitung dari kesepakatan (mis. persentase selisih), bukan dari perkiraan.
+- Setiap perubahan format/kesepakatan disimpan dengan tanggal.
+- Data mitra (kontak) hanya di sistem terbatas; kerja sama berbasis ID.
+
+## Checklist cepat untuk mengadopsi
+
+- [ ] Satu SKU/baris per mitra dengan saldo awal + dikirim.
+- [ ] Format laporan tetap (terjual per kanal, retur, rusak, saldo).
+- [ ] Rekonsiliasi tengah siklus + penutupan dengan hitung fisik bersama.
+- [ ] Rumus komisi sama dengan kesepakatan; retur/rusak dihitung sesuai aturan.
+- [ ] Selisih ditelusuri, koreksi dicatat; catatan asli tidak ditimpa.
+
+## Sumber dan metode
+
+Semua angka adalah simulasi aritmetika konsisten (40−18−2=20; 18×20.000=360.000; 10%=36.000) dan bukan data nyata atau klaim hasil. Ini bukan nasihat hukum/pajak; kesepakatan dan perlakuan perlu mengikuti kondisi dan aturan yang berlaku. Diperbarui 17 Desember 2026. Bacaan terkait: [mengelola reseller dan titipan](/blog/kelola-reseller-agen-ai), [mengatur pengiriman pesanan](/blog/kelola-pengiriman-pesanan-ai), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), dan [mengelola utang supplier](/blog/kelola-utang-supplier-ai).
