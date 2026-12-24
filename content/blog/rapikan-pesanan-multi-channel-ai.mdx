@@ -2,17 +2,17 @@
 title: 'Satu Catatan untuk Pesanan dari WhatsApp, Marketplace, dan Toko'
 slug: 'rapikan-pesanan-multi-channel-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'pesanan', 'ai-tutorial', 'bisnis']
+tags: ['umkm', 'pesanan', 'multi-kanal', 'stok', 'operasional']
 date: '2026-10-27'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 480
+readingTime: 5
+wordCount: 902
 language: 'id'
 difficulty: 'beginner'
-description: 'Satukan status order dari beberapa kanal memakai ID dan pemeriksaan stok, cegah entri ganda, dan siapkan prosedur manual ketika sistem tidak tersedia.'
+description: 'Satu catatan order lintas kanal: skema ID, aturan penahanan/pelepas stok, deteksi duplikat, simulasi konflik stok, dan prosedur manual saat sistem tidak tersedia.'
 ---
 
 # Satu Catatan untuk Pesanan dari WhatsApp, Marketplace, dan Toko
@@ -21,39 +21,77 @@ Usaha kecil yang menjual lewat WhatsApp, marketplace, dan toko fisik dapat mener
 
 ## Yang akan kamu dapat
 
-- Format order ringkas yang dapat digunakan lintas kanal.
-- Cara memakai ID untuk menemukan duplikasi dan status yang tertunda.
-- Alur cadangan manual saat spreadsheet atau internet tidak tersedia.
+- Format order ringkas lintas kanal + skema ID.
+- Aturan penahanan/pelepas stok dan deteksi duplikat.
+- Simulasi konflik stok dan alur cadangan manual saat sistem offline.
 
 Waktu praktik: 30–45 menit untuk menyiapkan format dan memindahkan pesanan aktif.
 
-## Tetapkan ID dan kolom yang konsisten
+## Skema ID dan kolom yang konsisten
 
-Gunakan ID internal unik, tanggal masuk, kanal, SKU, jumlah, status bayar, status pemenuhan, dan petugas. Simpan nomor kontak atau alamat hanya pada sistem terbatas yang memerlukan data tersebut. Jangan mencampur nomor order dari kanal berbeda tanpa penanda sumber.
+Gunakan ID internal unik (mis. awalan kanal + tanggal + nomor: `WA-261217-001`, `MP-261217-014`), tanggal masuk, kanal sumber, SKU, jumlah, status bayar, status pemenuhan, dan petugas. Simpan kontak/alamat hanya di sistem terbatas; daftar kerja dibagikan cukup memakai ID. Jangan mencampur nomor order kanal berbeda tanpa penanda sumber — dua pesanan bisa kebetulan nomor mirip.
 
-Status yang disepakati bisa berupa baru, menunggu konfirmasi, dibayar, disiapkan, dikirim/diambil, selesai, atau dibatalkan. Tentukan kapan stok ditahan dan kapan dilepas; ikuti aturan kanal yang digunakan. Jangan menganggap permintaan di chat sebagai pembayaran atau order final.
+Status yang disepakati (definisikan perilakunya): baru → menunggu konfirmasi → dibayar/ditahan stok → disiapkan → dikirim/diambil → selesai, plus dibatalkan. Tentukan kapan **stok ditahan** (mis. saat "dibayar/dikonfirmasi") dan kapan **dilepas** (mis. pembatalan/timeout); ikuti aturan kanal. Jangan menganggap pesan chat = pembayaran atau order final; tetapkan tenggat konfirmasi yang jelas (mis. 2 jam) dan apa yang terjadi bila lewat (batal otomatis? tanyakan dulu — pilih dan tuliskan).
 
 ## Cegah entri ganda dan stok berlebih
 
-Sebelum menambah baris, cari ID pesanan atau cocokkan nomor pesanan kanal. Jika sistem menerima pesan yang sama dua kali, tandai sebagai duplikat dan periksa sebelum mengonfirmasi. Rekonsiliasi stok saat pesanan dibayar atau diterima sesuai prosedur usaha. Catat pembatalan dan pengembalian ke stok agar saldo tetap dapat ditelusuri.
+Sebelum menambah baris: cari ID internal, lalu cocokkan nomor order kanal + SKU + jumlah (duplikat paling sering muncul saat pesan dikirim ulang). Jika sistem menerima pesan yang sama dua kali, tandai duplikat dan periksa sebelum mengonfirmasi. Rekonsiliasi stok saat pesanan dibayar/diterima sesuai prosedur; catat pembatalan dan pengembalian ke stok agar saldo bisa ditelusuri.
 
-AI dapat merapikan daftar tanpa nama dan kontak, tetapi jangan menyerahkan keputusan pembayaran atau penerimaan order padanya. Periksa hasil dan catatan asli.
+AI dapat merapikan daftar tanpa nama/kontak dan menandai baris yang tampak duplikat/inkonsisten, tetapi jangan menyerahkan keputusan pembayaran atau penerimaan order padanya. Periksa hasil dan catatan asli; keputusan final tetap manusia.
 
-## Simulasi ilustratif
+## Simulasi ilustratif: dua permintaan, stok terbatas
 
-Ini simulasi, bukan data penjualan nyata. Dua pesan latihan menyebut produk yang sama dari kanal berbeda. Petugas memberi ID terpisah, mengecek stok fisik, lalu mengonfirmasi hanya jumlah yang tersedia. Sumber: ilustrasi alur untuk menunjukkan mengapa status bersama diperlukan. Yang mungkin tidak berjalan: pembaruan tidak serentak, pembayaran terlambat, atau stok rusak setelah diperiksa.
+Simulasi (bukan data nyata): stok SKU "X" = 5. Dua permintaan masuk hampir bersamaan: WA-261217-001 untuk 3 unit, MP-261217-014 untuk 3 unit.
 
-## Siapkan cara kerja saat sistem gagal
+1. Cek ID/duplikat: keduanya berbeda (bukan duplikat).
+2. Cek stok: 5 tersedia; permintaan total 6 → tidak bisa memenuhi keduanya.
+3. Aturan yang disepakati: konfirmasi sesuai urutan masuk &/or kanal utama; mis. konfirmasi WA (3), sisakan 2; untuk MP: tawarkan opsi (2 unit sekarang + 1 nanti, atau produk pengganti) — jangan janjikan 3.
+4. Catat: stok ditahan 3 untuk WA; status MP = menunggu konfirmasi/opsi.
+5. Setelah diproses: stok fisik 2 (atau 5 − 3 − 2 bila MP lolos 2) — cocokkan dengan catatan.
 
-Sediakan formulir bernomor atau buku order dengan kolom yang sama. Tulis waktu, petugas, dan status sementara; jangan mengandalkan ingatan. Setelah spreadsheet tersedia, pindahkan entri dan cari duplikasi sebelum mengirim konfirmasi. Jika ada konflik stok, hubungi pelanggan melalui kanal pesanan dan tawarkan pilihan yang benar-benar tersedia.
+Yang mungkin tidak berjalan: pembaruan tidak serentak antar kanal, pembayaran terlambat, atau stok rusak setelah diperiksa.
 
-## Checklist pengelolaan multi-kanal
+## Alur harian singkat & saat sistem gagal
 
-- [ ] Setiap pesanan punya ID dan kanal sumber.
-- [ ] Status dibedakan dari permintaan, pembayaran, dan pemenuhan.
-- [ ] Entri duplikat serta pembatalan diperiksa sebelum stok berubah.
-- [ ] Ada catatan manual dan proses rekonsiliasi setelah gangguan.
+Satu pintu masuk per hari (mis. pagi: sungkan pesanan baru + cek stok; siang: konfirmasi; akhir: cetak/serah + rekonsiliasi). Saat spreadsheet/internet tidak tersedia: formulir bernomor/buku order dengan kolom sama (ID sementara, kanal, SKU, jumlah, status sementara, petugas, waktu); jangan andalkan ingatan. Setelah sistem kembali: pindahkan entri, cari duplikat & konflik stok, lalu baru kirim konfirmasi. Jika konflik stok, hubungi pelanggan lewat kanal pesanan dan tawarkan pilihan yang benar-benar tersedia.
+
+## Prompt AI untuk pembersihan data (dianonimkan)
+
+```text
+Kamu asisten pembersihan data pesanan (data dianonimkan: tanpa nama/
+kontak/alamat). Kolom: id_internal, kanal, sku, jumlah, status_bayar,
+status_penuahan, catatan.
+
+Tugas:
+1. Tandai baris yang kemungkinan duplikat (kanal+sku+jumlah+tanggal
+   sama) — jangan menghapus, hanya tandai.
+2. Tandai status yang tidak konsisten (mis. "dibayar" tanpa bukti/
+   "selesai" tanpa "dikirim").
+3. Sebutkan data yang kurang (mis. tidak ada SKU) yang perlu dikonfirmasi.
+
+Aturan: jangan menambah/kubah angka, jangan menghapus baris, jangan
+menyimpulkan pembayaran. Output: tabel tandaan + daftar konfirmasi.
+```
+
+Verifikasi: setiap tandaan bisa dilacak ke baris asli; tidak ada angka berubah; keputusan final (dibatalkan/dikonfirmasi) dipegang manusia.
+
+## Kesalahan umum
+
+- **Status "pesan masuk" dianggap order final** → stok ditahan/bokok tanpa keputusan.
+- **Tanpa aturan penahanan/pelepas** → dua konfirmasi untuk stok sama.
+- **Duplikat dihapus tanpa catatan** → jejak hilang; tandai dulu.
+- **Data pelanggan beredar di grup** → privasi; batasi akses.
+- **Fallback manual tanpa pemindahan & pengecekan duplikat** → order dobel/lewat.
+
+## Checklist multi-kanal
+
+- [ ] Setiap pesanan punya ID + kanal sumber; format kolom sama.
+- [ ] Aturan "ditahan/dilepas" + tenggat konfirmasi tertulis.
+- [ ] Pengecekan duplikat (ID + kanal/SKU/jumlah) sebelum konfirmasi.
+- [ ] Konflik stok → opsi nyata, bukan janji; stok fisik cocokkan.
+- [ ] Ada formulir manual + prosedur pemindahan/pembersihan pasca-gangguan.
+- [ ] Data pelanggan terbatas akses; dianonimkan untuk AI.
 
 ## Sumber dan metode
 
-Contoh alur bersifat ilustratif dan tidak menjanjikan sinkronisasi otomatis. Sumber kuantitas dan status adalah catatan kanal serta pemeriksaan stok aktual; kebijakan pembayaran mengikuti platform resmi. Diperbarui 8 Desember 2026. Bacaan terkait: [order WhatsApp ke spreadsheet](/blog/otomasi-order-wa-google-sheets), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [mengatur pengiriman](/blog/kelola-pengiriman-pesanan-ai), dan [mencatat data pelanggan](/blog/catat-data-pelanggan-ai).
+Contoh alur/angka (stok 5; permintaan 3+3; konfirmasi 3, sisa 2) ilustratif, bukan data nyata dan tidak menjanjikan sinkronisasi otomatis. Kebijakan pembayaran/pelacakan mengikuti kanal/platform resmi. Diperbarui 17 Desember 2026. Bacaan terkait: [order WA ke spreadsheet](/blog/otomasi-order-wa-google-sheets), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [mengatur pengiriman](/blog/kelola-pengiriman-pesanan-ai), [mencatat data pelanggan](/blog/catat-data-pelanggan-ai), dan [10 prompt chat→data order](/blog/10-prompt-chat-ke-data-order).

@@ -1,0 +1,95 @@
+---
+title: 'Memindahkan Data Antar Aplikasi: Impor CSV, Peta Kolom, dan Validasi'
+slug: 'memindahkan-data-antar-aplikasi-csv'
+category: 'ai-tutorial'
+tags: ['umkm', 'data', 'csv', 'impor', 'ai-tutorial']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 853
+language: 'id'
+difficulty: 'beginner'
+description: 'Cara memindahkan data antar aplikasi (CSV/tahapan): peta kolom, validasi wajib, deteksi duplikat, cek total, dan batas aman tanpa data sensitif.'
+---
+
+# Memindahkan Data Antar Aplikasi: Impor CSV, Peta Kolom, dan Validasi
+
+Memindahkan data antar aplikasi (marketplace ke spreadsheet, spreadsheet ke sistem pesanan, catatan manual ke tabel) sering gagal bukan karena alatnya, tapi karena **peta kolom dan aturan validasi tidak jelas**. Satu kolom tanggal dua format, satuan campur, atau duplikat yang tidak terdeteksi bisa merusak keputusan (stok, keuangan, pengiriman). Artikel ini kerangka praktis: peta kolom, validasi, cek total, dan batas privasi — dengan contoh angka konsisten.
+
+## Yang akan kamu dapat
+
+- Template peta kolom (sumber → target) dan daftar validasi.
+- Alur impor bertahap: sample → total → baris bermasalah → terapkan.
+- Aturan privasi: data sensitif tidak masuk alat/ AI publik tanpa kebutuhan.
+
+Waktu praktik: 30–60 menit untuk satu file yang khas (bisa diulang per kanal).
+
+## Prinsip dulu: satu sumber, satu target per operasi
+
+Tentukan tujuan memindahkan (mis. stok, daftar order, pelanggan) dan target tunggal. Jangan gabungkan beberapa sumber dalam satu impor besar; lakukan per sumber/kanal, lalu rekonsiliasi. Simpan file sumber asli (arsip) dan catat versi/tanggal impor.
+
+## Peta kolom (mapping) dan format
+
+Buat tabel: kolom sumber (nama + contoh) → kolom target → tipe (teka-teki/angka/tanggal) → aturan (wajib/opsional, format, pilihan tetap). Contoh:
+
+| Sumber (CSV marketplace) | Target | Aturan |
+|---|---|---|
+| order_id | id_order | unik, wajib |
+| sku | sku | musteril ke daftar produk; jika tidak ada → "perlu konfirmasi" |
+| qty | qty | angka bilangan bulat > 0 |
+| harga | harga | angka (tanpa simbol/rupiah sebagai teks) |
+| tanggal | tanggal | normalisasi ke format tunggal (mis. ISO) |
+| alamat | alamat | hanya di sistem terbatas; jangan dipindahkan ke salinan umum |
+
+Aturan format: pilih satu format tanggal & angka, pemisah ribuan/koma desimal, dan satuan per kolom. Jika sumber bercampur format (mm/dd vs dd/mm), normalisasi dengan bukti/ konfirmasi, bukan asumsi.
+
+## Validasi sebelum apply
+
+Urutan: (1) cek jumlah baris & total kolom angka (mis. total qty) pada sumber; (2) semapkan aturan wajib (tidak kosong, tipe benar, pilihan tetap); (3) deteksi duplikat (kunci: id_order, atau kanal+sku+jumlah+ tanggal bila id tidak unik); (4) pisahkan baris bersih vs bermasalah ke file terpisah; (5) cocokkan total baris: bersih + bermasalah = jumlah sumber; (6) terapkan bertahap (sample kecil dulu, lalu semua) dengan pencatatan.
+
+Simulasi ilustratif (aritmetika, bukan data nyata): 120 baris sumber; 8 baris qty kosong/≤0; 3 duplikat (pasangan yang sama) → bersih = 120 − 8 − 3 = **109 baris**; cek: 109 + 8 + 3 = 120 ✓. Total qty sumber (asumsi) dicatat; setelah filter, total qty bersih bisa berbeda karena baris bermasalah dibuang — itu wajar dan harus dijelaskan, bukan "diperbaiki" dengan menebak.
+
+Jika ada baris bermasalah yang sebenarnya valid (mis. format salah tapi data ada), perbaiki dengan konfirmasi sumber, jangan menebak. Catat jumlah yang diperbaiki vs dibuang.
+
+## Batas privasi & keamanan
+
+Data pelanggan (nama, kontak, alamat) hanya dipindahkan bila diperlukan oleh target, dan disimpan di sistem dengan akses terbatas. Jangan mengunggah file lengkap ke alat/AI publik; jika perlu pakai AI, dianonimkan/dipurkan kolom yang tidak relevan. Jangan sertakan kredensial/payment data dalam file yang dipindahkan. Simpan salinan/arsip sesuai kebijakan dan hapus sementara bila tidak diperlukan.
+
+## Prompt AI untuk membangun peta kolom (schema, bukan data rahasia)
+
+```text
+Kamu asisten analisis data untuk usaha kecil. Berikan NAMA kolom dan
+contoh bentuk (bukan data pelanggan): [daftar kolom sumber + contoh format].
+
+Tugas: buat peta kolom ke target [nama target] dengan tipe, wajib/
+opsional, aturan validasi, dan pilihan tetap bila ada. Tandai kolom
+yang berisiko ambigu (tanggal, angka dengan format lokal, satuan).
+
+Aturan: jangan mengarang kolom nilai/data; hanya aturan & pemetaan.
+```
+
+Verifikasi: setiap kolom punya target/aturan; tidak ada aturan yang mengasumsikan nilai; validasi dijalankan pada sample kecil dulu.
+
+## Kesalahan umum
+
+- **Import langsung tanpa sample/cek total** → salah kolom terpasang massal.
+- **Tanggal/angka dinormalisasi dengan asumsi** → data bergeser (03/04 vs 4/3).
+- **Duplikat tidak dideteksi karena kunci salah** → order/stok ganda.
+- **Data pelanggan dibagikan luas** → risiko privasi; batasi kolom & akses.
+- **Baris bermasalah dibuang tanpa catatan** → hilangnya transaksi tanpa jejak.
+
+## Checklist impor
+
+- [ ] Tujuan/target tunggal; sumber diarsipkan dengan tanggal.
+- [ ] Peta kolom + aturan format (tanggal/angka/satuan) ditetapkan.
+- [ ] Validasi wajib + duplikat; file bersih/bermasalah terpisah.
+- [ ] Cek jumlah baris & total (bersih+bermasalah=sumber).
+- [ ] Terapkan bertahap; catat yang diperbaiki/dibuang dengan alasan.
+- [ ] Data sensitif dibatasi kolom/akses; tidak ke alat publik tanpa anonimisasi.
+
+## Sumber dan metode
+
+Artikel kerangka pemindahan data; contoh (120−8−3=109; 109+8+3=120) simulasi aritmetika, bukan data nyata. Format/ketersediaan fitur impor di aplikasi berbeda — periksa dokumentasi resmi masing-masing. Artikel ini bukan nasihat hukum/privasi; kebijakan data mengikuti organisasi/platform. Diperbarui 17 Desember 2026. Bacaan terkait: [order multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [otomatisasi order WA](/blog/otomasi-order-wa-google-sheets), [formula AI di Sheets](/blog/formula-ai-google-sheets-data-penjualan), dan [10 prompt chat→data order](/blog/10-prompt-chat-ke-data-order).

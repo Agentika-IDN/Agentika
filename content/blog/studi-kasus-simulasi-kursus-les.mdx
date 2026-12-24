@@ -1,0 +1,67 @@
+---
+title: 'Studi Kasus Simulasi Kursus/Les: Kapasitas, Pembayaran, dan Sisa Kursi'
+slug: 'studi-kasus-simulasi-kursus-les'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'kursus', 'kapasitas', 'simulasi']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 631
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi kursus/les kecil: kapasitas kursi, biaya tetap, break-even peserta, pembayaran awal, dan jadwal konflik — angka konsisten untuk dicoba sendiri.'
+---
+
+# Studi Kasus Simulasi Kursus/Les: Kapasitas, Pembayaran, dan Sisa Kursi
+
+Artikel ini simulasi ilustratif, bukan kisah nyata. Model usaha berbasis kapasitas (kursus/les/tutorial) berbeda dari barang: "stok" adalah kursi/jam guru, dan keputusan sering soal berapa banyak porsi yang dijual (enroll) versus biaya tetap. Angka di bawah konsisten dan bisa diganti dengan data kamu.
+
+## Kondisi awal simulasi
+
+Kelas reguler 4 minggu, kapasitas 8 peserta, harga 1.000.000/peserta (seluruh siklus). Biaya: tempat/instruktur tetap 2.500.000 per siklus + bahan/admin 40.000 per peserta. Pembayaran: dipersilakan DP/uang muka; sisa sesuai jadwal (asumsi sederhana: penuh di muka untuk simulasi, dengan catatan alternatif).
+
+| Item | Nilai simulasi |
+|---|---:|
+| Kapasitas (kursi) | 8 |
+| Harga/peserta | 1.000.000 |
+| Biaya tetap/siklus | 2.500.000 |
+| Bahan/admin/peserta | 40.000 |
+
+## Break-even & hasil simulasi (konsisten)
+
+Kontribusi per peserta = 1.000.000 − 40.000 = 960.000. Break-even peserta (biaya tetap ÷ kontribusi) = 2.500.000 ÷ 960.000 ≈ 2,60 → **3 peserta** untuk menutup biaya tetap (angka bulat ke atas; cek: 3 × 960.000 = 2.880.000 ≥ 2.500.000 ✓).
+
+Enrollment 6: pendapatan 6.000.000; bahan 240.000; total biaya 2.740.000; laba = **3.260.000**. Cek: 6.000.000 − 240.000 − 2.500.000 = 3.260.000 ✓. Enrollment 8: 8.000.000 − 320.000 − 2.500.000 = **5.180.000**. Enrollment 2: 2.000.000 − 80.000 − 2.500.000 = **−580.000** (rugi) — karenanya ambang 3 peserta penting.
+
+Catatan: ini kas/laba periode siklus dengan asumsi semua bayar di muka. Jika pembayaran terpisah (sisa setelah sesi), kas bisa beda dari pendapatan diakui; dan ada risiko no-show/pembatalan (kebijakan: konversi/transfer batas tertentu — tetapkan sebelum jual).
+
+## Operasional yang menentukan hasil
+
+- **Jadwal & kapasitas**: hindari konflik waktu/guru/ruang; catat kuota per sesi (bukan hanya total).
+- **Pendaftaran & pembayaran**: status (baru/dibayar/dibatalkan), bukti, dan batas DP; cocokkan dengan kas (lihat [tutup kas harian](/blog/tutup-kas-harian-ai) dan [piutang](/blog/kelola-piutang-pelanggan-ai)).
+- **Kursi kosong/ waitlist**: tetapkan aturan (mis. tunggu 48 jam, lalu tawarkan sesi berikutnya); jangan menjanjikan kursi tanpa konfirmasi.
+- **Pre-order/stok bahan**: bahan dibeli berdasarkan perkiraan enrollment + buffer, tetapi jangan menambah biaya tanpa batas (lihat [menu/katering](/blog/studi-kasus-simulasi-katering-ai) untuk logika volume/margin).
+
+## Promo dan early-bird (hubungan dengan diskon)
+
+Promo bisa menaikkan enrollment, tetapi hitung dulu efeknya ke kontribusi (lihat [diskon & volume kritis](/blog/promo-diskon-umkm-ai)): jika diskon 10% (harga 900.000, kontribusi 860.000), break-even = 2.500.000 ÷ 860.000 ≈ 2,9 → 3 peserta (tetap), namun laba per peserta turun. Promo masuk akal bila mendorong enrollment melewati ambang/ke volume (mis. dari 2 ke 5), bukan sekadar memberi potongan tanpa perubahan jumlah.
+
+## Simulasi: yang berjalan / tidak
+
+- **Berjalan (simulasi):** break-even 3 peserta memberi ambang yang jelas untuk keputusan jual/lanjut; pemisahan biaya tetap vs per peserta mencegah "laba kohir" dari kapasitas yang tidak terpakai.
+- **Tidak berjalan (simulasi):** menjual kursi tanpa memastikan guru/ruang (overbooking), atau mengasumsikan semua bayar di muka (kas vs piutang/no-show).
+
+## Checklist cepat
+
+- [ ] Kapasitas (kursi/jam) & biaya tetap per siklus tercatat.
+- [ ] Break-even peserta dihitung (bulat ke atas) dan dipakai sebagai ambang.
+- [ ] Aturan pembayaran/DP/no-show/dakwa ditulis sebelum jual.
+- [ ] Jadwal/konflik & kuota per sesi dikelola; waitlist punya aturan.
+- [ ] Promo dinilai dengan kontribusi & volume, bukan potongan saja.
+
+## Sumber dan metode
+
+Semua angka simulasi aritmetika (960.000 kontribusi; 2.500.000÷960.000≈2,6→3; 3×960.000=2.880.000; laba 6 peserta 3.260.000; 8 peserta 5.180.000; 2 peserta −580.000) dan bukan data nyata atau klaim hasil. Perlakuan keuangan/pajak perlu mengikuti kondisi dan aturan yang berlaku; konsultasikan profesional bila perlu. Diperbarui 17 Desember 2026. Bacaan terkait: [diskon & volume kritis](/blog/promo-diskon-umkm-ai), [katering simulasi](/blog/studi-kasus-simulasi-katering-ai), [tutup kas harian](/blog/tutup-kas-harian-ai), dan [mencatat piutang](/blog/kelola-piutang-pelanggan-ai).

@@ -1,0 +1,121 @@
+---
+title: '10 Prompt Chat → Data Order: Ekstraksi, Validasi, dan Rekonsiliasi'
+slug: '10-prompt-chat-ke-data-order'
+category: 'ai-tutorial'
+tags: ['umkm', 'prompt', 'pesanan', 'data', 'operasional']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 722
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt mengubah catatan chat jadi data order terstruktur: ekstraksi SKU/qty, status bayar hanya jika ada, deteksi duplikat, dan rekonsiliasi total — tanpa menebak.'
+---
+
+# 10 Prompt Chat → Data Order: Ekstraksi, Validasi, dan Rekonsiliasi
+
+Chat pesanan sering tidak terstruktur: "2 jilbab biru + 1 kaos, kirim ke..." Dipakai langsung sebagai catatan tanpa aturan, angka bisa salah atau hilang. Prompt membantu mengekstrak apa yang **berada** di chat, dengan aturan: tidak menebak harga/status pembayaran, menandai yang kurang, dan menjaga anonimisasi. Data final tetap diverifikasi manusia dan dicocokkan dengan bukti (bukti bayar, stok, pengiriman).
+
+Aturan lintas: jangan ubah angka; "belum ada info" → tandai, jangan diisi; status bayar hanya bila chat menyatakan jelas (mis. "sudah transfer"); jangan sertakan data pribadi tidak perlu di alat publik; keluaran dipisah: baris data + daftar konfirmasi.
+
+## 10 prompt
+
+1. **Ekstraksi order dasar**
+```text
+Kamu ekstraktor data pesanan dari chat (dianonimkan). Chat: [tempel].
+Buat baris: id_sementara, kanal, sku/item (persis seperti ditulis), qty,
+catatan. Aturan: angka hanya bila tersedia; jika qty tidak jelas tulis
+"perlu konfirmasi"; jangan menggabung/ memisahkan ulang item dengan
+asumsi.
+```
+
+2. **Pemetaan varian/ukuran**
+```text
+Daftar item chat: [tempel] + daftar varian valid [sku/ukuran/warna].
+Tugas: peta setiap item ke SKU valid bila jelas; jika tidak ada yang
+cocok, tandai "perlu konfirmasi" (jangan pilih sendiri). Sebut ambiguitas.
+```
+
+3. **Status bayar — hanya jika eksplisit**
+```text
+Dari chat, tentukan status bayar: "sudah bayar" hanya bila ada
+pernyataan/bukti yang disebut ("transfer", "lunas", "DP"). Jika tidak
+ada, tulis "tidak diketahui". Jangan menyimpulkan dari pesanan saja.
+```
+
+4. **Deteksi duplikat**
+```text
+Data order [dianonimkan: id_sementara, kanal, item, qty, tanggal].
+Tandai pasangan yang mungkin duplikat (kanal+item+qty+tanggal sama).
+Jangan hapus; beri alasan singkat per tandaan.
+```
+
+5. **Pemeriksaan stok / ketersediaan (siapkan pertanyaan)**
+```text
+Dari order [data], buat daftar SKU+qty yang perlu dicek stok, urut
+berdasarkan risiko (qty besar/stok tipis jika diketahui). Jangan
+menyimpulkan ketersediaan; hanya daftar pemeriksaan.
+```
+
+6. **Catatan alamat/ informasi kurang**
+```text
+Identifikasi field yang kurang untuk pengiriman (mis. alamat, HP, kode
+pos) dari chat [dianonimkan]. Buat daftar pertanyaan konfirmasi yang
+sopan dan minimal. Jangan minta data sensitif berlebihan.
+```
+
+7. **Ringkasan batch order**
+```text
+Ringkas [n] order chat menjadi: jumlah order, total qty per SKU (bila
+data lengkap), jumlah baris "perlu konfirmasi", dan anomali (qty 0/
+negatif, item tidak dikenal). Jangan mengubah angka; jika tidak lengkap,
+katakan data kurang.
+```
+
+8. **Konfirmasi ke pelanggan (draf, tanpa janji)**
+```text
+Buat draf konfirmasi pesanan dari data [dianonimkan]: item/qty, langkah
+berikutnya (cek stok/konfirmasi), kanal respons. Aturan: tanpa harga/
+status bayar dijamin bila belum ada data; tanpa data pribadi di publik.
+```
+
+9. **Log pembatalan/pengembalian**
+```text
+Dari chat [dianonimkan], pisahkan: pesanan yang dibatalkan, pengembalian
+(ditemukan/diminta), dan alasan yang disebut. Tandai yang tidak jelas.
+Jangan menghitung nilai uang bila nominal tidak ada.
+```
+
+10. **Rekonsiliasi catatan vs sumber**
+```text
+Bandingkan hasil ekstraksi [data] dengan chat sumber [tempel]. Laporkan:
+baris yang tidak ada di sumber, sumber yang tidak dipetakan, dan
+perbedaan qty. Jangan menimpa sumber; beri daftar periksa manual.
+```
+
+## Format keluaran & verifikasi
+
+Setiap prompt: keluaran **data** (baris terstruktur) + **daftar konfirmasi** (yang perlu ditanya/dicek). Verifikasi: jumlah baris, total qty per SKU (bila diminta), tidak ada angka berubah dari sumber, dan setiap "perlu konfirmasi" memang tidak ada datanya di chat.
+
+## Kesalahan umum
+
+- **Mengisi qty/harga dari konteks** → angka fiktif.
+- **Status bayar disimpulkan** → pembayaran dianggap masuk padahal belum.
+- **Duplikat dihapus oleh AI** → jejak hilang; tandai dulu.
+- **Data pribadi masuk prompt** → privasi; dianonimkan.
+- **Ekstraksi dianggap final** → verifikasi & cocokkan bukti wajib.
+
+## Checklist
+
+- [ ] Chat dianonimkan; aturan "jangan menebak" dipatuhi.
+- [ ] Keluaran: data + daftar konfirmasi; status bayar hanya bila eksplisit.
+- [ ] Duplikat ditandai (bukan dihapus); peta varian memakai daftar valid.
+- [ ] Rekonsiliasi: baris/sumber/qty dicocokkan; bedanya ditelusuri.
+- [ ] Keputusan final (konfirmasi/kirim/bayar) dipegang manusia.
+
+## Sumber dan metode
+
+Prompt kerangka ekstraksi data pesanan dari chat; contoh ilustratif tanpa data nyata. Ketersediaan fitur/tools berubah — periksa dokumentasi resmi layanan yang dipakai. Artikel ini bukan nasihat hukum/keuangan. Diperbarui 17 Desember 2026. Bacaan terkait: [order multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [memindahkan data CSV](/blog/memindahkan-data-antar-aplikasi-csv), [otomatisasi order WA](/blog/otomasi-order-wa-google-sheets), dan [mengatur pengiriman](/blog/kelola-pengiriman-pesanan-ai).
