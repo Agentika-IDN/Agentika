@@ -1,0 +1,72 @@
+---
+title: 'Studi Kasus Simulasi Katering: Menu, Bahan, dan Kas Harian'
+slug: 'studi-kasus-simulasi-katering-ai'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'katering', 'menu', 'simulasi']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 671
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi katering kecil: 3 menu, bahan per porsi, omzet/margin mingguan, dan kas harian — angka konsisten untuk dijalani dengan data sendiri.'
+---
+
+# Studi Kasus Simulasi Katering: Menu, Bahan, dan Kas Harian
+
+Artikel ini simulasi ilustratif, bukan kisah nyata. Tujuannya menunjukkan bagaimana menu, bahan, dan kas harian saling terkait dalam satu hari/minggu, dengan angka konsisten dan tanpa klaim omzet/ROI. Kamu bisa mengganti angka dengan data dapur sendiri dan menjalankan siklus yang sama.
+
+## Kondisi awal simulasi
+
+Katering/warung kecil dengan 3 menu utama, pesanan harian + preorder kecil. Bahan dibeli harian/sepekan (sesuaikan simpan), dan ada kas harian untuk transaksi tunai/QRIS.
+
+| Menu | Harga jual | Bahan/porsi | Margin/unit |
+|---|---:|---:|---:|
+| Nasi Ayam | 25.000 | 13.000 | 12.000 |
+| Soto | 20.000 | 12.000 | 8.000 |
+| Es Teh | 5.000 | 2.000 | 3.000 |
+
+Asumsi volume (simulasi): Nasi Ayam 30, Soto 20, Es Teh 40 (total 90 porsi).
+
+## Perhitungan harian/mingguan (konsisten)
+
+Margin total per hari (asumsi volume di atas): (30 × 12.000) + (20 × 8.000) + (40 × 3.000) = 360.000 + 160.000 + 120.000 = **640.000**. Omzet: (30 × 25.000) + (20 × 20.000) + (40 × 5.000) = 750.000 + 400.000 + 200.000 = **1.350.000**. Cek: omzet − biaya bahan (90 porsi; biaya total = 30×13.000 + 20×12.000 + 40×2.000 = 390.000 + 240.000 + 80.000 = 710.000) = 1.350.000 − 710.000 = 640.000 ✓
+
+Kas harian (simulasi terpisah): saldo awal 300.000 + penerimaan kas 1.150.000 − pengeluaran kas 850.000 = **600.000**. Catatan: sebagian omzet bisa lewat kanal digital (settlement beda tanggal); gunakan basis yang konsisten.
+
+## Siklus 7 hari (langkah)
+
+1. **Perencanaan menu & bahan**: perkiraan porsi dari pesanan + buffer, tanpa menambah klaim "paling laris".
+2. **Belanja & catat**: pembelian per bahan, sisa bahan (jika ada), dan tanggal pemakaian (untuk HPP/susut).
+3. **Siapkan & jual**: catat terjual per menu per hari (bukan hanya omzet).
+4. **Tutup kas**: cocokkan fisik, catat selisih, dan pembulatan (lihat [tutup kas harian](/blog/tutup-kas-harian-ai)).
+5. **Review mingguan**: bandingkan volume vs perencanaan, sisa bahan, dan margin per menu; putuskan 1–2 tindakan (mis. kurangi pokok menu, perbaiki estimasi preorder).
+
+## Hasil simulasi & yang berjalan/tidak
+
+Dengan volume di atas: margin 640.000/hari (ilustrasi). Jika volume turun 20% (mis. hari hujan): Nasi 24, Soto 16, Es 32 (total 72) → margin = 288.000 + 128.000 + 96.000 = **512.000** (turun 128.000). Ini menunjukkan sensitivitas volume; keputusan (perbesar buffer? kurangi menu?) perlu konteks (bahan tersimpan, biaya tetap).
+
+- **Berjalan (simulasi):** catat porsi per menu memudahkan melihat menu mana yang menaikkan margin total (bukan hanya unit); satu kas harian mencegah "uang laci vs rekening" bercampur.
+- **Tidak berjalan (simulasi):** menilai hanya omzet tanpa bahan → menu murah bisa terlihat "untung" padahal margin tipis; dan memperbesar produksi tanpa menunggu bukti permintaan → sisa bahan/limbah.
+
+## Aturan yang dipakai (sesuaikan)
+
+- HPP terkait porsi yang terjual (bukan seluruh pembelian) — sisa bahan disiapkan untuk periode berikutnya bila layak.
+- Margin/unit dipakai untuk perbandingan menu; margin total dipakai untuk prioritas volume (keduanya bisa memberi arah berbeda).
+- Kas dibedakan dari omzet (termasuk kanal digital + timing settlement).
+- Setiap keputusan (menu/buffer) dicatat dengan alasan dan data pendukung.
+
+## Checklist cepat
+
+- [ ] Harga/bahan/margin per menu tercatat dengan asumsi jelas.
+- [ ] Volume per menu dicatat harian/mingguan (bukan hanya omzet).
+- [ ] Kas harian cocokkan fisik + basis kanal digital konsisten.
+- [ ] Review mingguan → 1–2 tindakan dengan pemilik/tenggat.
+- [ ] Limbah/sisa bahan dihitung, bukan dianggap nol.
+
+## Sumber dan metode
+
+Semua angka simulasi aritmetika konsisten (margin 640.000; opsi volume −20% → 512.000; kas 600.000) dan bukan data nyata atau klaim hasil. Artikel ini bukan nasihat akuntansi/pajak. Diperbarui 17 Desember 2026. Bacaan terkait: [AI untuk warung makan: menu engineering](/blog/ai-untuk-warung-makan-menu-engineering), [tutup kas harian](/blog/tutup-kas-harian-ai), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), dan [laporan keuangan sederhana](/blog/laporan-keuangan-umkm-ai).
