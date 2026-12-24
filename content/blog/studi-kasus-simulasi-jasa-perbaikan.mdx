@@ -1,0 +1,61 @@
+---
+title: 'Studi Kasus Simulasi Jasa Perbaikan: Antrean, Suku Cadang, dan Margin'
+slug: 'studi-kasus-simulasi-jasa-perbaikan'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'jasa', 'perbaikan', 'simulasi']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 566
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi usaha jasa perbaikan: intake tugas, kapasitas teknisi, biaya suku cadang, margin per tugas, dan antrean — angka konsisten untuk dicoba sendiri.'
+---
+
+# Studi Kasus Simulasi Jasa Perbaikan: Antrean, Suku Cadang, dan Margin
+
+Artikel ini simulasi ilustratif, bukan kisah nyata. Usaha jasa (perbaikan) berbeda dari barang: pendapatan datang per tugas, biaya utama adalah suku cadang + waktu teknisi, dan kapasitas menentukan berapa banyak tugas yang bisa dijalani. Ganti angka dengan data kantor kamu.
+
+## Kondisi awal simulasi
+
+Tiga tugas dalam satu hari (asumsi kapasitas 2 tugas/teknisi/hari, 1 teknisi). Harga/jasa disepakati (tenaga + suku cadang, atau paket). Biaya tenaga biaya internal (asumsi) dicatat terpisah.
+
+| Tugas | Harga jual | Su cadang | Biaya tenaga | Margin |
+|---|---:|---:|---:|---:|
+| A | 350.000 | 150.000 | 80.000 | 120.000 |
+| B | 200.000 | 120.000 | 60.000 | 20.000 |
+| C | 500.000 | 300.000 | 120.000 | 80.000 |
+
+Margin = harga jual − suku cadang − biaya tenaga. Cek: A 350.000−150.000−80.000=120.000 ✓; B 200.000−120.000−60.000=20.000 ✓; C 500.000−300.000−120.000=80.000 ✓. Total margin 3 tugas = 120.000+20.000+80.000 = **220.000**. Total pendapatan 1.050.000; total biaya (cadang+tenaga) 830.000; 1.050.000−830.000=220.000 ✓.
+
+## Antrean & kapasitas
+
+Antrean menentukan pendapatan yang bisa dicapai, bukan hanya permintaan. Catat: waktu periksa/diagnosis, kerja, dan tunggu suku cadang (bisa memindahkan tugas ke hari lain). Tetapkan batas antrean harian (mis. maks 2 tugas/teknisi) dan komunikasi tenggat yang jujur (termasuk tunggu suku cadang). Jangan menjanjikan tanggal tanpa memastikan ketersediaan suku cadang.
+
+## Penerimaan, deposit, dan pembayaran
+
+Untuk tugas besar/berisiko suku cadang mahal, pertimbangkan deposit atau batas (sesuai kesepakatan) — tetapi aturan & pengendalian harus jelas (kapan kembali, kapan dibatalkan, pembulatan). Catat status: baru/diperiksa/siap kerja/selesai/dibayar. Cocokkan pembayaran dengan catatan (lihat [tutup kas harian](/blog/tutup-kas-harian-ai) dan [piutang](/blog/kelola-piutang-pelanggan-ai)). Suku cadang yang dipakai dicatat per tugas (biaya), bukan sebagai biaya operasional campuran.
+
+## Su cadang, stok, dan pembelian ulang
+
+Suku cadang adalah "stok" dengan nilai perolehan; catat pembelian (supplier), pemakaian per tugas, dan sisa. Jika suku cadang langka/mahal: pertimbangkan opsi (reguri/suku cadang alternatif bila aman & disetujui, jadwal tunggu, atau tawarkan opsi lain). Hindari menghapus catatan saat stok kurang; catat selisih dan tindak lanjut (lihat [stok & restok](/blog/kelola-stok-umkm-dengan-ai), [utang supplier](/blog/kelola-utang-supplier-ai)).
+
+## Simulasi: yang berjalan / tidak
+
+- **Berjalan (simulasi):** margin per tugas terlihat jelas → tugas dengan margin tipis (B: 20.000) bisa ditinjau (tarif/tenaga/cadang) atau diundur bila kapasitas terbatas; total margin 220.000 untuk 3 tugas.
+- **Tidak berjalan (simulasi):** janji selesai tanpa cek ketersediaan cadang → tunggu/undur tidak diumumkan; atau biaya tenaga dicampur cadang → margin salah baca.
+
+## Checklist cepat
+
+- [ ] Intake: jenis/tugas, kerusakan, bukti foto (bila perlu), estimasi.
+- [ ] Kapasitas harian & tenggat jujur (termasuk tunggu suku cadang).
+- [ ] Biaya cadang + tenaga per tugas dicatat; margin dihitung.
+- [ ] Deposit/batas & status pembayaran konsisten; kas ditutup.
+- [ ] Suku cadang: pembelian/pemakaian/sisa; selisih ditelusuri.
+
+## Sumber dan metode
+
+Semua angka simulasi aritmetika konsisten (120.000/20.000/80.000; total 220.000; pendapatan 1.050.000; biaya 830.000) dan bukan data nyata atau klaim laba. Kebijakan deposit/pembayaran & keselamatan perangkat mengikuti kondisi/aturan yang berlaku; konsultasikan profesional bila perlu. Diperbarui 17 Desember 2026. Bacaan terkait: [stok & restok](/blog/kelola-stok-umkm-dengan-ai), [utang supplier](/blog/kelola-utang-supplier-ai), [tutup kas harian](/blog/tutup-kas-harian-ai), dan [mengatur pengiriman](/blog/kelola-pengiriman-pesanan-ai).

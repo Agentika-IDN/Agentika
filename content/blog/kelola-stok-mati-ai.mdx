@@ -2,17 +2,17 @@
 title: 'Stok yang Lama Tidak Bergerak: Hitung Modal Tertahan Sebelum Memilih Tindakan'
 slug: 'kelola-stok-mati-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'stok', 'modal', 'bisnis']
+tags: ['umkm', 'stok', 'modal', 'diskon', 'operasional']
 date: '2026-11-13'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 500
+readingTime: 4
+wordCount: 766
 language: 'id'
 difficulty: 'beginner'
-description: 'Temukan stok yang pergerakannya lambat dari catatan sendiri, hitung nilai perolehannya, lalu pilih tindakan tanpa menambah kerugian secara terburu-buru.'
+description: 'Stok lambat: periode pengamatan, nilai perolehan, batas bawah harga (biaya + biaya penjualan), pilihan tindakan (bundling/pindah kanal/kembali/hentikan pesan), dan simulasi.'
 ---
 
 # Stok yang Lama Tidak Bergerak: Hitung Modal Tertahan Sebelum Memilih Tindakan
@@ -21,39 +21,50 @@ Rak toko bisa penuh barang yang pernah dibeli untuk musim tertentu, warna yang k
 
 ## Yang akan kamu dapat
 
-- Tabel untuk menandai barang yang pergerakannya melambat.
-- Cara menghitung nilai perolehan stok yang belum terjual.
-- Pilihan tindakan beserta risiko yang perlu diperiksa.
+- Tabel penanda pergerakan lambat dengan periode yang sesuai.
+- Nilai perolehan tertahan dan batas bawah harga (biaya + biaya penjualan).
+- Pilihan tindakan + risiko, dengan simulasi angka konsisten.
 
 Waktu praktik: sekitar 45 menit untuk meninjau satu kategori dan menyusun tindak lanjut.
 
 ## Ukur pergerakan dengan periode yang sesuai
 
-Catat SKU, jumlah tersedia, tanggal pembelian, jumlah terjual pada beberapa periode, kondisi barang, dan biaya penyimpanan bila ada. Bandingkan dengan siklus usaha yang relevan: produk musiman memerlukan pembanding musim yang sama, bukan hanya bulan sebelumnya. Tentukan ambang “lambat bergerak” dari kebutuhan dan pola usahamu, bukan angka umum.
+Catat SKU, jumlah tersedia, tanggal pembelian, jumlah terjual pada beberapa periode, kondisi barang, dan biaya penyimpanan bila ada. Bandingkan dengan siklus usaha yang relevan: produk musiman memerlukan pembanding musim yang sama, bukan hanya bulan sebelumnya. Tentukan ambang “lambat bergerak” dari kebutuhan dan pola usahamu, bukan angka umum (mis. n periode tanpa penjualan untuk SKU tertentu — pilih dan tuliskan).
 
-Nilai perolehan stok belum terjual dapat diperkirakan dari kuantitas tersisa × biaya per unit yang tercatat. Ini bukan otomatis kerugian; nilai yang bisa dipulihkan bergantung pada kondisi, permintaan, dan biaya penjualan.
+Nilai perolehan stok belum terjual ≈ kuantitas tersisa × biaya per unit tercatat. Ini bukan otomatis kerugian; nilai yang bisa dipulihkan bergantung kondisi, permintaan, dan biaya penjualan.
 
-## Pilih tindakan berdasarkan biaya dan kebutuhan
+## Batas bawah harga sebelum diskon
 
-Uji foto atau deskripsi produk yang lebih jelas, tawarkan bundling yang tetap menutup biaya, atau pindahkan stok ke kanal yang lebih cocok. Hindari diskon di bawah biaya tanpa memahami dampaknya. Jika barang punya tanggal kedaluwarsa atau standar keselamatan, ikuti aturan produk yang berlaku dan jangan menjual barang yang tidak aman.
+Diskon di bawah biaya = kerugian pasti per unit (di luar biaya pemulihan). Tetapkan lantai harga: **biaya per unit + biaya penjualan/ongkir yang menyertai** (dan biaya lain yang wajar), lalu bandingkan dengan penawaran. Jika tidak bisa laku di atas lantai, pertimbangkan tindakan lain (bundling dengan item laris, pindah kanal, kembali ke supplier bila disepakati, atau hentikan pembelian ulang) — dan catat bahwa “masih tersimpan” bukan berarti “aman”: modal tertahan dan ruang dipakai.
 
-AI dapat mengelompokkan tabel SKU anonim dan menandai item yang belum bergerak, tetapi pemilik harus memeriksa periode, kuantitas, dan biaya. AI tidak tahu kondisi fisik barang yang tidak dijelaskan.
+Simulasi ilustratif (aritmetika, bukan data toko): 8 unit aksesori, biaya perolehan Rp25.000/unit, belum terjual pada periode terpilih → nilai perolehan tertahan 8 × 25.000 = **200.000**. Jika dijual Rp20.000/unit (di bawah biaya): kerugian 5.000/unit × 8 = **40.000** (pasti, sebelum biaya tambahan). Jika tidak dijual dan tidak bergerak: kehilangan tidak terhitung pasti, tetapi modal 200.000 tertahan dan ruang terpakai. Pilih berdasarkan kondisi, permintaan, dan alternatif — bukan sekadar “harus laku”.
+
+## Pilih tindakan berdasarkan biaya & kebutuhan
+
+Opsi umum (bukan resep): bundling dengan produk laris (nilai tambah tanpa potongan besar), memperbaiki foto/deskripsi/posisi, pindah kanal yang lebih cocok, kembali ke supplier bila kesepakatan ada, atau hentikan pembelian ulang. Uji dulu apakah perubahan tampilan/deskripsi mengubah gerakan dalam periode yang disepakati. Jika barang punya kedaluwarsa/standar keselamatan, ikuti aturan produk dan jangan jual yang tidak aman.
+
+AI dapat mengelompokkan tabel SKU anonim dan menandai item yang belum bergerak, tetapi pemilik memeriksa periode, kuantitas, biaya, dan kondisi fisik (AI tidak melihat barang).
 
 ## Catat hasil tindakan sebelum membeli lagi
 
-Tentukan tanggal untuk memeriksa apakah barang terjual, dipindahkan, dikembalikan, atau masih tersimpan. Catat biaya promosi dan jumlah yang benar-benar keluar, lalu putuskan apakah pembelian ulang perlu ditunda atau disesuaikan. Perubahan kecil dalam satu periode bukan bukti bahwa permintaan sudah berubah permanen; tinjau lagi sesuai siklus barang.
+Tentukan tanggal pemeriksaan: terjual / dipindahkan / dikembalikan / masih tersimpan. Catat biaya promosi dan jumlah yang benar-benar keluar, lalu putuskan apakah pembelian ulang ditunda/disusun ulang. Perubahan kecil satu periode bukan bukti permintaan berubah permanen; tinjau sesuai siklus barang.
 
-## Simulasi ilustratif
+## Kesalahan umum
 
-Ini simulasi, bukan data toko. Catatan latihan menunjukkan 8 unit aksesori dengan biaya perolehan Rp25.000 per unit dan belum ada penjualan pada periode yang dipilih. Nilai perolehan yang tertahan menurut catatan adalah 8 × Rp25.000 = Rp200.000. Sumber: contoh aritmetika buatan. Yang tidak diketahui: nilai jual yang mungkin, biaya simpan, kondisi tiap unit, atau apakah permintaan akan muncul pada musim berikutnya.
+- **Langsung diskon besar** tanpa lantai harga → kerugian pasti per unit.
+- **Memakai periode salah** (musiman dibanding bulan biasa) → label “mati” yang tidak akurat.
+- **Menganggap nilai perolehan = kerugian** → nilai pulih bisa lebih/less; perlu data.
+- **Membeli ulang stok yang lambat** karena target penjualan → modal terakumulasi.
+- **Mengabaikan ruang/biaya simpan** → oportunitas ke barang lain hilang.
 
 ## Checklist keputusan stok lambat
 
-- [ ] Periode pengamatan cocok dengan musim dan pola produk.
-- [ ] Kuantitas serta biaya berasal dari catatan pembelian.
-- [ ] Opsi tindakan dibandingkan dengan biaya dan risiko.
-- [ ] Pembelian ulang ditinjau setelah keputusan didokumentasikan.
+- [ ] Periode pengamatan cocok dengan musim/pola produk; ambang ditulis.
+- [ ] Kuantitas & biaya dari catatan pembelian; nilai perolehan dihitung.
+- [ ] Lantai harga (biaya + biaya penjualan) ditetapkan sebelum diskon.
+- [ ] Opsi tindakan dibandingkan (biaya/risiko/kemitraan); tindakan dicatat.
+- [ ] Tanggal pemeriksaan hasil & keputusan pembelian ulang ditetapkan.
 
 ## Sumber dan metode
 
-Nominal merupakan simulasi kuantitas dikalikan biaya per unit; bukan estimasi kerugian atau harga jual. Klasifikasi stok lambat perlu ditentukan dari riwayat dan siklus produk masing-masing usaha. Diperbarui 8 Desember 2026. Lihat [kelola stok UMKM](/blog/kelola-stok-umkm-dengan-ai), [pesan ulang bahan](/blog/kelola-supplier-restok-ai), [promosi tanpa mengabaikan margin](/blog/promo-diskon-umkm-ai), dan [menentukan harga](/blog/strategi-harga-produk-ai).
+Contoh: 8 × 25.000 = 200.000; diskon 20.000 → rugi 5.000/unit × 8 = 40.000 — simulasi aritmetika, bukan estimasi kerugian/harga jual nyata. Klasifikasi stok lambat perlu riwayat & siklus produk masing-masing; aturan kedaluwarsa/keamanan mengikuti produk. Diperbarui 17 Desember 2026. Bacaan terkait: [kelola stok UMKM](/blog/kelola-stok-umkm-dengan-ai), [pesan ulang bahan](/blog/kelola-supplier-restok-ai), [promo & volume kritis](/blog/promo-diskon-umkm-ai), dan [menentukan harga](/blog/strategi-harga-produk-ai).
