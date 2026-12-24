@@ -1,0 +1,118 @@
+---
+title: '10 Prompt Modul Belajar & Kuis Internal: Dari Tujuan sampai Butir Teruji'
+slug: '10-prompt-modul-belajar-kuis'
+category: 'ai-tutorial'
+tags: ['umkm', 'pelatihan', 'prompt', 'kuis', 'modul']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 704
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt menyusun modul & kuis internal: tujuan, kerangka, butir pilihan ganda (satu jawaban benar + kunci + penjelasan), skenario, uji ambiguitas, dan uji sampel.'
+---
+
+# 10 Prompt Modul Belajar & Kuis Internal: Dari Tujuan sampai Butir Teruji
+
+Modul internal cepat jadi "tulisan panjang" tanpa tujuan dan tanpa cara mengukur. Prompt membantu menyusun struktur dan butir kuis secara konsisten — dengan syarat: satu tujuan belajar yang observable, satu jawaban benar per butir (bila pilihan ganda), dan penjelasan. Semua draf wajib diperiksa manusia untuk kebenaran fakta dan ketiadaan ambiguitas; data pribadi nyata jangan masuk alat publik.
+
+Aturan lintas: materi hanya dari sumber/ konteks yang diberikan (jangan mengarang fakta); jika tidak yakin, tandai "perlu sumber"; butir skenario boleh pakai ilustrasi berlabel; kunci + alasan opsi lain wajib.
+
+## 10 prompt
+
+1. **Tujuan belajar (observable)**
+```text
+Buat 1-3 tujuan belajar untuk [modul] audiens [siapa], format: "setelah
+modul, peserta dapat [tindakan terukur] dengan [kriteria]". Tanpa
+klaim penguasaan absolut.
+```
+
+2. **Kerangka modul**
+```text
+Dari tujuan [tempel], buat kerangka modul: konsep inti (3-5 poin),
+contoh/kasus (ilustratif), latihan, [n] butir kuis, ringkasan + tindakan.
+Setiap bagian sebut tujuan yang diuji/didukung.
+```
+
+3. **Butir pilihan ganda (satu jawaban benar)**
+```text
+Buat [n] butir PG untuk [topik]: 4 opsi, tepat 1 benar, kunci, dan
+penjelasan singkat (mengapa benar + mengapa opsi lain salah). Hindari
+"semua benar"/negatif bingung; satu hal per butir. Jika tidak pasti,
+tandai "perlu sumber".
+```
+
+4. **Butir skenario**
+```text
+Buat [n] butir skenario kontekstual ([industri/konteks]): situasi,
+tindakan terbaik/salah, 4 opsi, kunci + alasan. Ilustratif; tanpa data
+pribadi nyata.
+```
+
+5. **Jebakan masuk akal (distraktor)**
+```text
+Untuk butir [topik], buat 3 distraktor yang masuk akal tapi salah
+(alasan umum salah paham), plus 1 kunci. Jelaskan singkat kesalahan
+masing-masing distraktor.
+```
+
+6. **Probes salah paham / mitos**
+```text
+Sebut 3-5 salah paham/mitos umum tentang [topik] (jika ada) dan buat
+1 butir untuk masing-masing yang menguji pemahaman, dengan kunci &
+penjelasan. Jangan mengklaim mitos yang tidak ada; tandai jika ragu.
+```
+
+7. **Kenaikan tingkat kesulitan**
+```text
+Buat versi lebih menantang dari butir [butir]: situasi lebih kontekstual,
+data lebih banyak, tapi tetap satu jawaban benar dan fair (tidak jebakan
+rumus). Beri kunci + penjelasan.
+```
+
+8. **Uji ambiguitas (self-review)**
+```text
+Periksa [butir]: (a) ada >1 jawaban benar? (b) opsi menyesatkan/campur?
+(c) pertanyaan ambigu? (d) kunci cocok? Output: "bersih" atau daftar
+perbaikan spesifik (tanpa menulis ulang seluruh butir kecuali diminta).
+```
+
+9. **Penjelasan & umpan balikan**
+```text
+Untuk [butir + kunci + opsi], tulis penjelasan pelajar: singkat, netral,
+fokus prinsip; jangan menambah klaim di luar materi. Buat 1 kalimat
+"cara memperbaiki pemahaman" bila salah.
+```
+
+10. **Rencana asesmen & progres**
+```text
+Rencana asesmen modul [modul]: [n] butir, distribusi konsep/skenario,
+ambang lulus (pilih & sebut asumsi), dan cara memberi umpan balik.
+Sebut batas: skor kecil tidak membuktikan penguasaan permanen.
+```
+
+## Format & verifikasi (wajib)
+
+Setiap butir: soal, 4 opsi, kunci, penjelasan, + "sumber/ dasar bila ada". Uji: (1) satu jawaban benar; (2) tidak ambigu; (3) fakta cocok materi/sumber; (4) kunci cocok. Contoh proses (ilustratif): draf 10 butir → 2 ditandai ambigu → diperbaiki → final 10; sampel 3 butir dicek manual. Angka ini alur pemeriksaan, bukan akurasi nyata.
+
+## Kesalahan umum
+
+- **Tujuan kabur** → butir tidak terukur.
+- **Dua jawaban benar / opsi semu** → kuis tidak fair.
+- **Kunci tanpa penjelasan** → kurang belajar.
+- **Fakta tidak diverifikasi** → salah dipakai berulang.
+- **Data pribadi nyata masuk prompt** → privasi.
+
+## Checklist
+
+- [ ] Tujuan observable; materi hanya yang menunjang.
+- [ ] Butir: 1 jawaban benar, jebakan masuk akal, kunci + penjelasan.
+- [ ] Uji ambiguitas + sampel manual sebelum pakai.
+- [ ] Tanpa PII nyata; materi YMYL merujuk sumber resmi/profesional.
+
+## Sumber dan metode
+
+Prompt kerangka penyusunan modul/kuis; contoh proses ilustratif, bukan hasil uji nyata. Kebenaran materi mengikuti sumber resmi yang dipakai; fitur AI/tools berubah — periksa dokumentasi resmi. Diperbarui 17 Desember 2026. Bacaan terkait: [modul belajar & kuis (garis besar)](/blog/ai-modul-belajar-kuis-internal), [SOP tim kecil](/blog/sop-tim-kecil-ai), [audit kerja berulang](/blog/ai-audit-kerja-berulang-otomasi), dan [10 prompt laporan mingguan](/blog/10-prompt-laporan-mingguan-operasional).
