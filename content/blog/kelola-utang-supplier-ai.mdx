@@ -2,58 +2,89 @@
 title: 'Mencatat Utang Supplier: Jatuh Tempo, Pembayaran, dan Rekonsiliasi'
 slug: 'kelola-utang-supplier-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'supplier', 'utang', 'keuangan', 'bisnis']
+tags: ['umkm', 'supplier', 'utang', 'kas', 'operasional']
 date: '2026-11-12'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 478
+readingTime: 4
+wordCount: 844
 language: 'id'
 difficulty: 'beginner'
-description: 'Catat tagihan supplier dari bukti transaksi, cocokkan pembayaran sebagian, dan rencanakan kas tanpa menganggap utang sebagai pengeluaran saat dibayar.'
+description: 'Buku utang supplier praktis: tiga kecocokan (pesanan-barang-faktur), pembayaran sebagian, umur tagihan, dan masuknya kewajiban ke proyeksi kas tanpa mencampur biaya dan pembayaran.'
 ---
 
 # Mencatat Utang Supplier: Jatuh Tempo, Pembayaran, dan Rekonsiliasi
 
-Barang bisa datang hari ini sementara pembayaran disepakati beberapa hari kemudian. Tanpa catatan yang cocok dengan faktur, pemilik usaha berisiko lupa tanggal, membayar dua kali, atau mengira saldo kas tersedia padahal sudah ada kewajiban. Buat daftar yang menunjukkan asal tagihan, jumlah, jatuh tempo, dan pembayaran yang telah dilakukan. Pastikan pembukuan membedakan pencatatan biaya atau persediaan dari pembayaran utang; cara pencatatan bergantung pada sistem akuntansi dan transaksi. Susun daftar tanggal jatuh tempo lebih awal agar kewajiban tidak tersembunyi di antara pesan supplier.
+Barang bisa datang hari ini sementara pembayaran disepakati beberapa hari kemudian. Tanpa catatan yang cocok dengan faktur, pemilik usaha berisiko lupa tanggal, membayar dua kali, atau mengira saldo kas tersedia padahal sudah ada kewajiban. Buat daftar yang menunjukkan asal tagihan, jumlah, jatuh tempo, dan pembayaran yang telah dilakukan. Pastikan pembukuan membedakan pencatatan biaya/persediaan dari pembayaran utang; cara pencatatan bergantung pada sistem akuntansi dan transaksi. Susun daftar tanggal jatuh tempo lebih awal agar kewajiban tidak tersembunyi di antara pesan supplier.
 
 ## Yang akan kamu dapat
 
 - Tabel tagihan supplier dengan pembayaran sebagian dan saldo tersisa.
-- Rutinitas mencocokkan faktur, barang datang, dan bukti transfer.
-- Cara memasukkan tanggal jatuh tempo ke proyeksi kas.
+- Rutinitas tiga kecocokan: pesanan, barang diterima, faktur.
+- Cara memasukkan tanggal jatuh tempo ke proyeksi kas dan penindakan bertahap.
 
 Waktu praktik: 30–45 menit untuk mencatat tagihan aktif dan menyusun pengingat.
 
-## Catat tagihan dari dokumen sumber
+## Tiga kecocokan sebelum tagihan diakui
 
-Gunakan ID tagihan, supplier, tanggal faktur, jumlah, tanggal jatuh tempo, barang terkait, pembayaran, saldo, dan status. Simpan dokumen asli pada tempat yang bisa diakses petugas berwenang. Jangan mencatat detail akun atau kredensial pembayaran yang tidak perlu. Saat barang datang, cocokkan jumlah serta kondisi dengan pesanan dan faktur.
+1. **Pesanan**: apa yang diperjanjikan (item, jumlah, harga).
+2. **Barang diterima**: kondisi dan jumlah yang benar-benar masuk (termasuk retur/berkurang).
+3. **Faktur**: angka dan syarat yang cocok dengan 1 dan 2; perbedaan (biaya kirim, koreksi harga) harus disepakati dengan supplier dan dicatat.
 
-Saldo berjalan: **nilai tagihan − total pembayaran yang sudah dikonfirmasi**. Untuk cicilan atau pembayaran sebagian, catat tanggal, nominal, dan nomor bukti. Jika angka faktur berbeda dari kesepakatan, selesaikan perbedaan dengan supplier sebelum menandai lunas.
+Saldo berjalan: **nilai tagihan − total pembayaran yang sudah dikonfirmasi**. Untuk pembayaran sebagian, catat tanggal, nominal, dan nomor bukti. Jangan menandai lunas hanya karena transfer dibuat — cocokkan status transaksi dan bukti penerimaan. Jika faktur berbeda dari kesepakatan, selesaikan perbedaan dulu.
 
-## Cocokkan barang, faktur, dan pembayaran
+Simulasi aritmetika (bukan data nyata): faktur Rp1.000.000; bayar terkonfirmasi Rp400.000 → saldo Rp600.000. Lalu bayar Rp250.000 (bukti ada) → saldo Rp350.000; bayar Rp350.000 → Rp0 (lunas). Verifikasi: 1.000.000 − 400.000 − 250.000 − 350.000 = 0.
 
-Periksa apakah barang yang ditagihkan sesuai pesanan dan jumlah yang diterima. Tandai retur, biaya kirim, atau koreksi harga yang perlu disepakati. Jangan menandai tagihan lunas hanya karena transfer dibuat; cocokkan status transaksi dan bukti penerimaan pembayaran. Simpan komunikasi koreksi bersama dokumen yang terkait.
+## Tabel tagihan dan umur piutang ke supplier
 
-## Rencanakan pembayaran dalam arus kas
+Kolom: ID faktur, supplier, tanggal faktur, jatuh tempo, jumlah, pembayaran (per tanggal/bukti), saldo, status (aktif/selisih/lunas), dan catatan koreksi. Bagi tagihan aktif menurut umur dari jatuh tempo (mis. belum jatuh, 1–7 hari, 8–14, >14) untuk prioritas pembayaran — ini prioritas internal, bukan penilaian niat supplier.
 
-Tambahkan kewajiban yang sudah disepakati ke proyeksi kas pada tanggal jatuh tempo. Jangan menunda pembayaran atau mengubah tanggal sepihak; bila kas diperkirakan kurang, hubungi supplier lebih awal untuk membahas opsi. Catat persetujuan baru dengan jelas. Hindari menyimpan seluruh tagihan hanya sebagai pesan yang sulit dicari.
+Jika ada banyak supplier, jangan campur satuan/ metode pembayaran dalam satu baris; gunakan ID transaksi pembayaran supaya bisa dicocokkan ke faktur yang benar (hindari membayar dua kali atau salah terapkan).
+
+## Masukkan kewajiban ke proyeksi kas
+
+Kewajiban yang sudah disepakati dimasukkan ke proyeksi kas pada tanggal jatuh tempo — sebagai **keluar kas**, bukan sebagai biaya tambahan saat pembayaran (biaya/persediaan sudah diakui saat transaksi sesuai kebijakan akuntansi yang dipakai; jangan mencampur keduanya di satu angka). Contoh sederhana (simulasi): kewajiban Rp600.000 jatuh tempo H7; saldo proyeksi H5 Rp700.000 dan pengeluaran lain H7 Rp200.000 → proyeksi H7: 700.000 − 200.000 − 600.000 = **−100.000** (arus kas negatif pada H7). Tindakan: cek penerimaan yang pasti sebelumnya, atau hubungi supplier lebih awal untuk membahas opsi (mis. split/geser) dan catat persetujuan barunya. Jangan menunda tanpa rencana.
 
 AI dapat mengekstrak ringkasan dari tabel yang sudah dianonimkan, tetapi angka faktur, identitas, dan detail rekening tidak boleh ditempel ke AI publik. Cocokkan setiap hasil dengan dokumen sumber dan minta manusia menyetujui pembayaran.
 
-## Simulasi ilustratif
+## Prompt AI untuk merapikan catatan tagihan (dianonimkan)
 
-Ini simulasi, bukan tagihan usaha nyata. Tagihan latihan Rp1.000.000 menerima pembayaran terkonfirmasi Rp400.000, sehingga saldo yang perlu direkonsiliasi adalah Rp600.000. Pemilik mencocokkan bukti pembayaran dan tanggal jatuh tempo sebelum memperbarui status. Sumber: pengurangan aritmetika sederhana. Yang tidak tercakup: biaya, diskon, retur barang, atau perbedaan pencatatan yang mungkin ada pada faktur sebenarnya.
+```text
+Kamu asisten administrasi usaha kecil. Data (dianonimkan: "Supplier A",
+tanpa nama/rekomentasi): faktur [ID], tanggal, jatuh tempo, jumlah;
+pembayaran [tanggal, nominal, bukti].
 
-## Checklist tagihan supplier
+Tugas:
+1. Hitung ulang saldo per faktur (jumlah − total pembayaran terkonfirmasi).
+2. Tandai faktur dengan selisih antara saldo catatan dan saldo fisik/
+   bukti (jika ada), dan faktur jatuh tempo terlebih dahulu (urut umur).
+3. Sebut data yang kurang (mis. bukti penerimaan) yang mengubah prioritas.
 
-- [ ] Nilai dan tanggal berasal dari faktur serta kesepakatan yang cocok.
-- [ ] Barang yang diterima diperiksa sebelum tagihan disetujui.
-- [ ] Pembayaran sebagian memiliki bukti dan saldo diperbarui.
-- [ ] Tanggal kewajiban terlihat dalam rencana kas dan ditinjau manusia.
+Aturan: jangan menambah nominal, jangan menyimpulkan kelalaian pihak,
+jangan menyarankan mengubah catatan; koreksi hanya dicatat dengan alasan.
+```
+
+Verifikasi: setiap saldo bisa dihitung ulang, urutan jatuh tempo benar, dan tidak ada nominal baru.
+
+## Kesalahan umum
+
+- **Faktur dicatat tanpa cocok dengan barang diterima** → pembayaran untuk yang tidak diterima.
+- **Mencatat pembayaran sebagai biaya (atau sebaliknya)** → laba/kas salah baca; ikuti kebijakan akuntansi yang konsisten.
+- **Transfer dibuat, status belum konfirmasi** → tagihan masih aktif; jangan dianggap lunas.
+- **Kewajiban tidak masuk proyeksi kas** → kewajiban "tersembunyi" saat kas dipakai untuk keperluan lain.
+- **Mengubah tanggal jatuh tempo tanpa persetujuan tertulis** → hubungan & rekonsiliasi rusak.
+
+## Checklist
+
+- [ ] Setiap faktur cocok dengan pesanan & barang diterima; koreksi dicatat.
+- [ ] Pembayaran punya bukti dan saldo diperbarui (tanpa hitung ganda).
+- [ ] Umur tagihan ditinjau; prioritas pembayaran jelas.
+- [ ] Kewajiban masuk proyeksi kas pada jatuh tempo (basis konsisten).
+- [ ] Kas proyeksi negatif → tindakan/negosiasi lebih awal, dicatat.
+- [ ] Data supplier/rekomendasi tidak dipakai di AI publik tanpa anonimisasi.
 
 ## Sumber dan metode
 
-Nominal merupakan simulasi pengurangan, bukan suku bunga atau aturan pembayaran. Perlakuan pencatatan perlu disesuaikan dengan praktik akuntansi dan bentuk usaha. Diperbarui 8 Desember 2026. Bacaan terkait: [arus kas UMKM](/blog/kelola-arus-kas-umkm-dengan-ai), [mengelola supplier](/blog/kelola-supplier-restok-ai), [mencatat pengeluaran](/blog/catat-pengeluaran-kecil-ai), dan [laporan keuangan](/blog/laporan-keuangan-umkm-ai).
+Contoh angka simulasi aritmetika (1.000.000−400.000−250.000−350.000=0; proyeksi H7 700.000−200.000−600.000=−100.000), bukan suku bunga/aturan pembayaran nyata. Perlakuan pencatatan (biaya vs persediaan, timing pengakuan) perlu mengikuti praktik akuntansi dan bentuk usaha; untuk nilai besar/kompleks, konsultasikan profesional. Diperbarui 17 Desember 2026. Bacaan terkait: [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [mengelola supplier & restok](/blog/kelola-supplier-restok-ai), [mencatat pengeluaran](/blog/catat-pengeluaran-kecil-ai), [laporan keuangan](/blog/laporan-keuangan-umkm-ai), dan [piutang pelanggan](/blog/kelola-piutang-pelanggan-ai).

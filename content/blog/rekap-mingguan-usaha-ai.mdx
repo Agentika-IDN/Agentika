@@ -2,17 +2,17 @@
 title: 'Rekap Mingguan Usaha Kecil: Lima Pertanyaan untuk Menentukan Fokus Berikutnya'
 slug: 'rekap-mingguan-usaha-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'rekap', 'bisnis']
+tags: ['umkm', 'rekap-mingguan', 'operasional', 'bisnis']
 date: '2026-11-03'
-updated: '2026-12-08'
+updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 480
+readingTime: 4
+wordCount: 864
 language: 'id'
 difficulty: 'beginner'
-description: 'Gunakan satu lembar rekap untuk meninjau transaksi, stok, pelanggan, dan hambatan; pilih satu tindakan tanpa menyamakan ringkasan dengan laporan keuangan.'
+description: 'Satu lembar rekap mingguan: lima pertanyaan tetap, template tabel, contoh hitung konsisten, dan cara memilih 1–3 tindakan tanpa mencampur omzet dengan laba atau kas.'
 ---
 
 # Rekap Mingguan Usaha Kecil: Lima Pertanyaan untuk Menentukan Fokus Berikutnya
@@ -22,8 +22,8 @@ Pemilik toko sering melewati minggu yang sibuk tanpa sempat melihat pesanan mana
 ## Yang akan kamu dapat
 
 - Format satu lembar untuk transaksi, pesanan, stok, dan hambatan.
-- Lima pertanyaan untuk mengubah catatan menjadi tindak lanjut.
-- Cara memakai AI untuk merangkum data anonim sambil mengecek hitungan.
+- Lima pertanyaan tetap untuk mengubah catatan menjadi tindak lanjut.
+- Contoh hitung konsisten + cara memakai AI untuk merangkum data anonim (dengan verifikasi).
 
 Waktu praktik: 30–45 menit sekali seminggu, bergantung pada kelengkapan catatan harian.
 
@@ -33,31 +33,52 @@ Waktu praktik: 30–45 menit sekali seminggu, bergantung pada kelengkapan catata
 2. Pengeluaran atau penerimaan apa yang perlu dicocokkan?
 3. Barang atau bahan apa yang perlu diperiksa sebelum pesan ulang?
 4. Pertanyaan atau keluhan apa yang perlu ditindaklanjuti?
-5. Satu pekerjaan apa yang paling penting untuk minggu depan?
+5. Satu (maks 3) pekerjaan apa yang paling penting untuk minggu depan?
 
 Gunakan tabel dengan kolom “pertanyaan”, “catatan/bukti”, “keputusan”, “penanggung jawab”, dan “tanggal cek”. Jangan mengisi angka dari ingatan. Bila data belum ada, tandai kosong dan tentukan cara mendapatkannya.
 
+## Template satu lembar (contoh struktur)
+
+| Blok | Isi minimum |
+|---|---|
+| Pesanan | total, status (belum siap/dikirim/diterima), yang butuh tindakan |
+| Uang (ringkas) | penerimaan & pengeluaran total + saldo kas per kanal (bila ada catatan) |
+| Stok | SKU di bawah titik pesan ulang / sisa kritikal (bila ada data) |
+| Pelanggan | pertanyaan/keluhan terbuka yang butuh respons |
+| Tindakan | maks 3: tindakan, pemilik (jabatan), tenggat, cara bukti |
+
+Contoh isi ilustratif (bukan data nyata): 12 pesanan minggu ini; 2 belum ada status pengiriman; 1 bahan belum cocok dengan hitung fisik; 3 pertanyaan harga yang perlu dijawab. Tindakan: (1) cek status 2 pesanan & kabari pelanggan — petugas gudang, Hari 1; (2) hitung ulang bahan & pesan ulang kalau perlu — pemilik, Hari 2; (3) jawab 3 pertanyaan harga dengan info yang ada — CS, Hari 2.
+
+## Contoh hitung ringkas (konsisten)
+
+Kas (simulasi, basis harian): saldo awal 500.000 + penerimaan 1.250.000 − pengeluaran 950.000 = **800.000**. Perlu dibedakan: omzet (penjualan) ≠ laba (omzet − biaya terkait) ≠ kas (masuk/keluar). Jika sebagian penerimaan lewat kanal digital dengan settlement beda tanggal, pakai basis yang sama dan tandainya. Cek: 500.000 + 1.250.000 − 950.000 = 800.000 ✓. Angka ini bukan laporan keuangan; untuk laba/pajak butuh pembukuan lebih lengkap (lihat [laporan keuangan sederhana](/blog/laporan-keuangan-umkm-ai) dan [tutup kas harian](/blog/tutup-kas-harian-ai)).
+
 ## Bedakan ringkasan dari laporan formal
 
-Rekap boleh memuat hitungan sederhana, tetapi tidak menggantikan laporan laba-rugi, arus kas, atau catatan pajak. Omzet bukan laba dan saldo rekening bukan keuntungan. Jika angka berasal dari estimasi, beri label. Bandingkan minggu yang setara dan catat faktor seperti hari libur, gangguan operasional, atau perubahan jadwal.
+Rekap boleh memuat hitungan sederhana, tetapi tidak menggantikan laporan laba-rugi, arus kas, atau catatan pajak. Omzet bukan laba dan saldo rekening bukan keuntungan. Jika angka berasal dari estimasi, beri label. Bandingkan minggu yang setara (hari/ jumlah transaksi serupa) dan catat faktor seperti hari libur, gangguan operasional, atau perubahan jadwal — perubahan angka tanpa konteks mudah salah dibaca sebagai tren.
 
-AI dapat menyusun ringkasan dari tabel tanpa nama pelanggan, nomor rekening, atau pesan pribadi. Prompt: “Ringkas data berikut menjadi fakta, hal yang belum diketahui, dan tindakan. Jangan menyimpulkan penyebab perubahan dan jangan mengubah angka. Tandai baris yang perlu diperiksa.” Verifikasi perhitungan sebelum mengambil keputusan.
+AI dapat menyusun ringkasan dari tabel tanpa nama pelanggan, nomor rekening, atau pesan pribadi. Prompt: “Ringkas data berikut menjadi fakta, hal yang belum diketahui, dan tindakan. Jangan menyimpulkan penyebab perubahan dan jangan mengubah angka. Tandai baris yang perlu diperiksa.” Verifikasi perhitungan (total, selisih, jumlah baris) sebelum mengambil keputusan. Untuk paket prompt laporan mingguan yang lebih luas, lihat [10 prompt laporan mingguan](/blog/10-prompt-laporan-mingguan-operasional).
 
-## Simulasi ilustratif
+## Simulasi: siklus 30 menit
 
-Ini simulasi, bukan hasil usaha nyata. Dalam rekap latihan, pemilik menemukan dua order belum memiliki status pengiriman dan satu bahan belum dicocokkan dengan hitung fisik. Ia menetapkan penanggung jawab dan tanggal pemeriksaan. Sumber: contoh agenda mingguan tanpa data keuangan aktual. Yang tidak diketahui: apakah masalah selesai atau memengaruhi hasil usaha.
+(1) Ambil catatan harian minggu ini; (2) jawab 5 pertanyaan di tabel; (3) hitung ulang 1–2 angka kunci (kas, total pesanan); (4) pilih maks 3 tindakan dengan pemilik/tenggat; (5) simpan dengan nama/ tanggal minggu. Yang tidak diketahui: apakah masalah selesai atau memengaruhi hasil usaha — tandai sebagai "belum terverifikasi" dan cek di minggu berikutnya.
 
-## Tutup rekap dengan tindakan yang jelas
+## Kesalahan umum
 
-Pilih satu sampai tiga langkah, tulis siapa mengerjakan dan kapan diperiksa. Jika tindakan tidak selesai, catat hambatan dan revisi tanggal; jangan menghapusnya agar laporan terlihat rapi. Simpan rekap berdasarkan minggu agar perubahan bisa dilihat tanpa mengandalkan ingatan.
+- **Omzet = laba = kas** dalam satu angka → keputusan keliru (biaya/ kewajiban terlewat).
+- **Membandingkan minggu berbeda definisi** (mis. termasuk/bukan transaksi ditunda) → tren semu.
+- **Tindakan tanpa pemilik/tenggat** → rekap jadi dekorasi.
+- **Menghapus item yang tidak selesai** → menghapus sinyal; catat hambatan & revisi tanggal.
+- **Mengandalkan ingatan** → angka tidak bisa diaudit.
 
 ## Checklist rekap mingguan
 
-- [ ] Data berasal dari catatan harian dan periode jelas.
-- [ ] Estimasi serta informasi yang belum diketahui ditandai.
+- [ ] Data berasal dari catatan harian dan periode jelas; estimasi diberi label.
 - [ ] Omzet, laba, kas, dan kewajiban tidak dicampur.
-- [ ] Tindakan punya penanggung jawab dan tanggal tinjau.
+- [ ] Tindakan maks 3 dengan pemilik (jabatan), tenggat, dan cara bukti.
+- [ ] Item terbuka/ belum terverifikasi ditandai, bukan dihapus.
+- [ ] Rekap disimpan per minggu untuk perbandingan definisi sama.
 
 ## Sumber dan metode
 
-Format merupakan alat kerja internal, bukan laporan akuntansi atau prediksi. Pertanyaan dipilih untuk meninjau order, uang, stok, pelanggan, dan pekerjaan; gunakan bukti usaha sendiri. Diperbarui 8 Desember 2026. Lihat [tutup kas harian](/blog/tutup-kas-harian-ai), [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), dan [laporan keuangan](/blog/laporan-keuangan-umkm-ai).
+Format adalah alat kerja internal, bukan laporan akuntansi atau prediksi; angka contoh simulasi (500.000+1.250.000−950.000=800.000) dan bukan data usaha nyata. Diperbarui 17 Desember 2026. Lihat [tutup kas harian](/blog/tutup-kas-harian-ai), [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [laporan keuangan sederhana](/blog/laporan-keuangan-umkm-ai), dan [10 prompt laporan mingguan](/blog/10-prompt-laporan-mingguan-operasional).
