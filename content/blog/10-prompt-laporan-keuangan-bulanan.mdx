@@ -1,0 +1,111 @@
+---
+title: '10 Prompt Laporan Keuangan Bulanan: Dari Data Mentah ke Ringkasan'
+slug: '10-prompt-laporan-keuangan-bulanan'
+category: 'ai-tutorial'
+tags: ['umkm', 'keuangan', 'laporan', 'prompt', 'bulanan']
+date: '2026-12-17'
+updated: '2026-12-17'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 3
+wordCount: 589
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt laporan keuangan bulanan: normalisasi data, pengelompokan kategori, laba vs kas, anomali, ringkasan keputusan — tanpa menebak atau menghitung pajak.'
+---
+
+# 10 Prompt Laporan Keuangan Bulanan: Dari Data Mentah ke Ringkasan
+
+Laporan bulanan sering gagal karena data mentah berisi duplikat, format tanggal/kanal campur, atau pengelompokan kategori tidak konsisten. Prompt membantu menormalkan & mengelompokkan — dengan aturan: tidak menebak nominal, tidak menghitung pajak/kewajiban, dan setiap angka bisa dilacak ke sumber. Keluaran: data terstruktur + ringkasan + daftar verifikasi.
+
+Aturan lintas: data dianonimkan (tanpa nama/nomor transaksi pribadi); "tidak ada info" → tandai; status (kas vs piutang) dipertahankan; jangan menggabung omzet & kas; AI bukan akuntan/pejabat pajak.
+
+## 10 prompt
+
+1. **Normalisasi data mentah**
+```text
+Rapikan data transaksi anonim ini: buat kolom tanggal (format tunggal),
+kanal, jenis (masuk/keluar), kategori (dari daftar), nominal. Jangan
+mengubah nominal; tandai baris ambigu/duplikat.
+```
+
+2. **Deduplikasi**
+```text
+Tandai pasangan kemungkinan duplikat (tanggal+kanal+jenis+nominal sama).
+Jangan hapus; beri alasan per tandaan.
+```
+
+3. **Pengelompokan kategori stabil**
+```text
+Kelompokkan transaksi anonim ke kategori: [daftar kategori]. Jangan
+buat kategori baru; yang tidak cocok → "perlu pemeriksaan".
+```
+
+4. **Ringkasan per kategori & total**
+```text
+Hitung total per kategori & grand total (masuk/keluar terpisah). Tampilkan
+operasi penjumlahan. Jangan mencampur kas & piutang.
+```
+
+5. **Kas vs piutang/penerimaan**
+```text
+Pisahkan: penerimaan kas (diterima) vs piutang (belum diterima) berdasarkan
+data. Jika status tidak jelas → tandai "perlu konfirmasi". Jangan mengubah.
+```
+
+6. **Anomali**
+```text
+Tandai anomali: nominal 0/negatif (bila tidak wajar), transaksi berulang,
+tanggal di luar periode, kanal tak dikenal. Jelaskan kecurigaan (bukan
+kesimpulan).
+```
+
+7. **Bandingkan bulan sebelumnya (bila ada)**
+```text
+Bandingkan ringkasan bulan ini vs [data bulan lalu] per kategori: selisih &
+tandai selisih > ambang. Jangan menafsirkan sebab tanpa data.
+```
+
+8. **Ringkasan untuk keputusan**
+```text
+Buat ringkasan 5–7 poin: total masuk/keluar, kategori terbesar, anomali
+yang perlu dicek, dan pertanyaan untuk tindak lanjut. Tanpa rekomendasi
+keuangan/pajak final; sebut batas.
+```
+
+9. **Verifikasi & konsistensi**
+```text
+Periksa: jumlah baris bersih+bermasalah = sumber; total per kategori = grand
+total; Kas vs piutang/status tidak tercampur; keluarkan daftar koreksi (bukan penimpaan).
+```
+
+10. **Uji ambiguitas & batas**
+```text
+Periksa output: ada >1 interpretasi? angka berubah? klaim pajak/kewajiban?
+Keluaran: bersih atau daftar perbaikan spesifik. Sebut batas: bukan nasihat
+akuntansi/pajak.
+```
+
+## Format & verifikasi (wajib)
+
+Setiap prompt: keluaran data (baris) + ringkasan + daftar verifikasi. Contoh proses (ilustratif): draf 30 transaksi → 2 duplikat ditandai → 28 baris final; total masuk/kelur dihitung ulang; cek: 28+2=30 ✓ (angka latihan). Angka ini alur pemeriksaan, bukan data nyata.
+
+## Kesalahan umum
+
+- **AI mengubah nominal** → verifikasi & hitung ulang.
+- **Kas & piutang digabung** → laporan salah.
+- **Duplikat dihapus tanpa tandaan** → jejak hilang.
+- **Pajak/kewajiban diputuskan AI** → batas jelas; sumber resmi.
+- **Data pribadi masuk prompt** → privasi; dianonimkan.
+
+## Checklist
+
+- [ ] Data dianonimkan; kategori stabil; duplikat ditandai.
+- [ ] Kas vs piutah/status dipisah; total & operasi dihitung ulang.
+- [ ] Anomali ditandai; ringkasan 5–7 poin + pertanyaan tindak lanjut.
+- [ ] Verifikasi (jumlah baris/total/konsistensi) & batas (bukan nasihat pajak).
+
+## Sumber dan metode
+
+Prompt kerangka laporan bulanan; contoh proses (30→2 duplikat→28) ilustratif, bukan data nyata. Kebenaran & kewajiban pajak mengikuti sumber resmi; tools berubah — periksa dokumentasi. Diperbarui 17 Desember 2026. Bacaan terkait: [laporan keuangan sederhana](/blog/laporan-keuangan-umkm-ai), [rekonsiliasi bank](/blog/rekonsiliasi-rekening-bank-umkm-ai), [arus kas](/blog/kelola-arus-kas-umkm-dengan-ai), [anggaran bulanan](/blog/anggaran-bulanan-umkm-ai), dan [pajak UMKM](/blog/pajak-umkm-sederhana-ai).
