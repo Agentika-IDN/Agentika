@@ -1,0 +1,65 @@
+---
+title: "AI Suara dan Transkrip Rapat Usaha: Dari Briefing ke Action Items"
+order: 3
+authors: ["abraham-yusuf"]
+excerpt: "Cara mengubah rekaman briefing tim atau catatan suara pemilik menjadi ringkasan keputusan dan daftar tugas (action items) yang rapi tanpa melanggar privasi."
+---
+
+## Catatan Suara Lebih Cepat, Asal Ada Aturan Mainnya
+
+Banyak pemilik UMKM tidak sempat mengetik notulen setelah briefing pagi 15 menit atau setelah berbicara dengan staf gudang. Fitur *speech-to-text* (transkripsi AI) dan catatan suara (*voice notes*) memungkinkan kamu merekam ringkasan lisan 2 menit, lalu mengubahnya otomatis menjadi daftar tindakan dengan penanggung jawab dan tenggat.
+
+Namun, merekam suara orang lain punya etika dan risiko privasi yang harus dijaga sejak awal.
+
+## Yang Akan Kamu Pelajari
+
+- Aturan persetujuan (*consent*) dan privasi sebelum merekam briefing tim atau panggilan.
+- Alur 3 langkah: rekam ringkas → transkrip → ekstraksi keputusan & action items.
+- Prompt ekstraksi action items yang memisahkan fakta, keputusan, dan hal yang belum sepakat.
+
+## Aturan Privasi & Etika Sebelum Merekam
+
+1. **Selalu beri tahu peserta** sebelum menyalakan perekam (dan jangan merekam pelanggan secara diam-diam).
+2. **Jangan ucapkan data sensitif di rekaman** yang akan diproses layanan cloud (hindari menyebut nomor HP lengkap pelanggan, alamat rumah, PIN, atau nominal gaji pribadi staf).
+3. **Pakai metode "rekam ringkasan sendiri 2 menit"**: alih-alih merekam rapat 45 menit penuh, cukup rekam suaramu sendiri selama 2 menit segera setelah rapat selesai untuk merangkum keputusan utama. Cara ini jauh lebih hemat, bersih, dan minim risiko privasi.
+4. **Hapus file audio mentah** setelah notulen teks final disimpan di catatan internal tim.
+
+## Prompt Mengubah Transkrip Menjadi Action Items
+
+```text
+Berikut transkrip catatan suara internal usaha (sudah tanpa data pribadi):
+[tempel transkrip].
+
+Ubah menjadi 3 bagian ringkas:
+1. Keputusan yang sudah disepakati (maks 5 poin).
+2. Daftar Tugas (tabel: Tugas | PIC | Tenggat | Bukti Selesai).
+   Jika PIC atau tenggat tidak disebut di transkrip, tulis "[perlu konfirmasi]".
+3. Hal yang masih menggantung / butuh tindak lanjut.
+
+Aturan: jangan menambahkan tenggat atau keputusan yang tidak diucapkan di transkrip.
+```
+
+## Simulasi Ilustratif: Briefing Mingguan 15 Menit
+
+Ini simulasi proses kerja, bukan data tim nyata. Setelah briefing 15 menit dengan 3 staf, pemilik merekam ringkasan suara 2 menit lalu memprosesnya lewat transkrip + prompt di atas:
+- Dihasilkan **6 tugas** di tabel action items.
+- Saat dicek ulang: **4 tugas** sudah lengkap PIC & tenggatnya, **2 tugas** ditandai `[perlu konfirmasi]` karena tenggatnya lupa disebut saat briefing → pemilik langsung menyepakati tenggatnya di grup kerja.
+
+Cek total: `4 + 2 = 6 tugas` ✓. Tidak ada tugas yang menguap hanya karena lupa dicatat.
+
+## Kesalahan Umum
+
+- **Merekam suara di tempat ramai tanpa memeriksa hasil transkrip** → nama produk atau angka jumlah sering salah dengar (*"lima puluh"* jadi *"lima belas"*).
+- **Menyimpan ratusan file rekaman mentah tanpa kebijakan hapus** → menumpuk data internal yang tidak diperlukan.
+- **Membiarkan AI menebak tenggat waktu** → memicu salah paham antar staf.
+
+## Checklist
+
+- [ ] Peserta rapat tahu jika direkam, atau gunakan rekaman ringkasan mandiri 2 menit.
+- [ ] Tidak ada data pribadi pelanggan/kredensial yang disebut dalam rekaman cloud.
+- [ ] Semua angka dan nama produk di transkrip diverifikasi ulang sebelum dibagikan ke tim.
+- [ ] File audio sementara dihapus setelah notulen final disimpan.
+
+## Sumber dan Metode
+
+Simulasi (`4 + 2 = 6 tugas`) adalah ilustrasi alur kerja notulen. Untuk pengolahan catatan rapat lebih lanjut, lihat [Rekap Mingguan Usaha](/blog/rekap-mingguan-usaha-ai) dan [SOP Tim Kecil](/blog/sop-tim-kecil-ai).
