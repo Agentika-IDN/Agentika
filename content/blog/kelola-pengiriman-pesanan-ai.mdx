@@ -8,11 +8,11 @@ updated: '2026-12-17'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 5
-wordCount: 992
+readingTime: 6
+wordCount: 1182
 language: 'id'
 difficulty: 'beginner'
-description: 'Satu catatan pengiriman dari siap paket hingga konfirmasi penerimaan: status, pengecekan sebelum label, penanganan paket tertunda/gagal, dan template kabar pelanggan.'
+description: 'Satu catatan pengiriman dari siap paket hingga konfirmasi penerimaan: status, pemeriksaan sebelum label, rutinitas harian, paket tertunda/gagal, dan template kabar pelanggan.'
 ---
 
 # Mengatur Pengiriman Pesanan UMKM: Satu Catatan dari Siap hingga Diterima
@@ -22,8 +22,8 @@ Penjual pakaian yang menerima pesanan dari chat dan marketplace dapat kehilangan
 ## Yang akan kamu dapat
 
 - Template tabel pengiriman dengan status dan pemeriksaan sebelum kirim.
-- Rutinitas memasukkan resi dan memberi kabar dengan benar.
-- Prosedur menangani paket tertunda, gagal antar, atau data alamat keliru.
+- Rutinitas harian (siap → serah → resi → kabar) dan prosedur paket tertunda/gagal.
+- Template kabar pelanggan untuk beberapa kasus + batas data.
 
 Waktu praktik: 30–45 menit untuk menyiapkan tabel dan meninjau pesanan aktif.
 
@@ -45,9 +45,23 @@ Status yang bisa dipakai (definisikan artinya untuk tim):
 
 Definisikan status dengan angka/bukti (mis. "diserahkan" hanya bila ada bukti serah terima), supaya tidak ada yang menandai "dikirim" sebelum paket benar-benar diserahkan.
 
+## Pemeriksaan sebelum label & rutinitas harian
+
+Sebelum label: (1) pesanan lunas/berhak kirim; (2) alamat & kode pos cocok (bila ragu, konfirmasi); (3) isi/berat/ukuran sesuai layanan; (4) label & resi sesuai ID. Jangan menempel label sebelum konfirmasi ini selesai.
+
+Rutinitas sederhana: pagi — cek pesanan menunggu pembayaran/siap (tindak: tunda/ kemas); siang — serahkan ke kurir & catat bukti; sore — masukkan resi, perbarui status, kirim kabar bila perlu; tutup hari — cek yang "perlu tindak lanjut" & jadwalkan. Satu pemilik status per periode (atau rotasi jelas) agar tidak ada yang menunggu.
+
 ## Kirim informasi yang sudah diverifikasi
 
 Masukkan nomor resi dari bukti serah terima, bukan dari label yang belum dipakai. Periksa status melalui aplikasi atau situs resmi kurir/marketplace yang digunakan. Beri pelanggan tautan atau instruksi pelacakan yang benar dan hindari memperkirakan tanggal tiba sebagai kepastian. Jika ada perubahan alamat, konfirmasi melalui kanal yang sesuai sebelum paket diserahkan (setelah serah ke kurir, prosedurnya mengikuti kebijakan kurir/marketplace — bukan menebak).
+
+## Template kabar status (data dianonimkan)
+
+- Diserahkan: "Pesanan [ID] sudah diserahkan ke kurir. Lacak via [tautan/resi]. Kami perbarui bila ada perubahan."
+- Tertahan: "Pesanan [ID] masih dalam proses; kami sedang menanyakan ke kurir dan akan memberi kabar setelah ada kabar."
+- Antar ulang: "Pesanan [ID] perlu konfirmasi ulang alamat; mohon kirim [informasi minimum] via [kanal] agar bisa dilanjutkan."
+
+Jangan menjanjikan tanggal tiba pasti, meminta OTP/kredensial, atau mengklaim diterima tanpa bukti.
 
 ## Tindak lanjuti paket yang tertunda atau gagal
 
@@ -94,18 +108,19 @@ Verifikasi draf: status cocok dengan catatan, janji hanya yang bisa ditepati, da
 - **Menandai "dikirim" sebelum penyerahan terverifikasi** → status menyesatkan dan memperlambat penanganan.
 - **Resi dari label yang belum dipakai** → pelacakan tidak berfungsi; pakai bukti serah terima.
 - **Alamat lengkap beredar di grup/chat umum** → risiko privasi; batasi akses, pakai ID di daftar kerja.
-- **Tidak ada pemilik status** → catatan tertinggal dari paket saat ramai.
+- **Mengubah alamat setelah serah tanpa prosedur** → paket bisa salah jalur; ikuti kebijakan kurir/marketplace.
+- **Tidak ada pemilik status / tidak menutup catatan** → catatan tertinggal & sampah.
 - **Kabar pelanggan berisi janji angka tiba** → komplain tambahan; gunakan status resmi.
 
 ## Checklist
 
-- [ ] Isi paket dan label cocok dengan pesanan yang dikonfirmasi.
+- [ ] Isi paket dan label cocok dengan pesanan yang dikonfirmasi (lunas/alamat/isi/berat).
 - [ ] Resi berasal dari bukti penyerahan dan dicatat pada ID yang benar.
-- [ ] Setiap status punya definisi dan pemiliknya di tim.
+- [ ] Setiap status punya definisi dan pemiliknya di tim; rutinitas harian dijalankan.
 - [ ] Informasi alamat hanya bisa diakses petugas yang membutuhkan.
 - [ ] Status tertunda/gagal ditindaklanjuti melalui kanal resmi dengan kabar pelanggan.
 - [ ] Pesanan selesai ditutup catatannya dan bukti disimpan sesuai kebijakan.
 
 ## Sumber dan metode
 
-Template dan prosedur adalah contoh administrasi internal, bukan janji waktu tiba; estimasi, klaim, dan kebijakan mengikuti informasi resmi kurir/marketplace pada tanggal transaksi (prosedur gagal antar/klaim dapat berbeda antar kanal). Diperbarui 17 Desember 2026. Lihat [merapikan pesanan multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [mencatat data pelanggan](/blog/catat-data-pelanggan-ai), [menangani retur/komplain](/blog/kelola-komplain-retur-ai), dan [mengelola stok](/blog/kelola-stok-umkm-dengan-ai).
+Template dan prosedur adalah contoh administrasi internal, bukan janji waktu tiba; estimasi, klaim, dan kebijakan mengikuti informasi resmi kurir/marketplace pada tanggal transaksi (prosedur gagal antar/klaim dapat berbeda antar kanal). Diperbarui 17 Desember 2026. Lihat [merapikan pesanan multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [mencatat data pelanggan](/blog/catat-data-pelanggan-ai), [menangani retur/komplain](/blog/kelola-komplain-retur-ai), [follow-up pelanggan](/blog/follow-up-pelanggan-otomatis-wa-ai), dan [mengelola stok](/blog/kelola-stok-umkm-dengan-ai).
