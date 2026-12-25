@@ -2,63 +2,102 @@
 title: 'Jadwal Produksi dan Pre-Order: Terima Pesanan Sesuai Kapasitas'
 slug: 'jadwal-produksi-preorder-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'produksi', 'preorder', 'bisnis']
+tags: ['umkm', 'produksi', 'preorder', 'kapasitas', 'operasional']
 date: '2026-11-09'
-updated: '2026-12-08'
+updated: '2026-12-25'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 551
+readingTime: 5
+wordCount: 934
 language: 'id'
 difficulty: 'beginner'
-description: 'Atur batch produksi berdasarkan tanggal janji, waktu kerja, dan bahan tersedia; batasi slot pre-order memakai kapasitas yang benar-benar terukur.'
+description: 'Atur batch produksi dan slot pre-order dari kapasitas bersih yang terukur: sisihkan waktu QC/packing, hitung slot mingguan, prosedur revisi, dan simulasi.'
 ---
 
 # Jadwal Produksi dan Pre-Order: Terima Pesanan Sesuai Kapasitas
 
-Pembuat hampers yang menerima pesanan lewat beberapa kanal bisa melihat chat menumpuk, tetapi tidak sadar semua pelanggan meminta tanggal pengiriman yang sama. Jadwal produksi membantu menghubungkan order dengan waktu, bahan, dan tenaga yang tersedia. Pre-order bukan sekadar memberi tanggal jauh; tanggal harus dihitung dari langkah kerja dan kapasitas yang pernah diamati. Gunakan catatan sederhana untuk melihat beban harian, sediakan ruang untuk kesalahan atau pesanan mendesak, dan beri kabar lebih awal bila rencana berubah. Batas pesanan perlu mencerminkan pekerjaan setelah produksi, termasuk pemeriksaan dan serah terima.
+Pembuat hampers, kue, atau konveksi kecil yang menerima pesanan lewat beberapa kanal sering melihat chat masuk ramai, tetapi baru sadar terlambat bahwa sebagian besar pelanggan meminta tanggal kirim yang sama. Pre-order bukan sekadar memberi tanggal kirim yang jauh; tanggal janji harus dihitung dari **kapasitas bersih** — setelah menyisihkan waktu persiapan, pemeriksaan mutu (QC), pengemasan, dan ruang cadangan (buffer) untuk kendala tak terduga.
 
 ## Yang akan kamu dapat
 
-- Tabel produksi yang menghubungkan order, bahan, tahap, dan tenggat.
-- Cara menetapkan kapasitas berdasarkan waktu kerja nyata.
-- Template pesan untuk mengonfirmasi jadwal dan perubahan pesanan.
+- Format tabel produksi yang menghubungkan ID order, bahan, tahap, dan tenggat.
+- Cara menghitung kapasitas bersih dan kuota slot pre-order mingguan (dengan simulasi).
+- Prosedur menangani revisi order, template kabar keterlambatan, dan prompt AI anonim.
 
-Waktu praktik: 30–60 menit untuk menyusun satu siklus produksi berikutnya.
+Waktu praktik: 30–60 menit untuk menghitung kapasitas satu siklus produksi berikutnya.
 
-## Buat daftar order dan urutan kerja
+## Buat daftar order dan urutan kerja (satu sumber status)
 
-Catat ID order, produk, jumlah, tanggal disepakati, tahap kerja, kebutuhan bahan, dan penanggung jawab. Urutkan menurut tenggat dan kelompokkan pekerjaan yang memakai alat atau bahan sama. Sisakan ruang untuk pemeriksaan kualitas dan pengemasan; jangan menjadwalkan semua menit kerja sebagai produksi.
+Catat ID order, produk, jumlah, tanggal janji kirim, tahap kerja, status bahan (siap/kurang), dan penanggung jawab. Urutkan berdasarkan tenggat terdekat dan kelompokkan item yang memakai bahan atau alat sama agar waktu persiapan tidak terbuang. Jangan menaruh alamat lengkap atau nomor HP pelanggan di papan produksi yang dibagikan luas — cukup gunakan ID order.
 
-| ID | Produk/jumlah | Tenggat | Tahap berikutnya | Bahan siap? |
-|---|---|---|---|---|
-| O-01 | Paket A × 4 | 12 Des | Produksi | Ya |
-| O-02 | Paket B × 2 | 13 Des | Konfirmasi desain | Belum |
+| ID | Produk & jumlah | Tenggat kirim | Tahap saat ini | Bahan siap? | PIC |
+|---|---|---|---|---|---|
+| O-01 | Paket A × 4 | 12 Des | Produksi | Ya | Staf 1 |
+| O-02 | Paket B × 2 | 13 Des | Konfirmasi desain | Belum | Pemilik |
+| O-03 | Paket A × 6 | 13 Des | Antre produksi | Ya | Staf 1 |
 
-Contoh baris ini hanya format. Ganti tanggal dan jumlah dengan order yang sudah disepakati; jangan memasukkan nama atau alamat pelanggan ke lembar yang dibagikan luas.
+Jadikan tabel ini satu-satunya sumber status supaya tim tidak bekerja dari tangkapan layar chat lama.
 
-## Tetapkan kapasitas dari pengamatan
+## Hitung kapasitas bersih sebelum membuka slot pre-order
 
-Catat berapa unit yang dapat diselesaikan pada hari biasa, waktu persiapan, waktu istirahat, dan keterlambatan bahan yang pernah terjadi. Gunakan hasil pengamatan beberapa siklus sebagai titik awal, bukan angka terbaik dalam satu hari. Batasi slot pre-order berdasarkan kapasitas bersih setelah menyisihkan waktu untuk pengecekan dan pekerjaan rutin. Jika permintaan melampaui slot, tawarkan tanggal berikutnya dengan jelas, bukan menjanjikan tanggal yang belum bisa dipenuhi.
+Kesalahan paling sering adalah menjadwalkan 100% jam kerja untuk produksi. Sisihkan waktu untuk persiapan, QC, packing, dan buffer gangguan.
 
-AI dapat membantu mengurutkan daftar anonim atau menandai tenggat berdekatan. Periksa kembali bahan, hari libur, perubahan order, dan jadwal tim sebelum mengirim konfirmasi.
+Simulasi ilustratif (aritmetika, bukan standar industri): sebuah usaha hampers bekerja **8 jam/hari** selama **5 hari kerja** dalam satu siklus pre-order:
 
-## Simulasi ilustratif
+- Produksi inti: **6 jam/hari** (asumsi pengamatan rata-rata: **2 unit/jam** → `6 × 2 = 12 unit/hari` ✓).
+- QC & pengemasan: **1,5 jam/hari**.
+- Buffer (revisi kecil, alat, serah terima kurir): **0,5 jam/hari**.
+- Cek alokasi jam: `6 + 1,5 + 0,5 = 8 jam/hari` ✓.
 
-Ini simulasi, bukan rekam produksi nyata. Sebuah usaha hampers memperkirakan tahap rakit memerlukan waktu lebih panjang daripada memasukkan kartu ucapan. Pemilik mengelompokkan order per tanggal kirim dan menambahkan satu slot pemeriksaan sebelum paket diserahkan. Sumber: contoh alur kerja; tidak memakai data produktivitas atau klaim penghematan. Yang mungkin tidak berjalan: pemasok terlambat atau pelanggan mengubah isi pesanan, sehingga jadwal tetap perlu diperbarui dan dikomunikasikan.
+Total slot aman untuk 5 hari kerja: `12 unit/hari × 5 hari = 60 slot` ✓.
+Jika hingga hari ke-2 sudah masuk **48 unit** terkonfirmasi (sudah DP/sepakat), maka sisa slot yang boleh ditawarkan hanya `60 − 48 = 12 slot` ✓. Begitu 12 slot terisi, pesanan baru langsung diarahkan ke batch minggu berikutnya — bukan dipaksakan masuk ke tenggat yang sama.
 
-## Tangani perubahan dengan satu sumber catatan
+Catatan: angka 2 unit/jam harus berasal dari pengamatan beberapa siklus biasa, bukan rekor tercepat satu hari.
 
-Saat pelanggan meminta revisi, simpan tanggal perubahan, dampak pada bahan dan tenggat, serta persetujuan atas jadwal baru. Jangan menghapus jadwal lama tanpa jejak. Jika ada keterlambatan, hubungi pelanggan melalui kanal yang disepakati, jelaskan pilihan yang realistis, dan catat keputusan. Jadikan daftar produksi satu-satunya sumber status supaya tim tidak bekerja dari tangkapan layar lama.
+## Tangani revisi dan risiko keterlambatan dengan jejak jelas
+
+Saat pelanggan meminta perubahan (warna, kartu ucapan, tambah jumlah), catat: tanggal permintaan, dampak pada bahan dan jam kerja, serta apakah tenggat kirim berubah. Jangan menghapus baris jadwal lama tanpa catatan perubahan.
+
+Jika bahan terlambat dari supplier atau ada kendala produksi, hubungi pelanggan **lebih awal** sebelum hari-H dengan pilihan yang jujur:
+
+> “Halo, kami mengabari lebih awal untuk pesanan [ID]. Karena [alasan faktual singkat], jadwal kirim bergeser ke [tanggal baru]. Pilihan yang tersedia: (1) lanjut dengan jadwal baru, atau (2) [opsi pembatalan/penyesuaian sesuai kebijakan]. Mohon konfirmasinya ya.”
+
+## Prompt AI untuk menyusun urutan batch produksi (anonim)
+
+```text
+Kamu asisten penjadwalan produksi UMKM. Berikut daftar pesanan anonim
+(ID, produk, qty, tenggat kirim, status bahan siap/belum): [tempel data].
+Kapasitas bersih per hari: [X] unit.
+
+Tugas:
+1. Urutkan jadwal harian berdasarkan tenggat dan kesamaan produk.
+2. Tandai hari yang bebannya melebihi kapasitas [X] unit (overcapacity).
+3. Pisahkan pesanan yang status bahannya "Belum" ke daftar blokir agar
+   tidak masuk jadwal produksi sebelum bahan tersedia.
+
+Aturan: jangan mengubah jumlah pesanan atau tenggat, dan tampilkan total
+unit per hari.
+```
+
+Verifikasi hasil AI: pastikan total unit seluruh jadwal sama dengan total pesanan sumber, tidak ada pesanan "bahan belum siap" yang telanjur dijadwalkan, dan hari libur sudah diperhitungkan.
+
+## Kesalahan umum
+
+- **Menghitung kapasitas dari 100% jam kerja** → tidak ada waktu untuk QC, packing, dan serah terima kurir.
+- **Membuka pre-order tanpa batas kuota** → semua pesanan menumpuk di tenggat yang sama.
+- **Memasukkan pesanan sebelum bahan dipastikan tersedia** → produksi berhenti di tengah jalan.
+- **Mengubah jadwal lewat chat tanpa memperbarui tabel utama** → tim membuat versi yang salah.
+- **Baru mengabari keterlambatan saat hari-H** → merusak kepercayaan pelanggan.
 
 ## Checklist sebelum membuka slot pre-order
 
-- [ ] Order, jumlah, bahan, dan tanggal janji tercatat.
-- [ ] Kapasitas memperhitungkan tahap akhir dan pemeriksaan mutu.
-- [ ] Perubahan memiliki jejak dan dikonfirmasi ke pelanggan.
-- [ ] Ada cara memberi kabar dan opsi saat terjadi keterlambatan.
+- [ ] Kapasitas bersih per hari sudah menyisihkan waktu QC, packing, dan buffer.
+- [ ] Kuota maksimal per batch ditetapkan dan sisa slot diperbarui tiap order masuk.
+- [ ] Ketersediaan bahan utama dicek ke supplier sebelum mengunci tenggat.
+- [ ] Setiap revisi pelanggan dicatat dampaknya ke bahan dan tanggal kirim.
+- [ ] Ada template kabar dini bila terjadi gangguan jadwal.
 
 ## Sumber dan metode
 
-Contoh tabel dan skenario adalah ilustrasi; kapasitas perlu dihitung dari catatan usaha sendiri. Waktu dan kuantitas tidak disajikan sebagai standar industri. Diperbarui 8 Desember 2026. Lihat juga [mengelola stok](/blog/kelola-stok-umkm-dengan-ai), [pesan ulang bahan](/blog/kelola-supplier-restok-ai), [merapikan order multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), dan [mengelola pengiriman](/blog/kelola-pengiriman-pesanan-ai).
+Seluruh angka (`6 + 1,5 + 0,5 = 8 jam`; `6 × 2 = 12 unit/hari`; `12 × 5 = 60 slot`; `60 − 48 = 12 slot`) adalah simulasi aritmetika, bukan data produksi nyata atau standar industri. Kapasitas aktual wajib diukur dari catatan usaha sendiri. Diperbarui 25 Desember 2026. Bacaan terkait: [mengelola stok UMKM](/blog/kelola-stok-umkm-dengan-ai), [mengatur pesan ulang supplier](/blog/kelola-supplier-restok-ai), [merapikan order multi-kanal](/blog/rapikan-pesanan-multi-channel-ai), [mengelola pengiriman](/blog/kelola-pengiriman-pesanan-ai), dan [memindahkan data CSV](/blog/memindahkan-data-antar-aplikasi-csv).

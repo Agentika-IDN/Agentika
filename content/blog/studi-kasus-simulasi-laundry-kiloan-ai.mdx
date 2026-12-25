@@ -1,0 +1,79 @@
+---
+title: 'Studi Kasus Simulasi Laundry Kiloan: Kapasitas Mesin, Biaya per Kg, dan Antrean'
+slug: 'studi-kasus-simulasi-laundry-kiloan-ai'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'laundry', 'kapasitas', 'simulasi']
+date: '2026-12-25'
+updated: '2026-12-25'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 829
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi usaha laundry kiloan kecil: kapasitas mesin per hari, biaya variabel per kg, titik impas (break-even) harian, perbandingan volume, dan manajemen antrean express.'
+---
+
+# Studi Kasus Simulasi Laundry Kiloan: Kapasitas Mesin, Biaya per Kg, dan Antrean
+
+Artikel ini adalah **simulasi ilustratif**, bukan data gerai laundry nyata. Usaha jasa berbasis alat seperti laundry kiloan punya dua kendala utama: **kapasitas mesin per hari** (bukan hanya jumlah cucian yang masuk) dan **biaya variabel per kilogram** (deterjen, pewangi, listrik, air, gas pengering, plastik). Jika antrean *express* diterima tanpa batas kapasitas, cucian reguler terlambat dan pelanggan komplain. Ganti angka di bawah dengan data geraimu sendiri.
+
+## Kondisi awal simulasi
+
+Sebuah gerai kecil memakai **2 mesin cuci** dengan beban efektif **6 kg/siklus**, berjalan maksimal **4 siklus/hari** per mesin (sudah memperhitungkan jeda isi, bilas, dan perawatan ringan).
+
+- Kapasitas cuci harian: `2 mesin × 4 siklus × 6 kg = 48 kg/hari` ✓.
+- Harga layanan reguler (cuci + kering + lipat): **Rp7.000/kg**.
+- Biaya variabel per kg (asumsi simulasi): deterjen & pewangi Rp1.100 + listrik/air/gas Rp1.200 + plastik & label Rp500 = **Rp2.800/kg** (`1.100 + 1.200 + 500 = 2.800` ✓).
+- Biaya tetap harian (proporsi sewa, tenaga kerja, penyusutan/perawatan mesin): **Rp120.000/hari**.
+
+| Komponen | Nilai simulasi |
+|---|---:|
+| Kapasitas efektif harian | 48 kg |
+| Harga jual reguler | Rp7.000/kg |
+| Biaya variabel per kg | Rp2.800/kg |
+| Margin kontribusi per kg | Rp4.200/kg |
+| Biaya tetap per hari | Rp120.000 |
+
+## Break-even harian dan perbandingan volume
+
+Margin kontribusi per kg = `7.000 − 2.800 = Rp4.200/kg` ✓.
+Titik impas harian (*break-even*) = `120.000 ÷ 4.200 ≈ 28,57 kg` → dibulatkan ke atas menjadi **29 kg/hari** untuk menutup biaya tetap harian (cek: `29 × 4.200 = 121.800 ≥ 120.000` ✓; pada 28 kg: `28 × 4.200 = 117.600 < 120.000`, masih kurang Rp2.400 ✓).
+
+Bandingkan tiga skenario volume harian:
+
+| Skenario volume | Omzet | Biaya variabel | Biaya tetap | Sisa operasional/hari |
+|---:|---:|---:|---:|---:|
+| 25 kg (sepi) | Rp175.000 | Rp70.000 | Rp120.000 | **−Rp15.000** (rugi) |
+| 35 kg (normal) | Rp245.000 | Rp98.000 | Rp120.000 | **+Rp27.000** |
+| 45 kg (ramai) | Rp315.000 | Rp126.000 | Rp120.000 | **+Rp69.000** |
+
+Cek aritmetika:
+- 25 kg: `25 × 7.000 = 175.000`; `25 × 2.800 = 70.000`; `175.000 − 70.000 − 120.000 = −15.000` ✓.
+- 35 kg: `35 × 7.000 = 245.000`; `35 × 2.800 = 98.000`; `245.000 − 98.000 − 120.000 = +27.000` ✓.
+- 45 kg: `45 × 7.000 = 315.000`; `45 × 2.800 = 126.000`; `315.000 − 126.000 − 120.000 = +69.000` ✓.
+
+## Mengelola antrean reguler vs express dan risiko barang tertukar
+
+1. **Kuota express terpisah:** dari kapasitas 48 kg/hari, tetapkan batas misalnya maksimal **12 kg/hari** (2 siklus) khusus *express* agar antrean reguler tidak tergeser habis.
+2. **Satu nota = satu keranjang/label ID:** catat ID nota, jumlah potong pakaian (bila perlu untuk pakaian khusus), berat timbang, layanan (reguler/express), tanggal janji selesai, dan status bayar (lunas/bayar saat ambil).
+3. **Pisahkan kas diterima di muka vs belum bayar:** banyak pelanggan laundry membayar saat mengambil cucian; jangan gabungkan nilai nota "belum diambil" sebagai kas laci hari ini (lihat [mencatat piutang pelanggan](/blog/kelola-piutang-pelanggan-ai) dan [tutup kas harian](/blog/tutup-kas-harian-ai)).
+4. **Siapkan dana cadangan perbaikan mesin:** mesin cuci/pengering yang mati 2 hari langsung menghentikan kapasitas (lihat [dana cadangan usaha](/blog/dana-cadangan-usaha-ai)).
+
+## Simulasi: yang berjalan / tidak berjalan
+
+- **Berjalan (simulasi):** mengetahui titik impas **29 kg/hari** dan kapasitas **48 kg/hari** membuat pemilik bisa memutuskan kapan perlu promo hari sepi dan kapan harus menutup slot *express*.
+- **Tidak berjalan (simulasi):** perang harga menurunkan tarif dari Rp7.000 ke Rp5.500/kg tanpa cek kontribusi (`5.500 − 2.800 = 2.700/kg` → break-even melonjak jadi `120.000 ÷ 2.700 ≈ 44,44 → 45 kg/hari` ✓, hampir mentok kapasitas 48 kg sebelum mulai untung).
+
+## Checklist operasional laundry kecil
+
+- [ ] Kapasitas efektif mesin per hari dan biaya variabel per kg dihitung dari catatan sendiri.
+- [ ] Titik impas harian diketahui dan dipakai sebagai acuan promo/tarif.
+- [ ] Kuota layanan *express* dibatasi agar jadwal reguler tetap terpenuhi.
+- [ ] Setiap nota memakai label ID dan status bayar (lunas vs bayar saat ambil) dipisah.
+- [ ] Ada pos dana cadangan khusus perawatan/perbaikan mesin.
+
+## Sumber dan metode
+
+Seluruh angka (`2×4×6 = 48 kg`; `7.000−2.800 = 4.200`; `120.000÷4.200 ≈ 28,57 → 29 kg`; skenario 25/35/45 kg menghasilkan −15.000 / +27.000 / +69.000; skenario tarif 5.500 → break-even 45 kg) adalah simulasi aritmetika, bukan data usaha nyata atau patokan tarif pasar. Perlakuan biaya listrik, penyusutan, dan pajak mengikuti kondisi usaha dan aturan yang berlaku. Diperbarui 25 Desember 2026. Bacaan terkait: [studi kasus jasa perbaikan](/blog/studi-kasus-simulasi-jasa-perbaikan), [jadwal produksi & pre-order](/blog/jadwal-produksi-preorder-ai), [promo & volume kritis](/blog/promo-diskon-umkm-ai), [dana cadangan usaha](/blog/dana-cadangan-usaha-ai), dan [tutup kas harian](/blog/tutup-kas-harian-ai).

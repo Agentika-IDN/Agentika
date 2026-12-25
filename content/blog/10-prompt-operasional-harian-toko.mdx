@@ -1,0 +1,134 @@
+---
+title: '10 Prompt Operasional Harian Toko UMKM: Dari Buka Toko sampai Serah Terima Shift'
+slug: '10-prompt-operasional-harian-toko'
+category: 'ai-tutorial'
+tags: ['umkm', 'prompt', 'operasional', 'harian', 'toko']
+date: '2026-12-25'
+updated: '2026-12-25'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 5
+wordCount: 961
+language: 'id'
+difficulty: 'beginner'
+description: 'Sepuluh prompt operasional harian toko UMKM: ringkas prioritas pagi, cek stok kritis, pengumuman jam buka, log kendala, serah terima shift, dan rekap tutup hari.'
+---
+
+# 10 Prompt Operasional Harian Toko UMKM: Dari Buka Toko sampai Serah Terima Shift
+
+Operasional harian toko kecil sering habis waktu di pekerjaan administratif kecil yang berulang: menyusun prioritas pagi, membuat catatan serah terima shift, merangkum kendala hari ini, hingga menulis pengumuman jam buka libur. Sepuluh prompt ini dirancang untuk rutinitas harian — dengan aturan tetap: data dianonimkan (tanpa nama/HP/alamat pelanggan), AI tidak boleh mengubah angka stok atau kas, dan setiap keluaran diperiksa petugas sebelum dipakai.
+
+Aturan lintas: gunakan kode pesanan (`O-01`) dan kode produk (`SKU-A`), bukan identitas pelanggan; jangan tempel nominal rekening pribadi; jika data kurang, minta AI menandai `"perlu konfirmasi"`.
+
+## 10 prompt
+
+1. **Prioritas kerja pagi (15 menit pertama)**
+```text
+Kamu asisten operasional toko UMKM. Ini daftar tugas tertunda kemarin
+dan pesanan yang jatuh tempo hari ini (anonim): [tempel daftar].
+Urutkan jadi 3 kelompok: (1) Wajib selesai sebelum siang, (2) Bisa
+dikerjakan sore, (3) Menunggu konfirmasi pihak lain. Maksimal 1 halaman,
+jangan mengubah tenggat atau jumlah pesanan.
+```
+
+2. **Pengecekan stok kritis harian**
+```text
+Berikut catatan stok pagi anonim (SKU, sisa stok, titik pesan ulang):
+[tempel tabel].
+Kelompokkan ke: "Kritis (≤ titik pesan ulang)", "Pantau (mendekati)",
+dan "Aman". Buat draf daftar cek fisik untuk item Kritis saja. Jangan
+mengubah angka stok.
+```
+
+3. **Pengumuman operasional (jam buka, libur, atau antrean padat)**
+```text
+Buat 2 versi pengumuman singkat (untuk WA status dan bio/story) tentang
+[perubahan jam buka / libur tanggal X / antrean padat]. Sertakan info
+kapan pesanan mulai diproses kembali. Nada sopan dan jelas, tanpa janji
+estimasi pengiriman yang belum pasti.
+```
+
+4. **Log kendala operasional harian**
+```text
+Rapikan catatan kendala hari ini (anonim) menjadi tabel: Waktu, Area
+(stok/pengiriman/alat/CS), Ringkasan masalah, Tindakan sementara, dan
+Perlu tindak lanjut besok (Ya/Tidak). Jangan menambah penyebab yang tidak
+tertulis di catatan.
+```
+
+5. **Catatan serah terima shift (pagi ke sore)**
+```text
+Dari ringkasan aktivitas shift pagi ini [tempel: pesanan belum selesai,
+paket menunggu kurir, stok hampir habis, catatan khusus], buat catatan
+serah terima shift maksimal 8 poin agar shift berikutnya bisa langsung
+bekerja tanpa bertanya ulang. Tanpa data pribadi pelanggan.
+```
+
+6. **Rangkuman pertanyaan pelanggan hari ini**
+```text
+Ini daftar pertanyaan pelanggan yang masuk hari ini (sudah dihapus nama
+dan nomor HP): [tempel daftar]. Kelompokkan menurut tema (harga, stok,
+pengiriman, komplain, lainnya), hitung jumlah tiap tema, dan usulkan 1
+hal yang paling perlu diperjelas di katalog atau balasan cepat.
+```
+
+7. **Draf konfirmasi ulang ke supplier untuk barang terlambat**
+```text
+Tulis pesan sopan untuk menanyakan status kiriman ke supplier: nomor PO/
+tanggal pesan [X], item [nama produk + qty], tanggal janji awal [Y].
+Minta konfirmasi perkiraan tanggal tiba terbaru. Jangan menuduh atau
+mengubah angka pesanan.
+```
+
+8. **Audit cepat ketidaksesuaian catatan tutup hari**
+```text
+Bandingkan 2 daftar ringkas anonim ini: (A) jumlah pesanan "diserahkan"
+hari ini dan (B) jumlah resi yang tercatat. Laporkan ID yang hanya ada
+di daftar A atau hanya di daftar B. Jangan menghapus baris; keluarkan
+hanya daftar periksa manual.
+```
+
+9. **Ringkasan tutup toko untuk pemilik (3 menit baca)**
+```text
+Buat ringkasan tutup hari dari data anonim ini [tempel: jumlah order
+masuk, order selesai, kendala utama, stok kritis, selisih kas bila ada].
+Format 5 poin padat + maksimal 2 keputusan yang butuh persetujuan pemilik
+besok pagi. Jangan mengubah nominal atau menafsirkan tren bulanan.
+```
+
+10. **Tinjauan rutinitas mingguan (pangkas langkah tidak perlu)**
+```text
+Berikut catatan hambatan operasional 6 hari terakhir (anonim): [tempel].
+Identifikasi 3 hambatan yang paling sering berulang dan usulkan 1
+perbaikan prosedur sederhana (tanpa beli software mahal) untuk diuji
+minggu depan. Sebut asumsi dan cara mengecek apakah perbaikan berhasil.
+```
+
+## Format keluaran & verifikasi harian
+
+Agar tidak memakan waktu, pilih maksimal **2–3 prompt yang paling sering dipakai** terlebih dahulu (misalnya #1 prioritas pagi, #5 serah terima shift, dan #9 ringkasan tutup hari). Verifikasi wajib:
+
+1. Semua angka (stok, jumlah order, resi, kas) cocok dengan catatan sumber.
+2. Tidak ada data pribadi pelanggan atau kredensial akun yang ikut masuk ke prompt.
+3. Tindakan yang ditandai `"perlu konfirmasi"` benar-benar ditindaklanjuti manusia.
+
+Simulasi alur (ilustratif, bukan data toko nyata): pada prompt #8, daftar A berisi **18 pesanan** berstatus diserahkan dan daftar B berisi **17 resi** → selisih `18 − 17 = 1 pesanan` ✓ langsung terdeteksi untuk dicek bukti serah terimanya sebelum toko tutup, daripada baru ketahuan tiga hari kemudian saat pelanggan bertanya.
+
+## Kesalahan umum
+
+- **Memakai semua 10 prompt sekaligus di hari pertama** → staf kewalahan; mulai dari 2–3 rutinitas paling krusial.
+- **Menempel nomor HP/alamat pelanggan ke AI publik** → risiko kebocoran privasi.
+- **Percaya angka penjumlahan AI tanpa cek ulang** → selalu verifikasi stok dan kas dengan kalkulator/sheet.
+- **Tidak memperbarui catatan setelah serah terima shift** → tugas dikerjakan dua kali atau terlewat.
+
+## Checklist
+
+- [ ] Pilih 2–3 prompt inti untuk dijalankan konsisten selama 1 minggu dulu.
+- [ ] Semua input memakai ID/SKU anonim tanpa data pribadi pelanggan.
+- [ ] Angka stok, jumlah resi, dan kas diverifikasi ulang ke catatan asli.
+- [ ] Catatan serah terima shift dan ringkasan tutup hari disimpan di satu tempat.
+
+## Sumber dan metode
+
+Seluruh prompt dan contoh cek selisih (`18 − 17 = 1 pesanan`) adalah kerangka ilustratif, bukan data operasional nyata. Ketersediaan dan kebijakan privasi layanan AI berubah sewaktu-waktu — periksa dokumentasi resmi penyedia alat sebelum digunakan. Diperbarui 25 Desember 2026. Bacaan terkait: [tutup kas harian](/blog/tutup-kas-harian-ai), [rekap mingguan usaha](/blog/rekap-mingguan-usaha-ai), [mengelola pengiriman pesanan](/blog/kelola-pengiriman-pesanan-ai), [SOP tim kecil](/blog/sop-tim-kecil-ai), dan [10 prompt onboarding & SOP staf](/blog/10-prompt-onboarding-dan-sop-staf).
