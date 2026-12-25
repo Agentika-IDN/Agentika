@@ -1,0 +1,68 @@
+---
+title: "Reasoning Model vs Model Cepat: Kapan Pakai yang Mana?"
+order: 1
+authors: ["abraham-yusuf"]
+excerpt: "Memahami perbedaan model penalaran (reasoning) dan model cepat (fast/mini) di 2026: cara memilih sesuai jenis tugas bisnis agar hasil akurat tanpa boros waktu dan biaya."
+---
+
+## Tidak Semua Tugas Butuh Model Paling "Berpikir Keras"
+
+Di ekosistem AI 2026, hampir setiap penyedia utama membagi modelnya menjadi dua keluarga besar: **model cepat (*fast/mini*)** yang menjawab dalam 1–2 detik, dan **model penalaran (*reasoning/thinking*)** yang meluangkan waktu lebih lama untuk menguraikan langkah logika sebelum menjawab.
+
+Kesalahan umum pengguna adalah memakai model penalaran untuk hal sepele (balas chat 2 kalimat → lambat & mahal), atau sebaliknya memakai model paling ringan untuk memeriksa tabel keuangan rumit (cepat → rawan salah logika).
+
+## Yang Akan Kamu Pelajari
+
+- Perbedaan cara kerja, kecepatan, dan pola kesalahan model cepat vs model penalaran.
+- Tabel panduan memilih model untuk 8 tugas harian UMKM.
+- Cara memprompt model penalaran (berbeda dari prompt klasik).
+
+## Perbandingan Praktis: Cepat vs Penalaran
+
+| Aspek | Model Cepat (*Fast / Mini*) | Model Penalaran (*Reasoning*) |
+|---|---|---|
+| **Kecepatan respons** | Sangat cepat (1–3 detik) | Lebih lambat (bisa 10–60+ detik) |
+| **Biaya per tugas** | Rendah | Lebih tinggi (termasuk token proses berpikir) |
+| **Kekuatan utama** | Draf chat, ringkasan singkat, klasifikasi rutin, terjemahan ringan | Audit logika, merancang SOP kompleks, analisis tabel multi-syarat, debugging kode |
+| **Risiko jika salah pilih** | Gagal menangkap aturan bersyarat yang berlapis | Overthinking untuk teks sederhana, waktu tunggu lama, kuota cepat habis |
+
+## Panduan Pilih Model untuk 8 Tugas Usaha
+
+1. **Balas chat pertanyaan standar / variasi caption** → Model cepat.
+2. **Ekstraksi 1 baris order dari chat ke kolom tabel** → Model cepat.
+3. **Merangkum 5 ulasan pelanggan menjadi 3 poin** → Model cepat.
+4. **Mengecek apakah jadwal shift 6 staf punya bentrok aturan** → Model penalaran.
+5. **Menyusun struktur SOP 1 halaman + matriks eskalasi dari catatan berantakan** → Model penalaran.
+6. **Membandingkan 3 skenario promo/bundling dengan syarat batas margin** → Model penalaran (tetap cek ulang angka pakai kalkulator).
+7. **Menulis spesifikasi & debug bug logika pada kode kalkulator HPP** → Model penalaran.
+8. **Memeriksa ambiguitas pada 10 soal kuis pelatihan staf** → Model penalaran.
+
+## Cara Memprompt Model Penalaran (Lebih Singkat, Lebih Jelas)
+
+Pada model klasik, kita sering menulis *"pikirkan langkah demi langkah"*. Pada model penalaran modern, proses uraian langkah sudah built-in. Yang jauh lebih efektif adalah:
+- Nyatakan **tujuan akhir**, **batasan keras**, dan **format output** secara langsung.
+- Berikan **konteks/data sumber** yang bersih (tanpa data pribadi).
+- Minta model menampilkan **asumsi** dan **bagian yang masih kurang datanya**.
+
+## Simulasi Ilustratif: Pembagian 50 Tugas Mingguan
+
+Misalkan seorang pemilik usaha menjalankan **50 tugas AI/minggu**:
+- **38 tugas** rutin (draf balasan, ringkas catatan, format teks) → Model cepat (`38 ÷ 50 = 76%` ✓).
+- **12 tugas** analisis/struktur (cek jadwal, susun SOP, evaluasi promo, review kode) → Model penalaran (`12 ÷ 50 = 24%` ✓).
+
+Cek total: `38 + 12 = 50 tugas` ✓. Dengan pembagian ini, pekerjaan harian tetap terasa instan sementara tugas bernilai tinggi mendapat ketelitian ekstra.
+
+## Kesalahan Umum
+
+- **Mengira model penalaran tidak pernah salah hitung** → angka keuangan dan pajak tetap wajib diverifikasi dengan kalkulator/spreadsheet.
+- **Memakai model penalaran untuk auto-reply chat cepat** → pelanggan menunggu terlalu lama.
+
+## Checklist
+
+- [ ] Bisa membedakan tugas yang cocok untuk model cepat vs model penalaran.
+- [ ] Menulis prompt model penalaran secara padat (tujuan + batasan + format).
+- [ ] Tetap memverifikasi hitungan angka secara manual di luar model.
+
+## Sumber dan Metode
+
+Distribusi tugas (`38 + 12 = 50`) adalah simulasi ilustratif. Untuk panduan prompting model penalaran resmi, lihat dokumentasi penyedia seperti [OpenAI Reasoning Best Practices](https://platform.openai.com/docs/guides/reasoning) (diakses 25 Desember 2026). Lihat juga [Perbandingan LLM 2026](/blog/perbandingan-llm-2026).

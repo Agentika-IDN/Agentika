@@ -1,0 +1,67 @@
+---
+title: "Riset Dokumen Panjang dan NotebookLM dengan Sitasi Sumber"
+order: 2
+authors: ["abraham-yusuf"]
+excerpt: "Cara mengolah dokumen panjang (katalog supplier, syarat marketplace, atau panduan resmi) menjadi ringkasan terverifikasi dengan kutipan halaman agar tidak halusinasi."
+---
+
+## Masalah Utama Dokumen Panjang di Usaha Kecil
+
+Syarat layanan marketplace berubah 40 halaman, katalog grosir supplier berisi ratusan baris, atau buku panduan izin usaha/pajak panjang dan penuh istilah teknis. Membaca dari awal sampai akhir menyita waktu, tetapi meminta AI umum merangkum dari "ingatannya" berisiko tinggi menghasilkan aturan lama yang sudah kedaluwarsa.
+
+Solusinya adalah **riset berbasis sumber (*source-grounded research*)** memakai alat seperti **NotebookLM** atau fitur unggah dokumen pada model konteks panjang: AI hanya boleh menjawab berdasarkan dokumen resmi yang kamu masukkan, lengkap dengan tautan sitasi ke bagian aslinya.
+
+## Yang Akan Kamu Pelajari
+
+- Alur kerja 4 langkah mengolah dokumen panjang agar setiap klaim bisa dicek ke halaman sumber.
+- Jenis dokumen yang aman diunggah vs dokumen yang **tidak boleh** diunggah ke alat publik.
+- Template prompt ekstraksi syarat & perubahan kebijakan dengan sitasi.
+
+## Alur Kerja 4 Langkah Riset Berbasis Dokumen
+
+1. **Kumpulkan Sumber Resmi Terkini:** unduh PDF/halaman resmi terbaru (catat tanggal akses dan versi dokumen).
+2. **Saring Data Sensitif:** pastikan dokumen **tidak** berisi KTP, NPWP, nomor rekening, atau data pribadi pelanggan sebelum diunggah ke layanan cloud publik.
+3. **Ajukan Pertanyaan Terarah dengan Syarat Sitasi:** minta AI menyebutkan nomor halaman/pasal/bagian sumber untuk setiap poin jawaban, dan wajib menjawab *"tidak ditemukan di dokumen"* jika informasinya memang tidak ada.
+4. **Verifikasi 100% Poin Kritis:** klik sitasi dan baca langsung paragraf aslinya untuk hal yang menyangkut biaya, denda, tenggat waktu, atau kewajiban hukum.
+
+## Prompt Ekstraksi Syarat & Kebijakan (Anti-Tebak)
+
+```text
+Jawab HANYA berdasarkan dokumen sumber yang saya unggah.
+Tugas:
+1. Buat daftar seluruh poin terkait [topik, mis. biaya admin, syarat retur,
+   dan tenggat pencairan dana].
+2. Untuk setiap poin, sertakan kutipan singkat dan lokasi bagian/halamannya.
+3. Jika ada syarat yang tidak dijelaskan di dokumen, tulis "Tidak disebutkan
+   di sumber" — jangan menambahkan pengetahuan dari luar dokumen.
+4. Akhiri dengan daftar 3 pertanyaan yang perlu saya konfirmasi langsung ke
+   layanan resmi.
+```
+
+## Simulasi Ilustratif: Memeriksa Pembaruan Syarat Kanal (32 Halaman)
+
+Ini simulasi proses kerja, bukan data platform tertentu. Pemilik toko mengunggah dokumen pembaruan kebijakan kanal sepanjang **32 halaman** untuk mencari dampak ke operasionalnya:
+- AI mengekstrak **9 poin perubahan** beserta rujukan halamannya dalam 2 menit.
+- Saat pemilik memeriksa langsung ke halaman sumber: **7 poin** relevan dan akurat, **1 poin** ternyata hanya berlaku untuk kategori produk lain (diabaikan), dan **1 poin** perlu dikonfirmasi ke pusat bantuan resmi.
+
+Cek total: `7 + 1 + 1 = 9 poin` ✓. Tanpa mengecek langsung ke halaman sitasi, 1 poin yang tidak relevan bisa membuat toko salah mengubah prosedur.
+
+## Dokumen yang Boleh vs Dilarang Diunggah ke Alat Publik
+
+- **Aman:** panduan publik marketplace, brosur/katalog umum supplier, materi pelatihan generik, salinan peraturan resmi pemerintah.
+- **Hindari di alat publik:** kontrak kerja dengan identitas lengkap, laporan keuangan detail berisi nama pelanggan, mutasi rekening, KTP/NPWP.
+
+## Kesalahan Umum
+
+- **Mengunggah dokumen versi lama (2 tahun lalu)** → AI merangkum dengan patuh, tetapi isinya sudah tidak berlaku.
+- **Percaya ringkasan tanpa membuka halaman sitasi untuk angka biaya/denda**.
+
+## Checklist
+
+- [ ] Dokumen sumber berasal dari kanal resmi versi terbaru dan dicatat tanggalnya.
+- [ ] Tidak ada data pribadi/rahasia di dalam file yang diunggah ke alat publik.
+- [ ] Setiap poin penting (biaya, tenggat, denda) sudah diverifikasi langsung ke paragraf sumber.
+
+## Sumber dan Metode
+
+Simulasi pemeriksaan (`7 + 1 + 1 = 9 poin`) adalah ilustrasi prosedur verifikasi. Untuk fitur dan kebijakan privasi NotebookLM terbaru, periksa [Pusat Bantuan Google NotebookLM](https://support.google.com/notebooklm/) (diakses 25 Desember 2026). Lihat juga [RAG & Vector Search](/learn/ai-basics/rag-dan-vector-search).
