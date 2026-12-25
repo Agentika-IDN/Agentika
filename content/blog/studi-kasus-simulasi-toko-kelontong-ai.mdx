@@ -1,0 +1,81 @@
+---
+title: 'Studi Kasus Simulasi Toko Kelontong Kecil: Margin Tipis, Perputaran, dan Kas'
+slug: 'studi-kasus-simulasi-toko-kelontong-ai'
+category: 'UMKM Case Study'
+tags: ['umkm', 'case-study', 'kelontong', 'stok', 'simulasi']
+date: '2026-12-25'
+updated: '2026-12-25'
+author: 'Abraham Yusuf'
+authors: ['abraham-yusuf']
+published: true
+readingTime: 4
+wordCount: 841
+language: 'id'
+difficulty: 'beginner'
+description: 'Simulasi toko kelontong kecil: 4 kelompok barang dengan margin berbeda, perhitungan laba kotor vs biaya tetap mingguan, perputaran modal, dan risiko kas tertahan.'
+---
+
+# Studi Kasus Simulasi Toko Kelontong Kecil: Margin Tipis, Perputaran, dan Kas
+
+Artikel ini adalah **simulasi ilustratif**, bukan data toko nyata. Toko kelontong atau minimarket kecil punya karakter khas: banyak jenis barang (SKU), sebagian besar bermargin tipis, dan uang kas terus berputar untuk belanja stok ulang. Kesalahan umum pemilik adalah melihat uang masuk harian yang besar lalu mengira laba besar — padahal sebagian besar uang itu adalah modal barang yang harus segera dipakai restok. Ganti angka di bawah dengan catatan tokomu sendiri.
+
+## Kondisi awal simulasi (1 minggu operasional)
+
+Sebuah toko kelontong kecil mengelompokkan barang ke 4 kategori utama agar tidak perlu menghitung ratusan SKU satu per satu di tahap awal. Biaya operasional tetap per minggu (proporsi sewa, listrik, plastik, transportasi belanja) diasumsikan **Rp850.000**.
+
+| Kategori | Omzet/minggu | Harga pokok (HPP) | Laba kotor | Margin kotor |
+|---|---:|---:|---:|---:|
+| Sembako (beras, minyak, gula) | Rp4.000.000 | Rp3.680.000 | Rp320.000 | 8% |
+| Minuman & camilan | Rp2.500.000 | Rp2.000.000 | Rp500.000 | 20% |
+| Kebutuhan rumah tangga (sabun, dll.) | Rp1.500.000 | Rp1.275.000 | Rp225.000 | 15% |
+| Isi ulang/barang margin tinggi | Rp1.000.000 | Rp750.000 | Rp250.000 | 25% |
+| **Total** | **Rp9.000.000** | **Rp7.705.000** | **Rp1.295.000** | **14,39%** |
+
+Cek aritmetika:
+- Total omzet: `4.000.000 + 2.500.000 + 1.500.000 + 1.000.000 = 9.000.000` ✓.
+- Total HPP: `3.680.000 + 2.000.000 + 1.275.000 + 750.000 = 7.705.000` ✓.
+- Total laba kotor: `320.000 + 500.000 + 225.000 + 250.000 = 1.295.000` (`9.000.000 − 7.705.000 = 1.295.000` ✓).
+- Margin kotor rata-rata: `1.295.000 ÷ 9.000.000 ≈ 14,39%` ✓.
+
+## Laba operasional vs kas yang sebenarnya bisa diambil
+
+Dari total laba kotor **Rp1.295.000**, kurangi biaya operasional tetap mingguan **Rp850.000**:
+`1.295.000 − 850.000 = Rp445.000` (sisa operasional sebelum pengambilan pemilik/cadangan) ✓.
+
+Perhatikan perbandingannya:
+- Uang masuk di laci (omzet): **Rp9.000.000**.
+- Uang yang wajib kembali untuk belanja stok (HPP): **Rp7.705.000**.
+- Biaya operasional mingguan: **Rp850.000**.
+- Sisa bersih usaha minggu itu: **Rp445.000**.
+
+Jika pemilik melihat laci penuh lalu mengambil Rp1.000.000 untuk kebutuhan pribadi dalam minggu itu, kas untuk belanja restok langsung berkurang `1.000.000 − 445.000 = Rp555.000` ✓. Minggu berikutnya, rak sembako mulai kosong bukan karena sepi, melainkan karena modal kerja terpakai.
+
+## Efek perputaran stok dan barang "menginap"
+
+Dalam simulasi di atas, sembako hanya bermargin **8%**, tetapi menarik pembeli datang rutin. Minuman & camilan menyumbang laba kotor terbesar (**Rp500.000** atau `500.000 ÷ 1.295.000 ≈ 38,6%` dari total laba kotor ✓) meski omzetnya lebih kecil dari sembako.
+
+Masalah muncul bila pemilik tergoda membeli stok promo dalam jumlah terlalu besar untuk barang yang lambat laku. Misalnya: membeli stok tambahan Rp1.500.000 yang baru habis dalam 6 minggu. Modal Rp1.500.000 tertahan di rak, sementara uang tunai untuk memutar sembako dan minuman menjadi sempit (lihat juga [stok yang lama tidak bergerak](/blog/kelola-stok-mati-ai)).
+
+## Operasional harian yang menjaga kas tetap utuh
+
+1. **Pisahkan uang modal restok dari sisa operasional:** tutup kas harian (lihat [tutup kas harian](/blog/tutup-kas-harian-ai)), sisihkan porsi HPP ke rekening/amplop khusus belanja stok.
+2. **Catat bon pelanggan terpisah:** di toko kelontong, bon Rp50.000 yang lupa dicatat langsung memakan lebih dari 10% sisa mingguan Rp445.000 (lihat [mencatat piutang pelanggan](/blog/kelola-piutang-pelanggan-ai)).
+3. **Pantau barang kedaluwarsa & susut:** barang rusak atau kedaluwarsa Rp150.000/minggu langsung memangkas sisa Rp445.000 menjadi Rp295.000 (`445.000 − 150.000 = 295.000` ✓).
+4. **Pakai klasifikasi 4–5 kelompok dulu:** jangan menunggu sistem barcode mahal; catatan per kelompok sudah cukup untuk melihat kontribusi laba.
+
+## Simulasi: yang berjalan / tidak berjalan
+
+- **Berjalan (simulasi):** mengelompokkan barang jadi 4 kategori membuat pemilik sadar bahwa omzet Rp9.000.000 hanya menyisakan Rp445.000 setelah HPP dan biaya tetap; batas pengambilan pribadi jadi jelas.
+- **Tidak berjalan (simulasi):** mengambil uang pribadi tanpa batas dari omzet harian, atau memborong stok barang lambat hanya karena diskon grosir tanpa menghitung ruang kas.
+
+## Checklist evaluasi toko kelontong
+
+- [ ] Barang dikelompokkan ke 4–6 kategori dengan perkiraan margin masing-masing.
+- [ ] Uang untuk restok (HPP) dipisahkan dari uang sisa operasional dan kebutuhan pribadi.
+- [ ] Bon pelanggan dan barang rusak/kedaluwarsa dicatat setiap minggu.
+- [ ] Pembelian stok promo besar selalu dicek dampaknya ke kas 2 minggu ke depan.
+- [ ] Tutup kas harian dicocokkan dengan catatan belanja dan saldo fisik.
+
+## Sumber dan metode
+
+Seluruh angka (`9.000.000 − 7.705.000 = 1.295.000`; `1.295.000 − 850.000 = 445.000`; `1.000.000 − 445.000 = 555.000`; `445.000 − 150.000 = 295.000`) adalah simulasi aritmetika, bukan data toko nyata atau patokan margin pasar. Harga pokok, susut, dan kewajiban pajak mengikuti kondisi masing-masing usaha; rujuk sumber resmi atau profesional bila diperlukan. Diperbarui 25 Desember 2026. Bacaan terkait: [memisahkan uang usaha & pribadi](/blog/pisahkan-uang-usaha-pribadi-ai), [tutup kas harian](/blog/tutup-kas-harian-ai), [mencatat piutang pelanggan](/blog/kelola-piutang-pelanggan-ai), [stok yang lama tidak bergerak](/blog/kelola-stok-mati-ai), dan [mengatur pesan ulang supplier](/blog/kelola-supplier-restok-ai).
