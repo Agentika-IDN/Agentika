@@ -1,0 +1,60 @@
+---
+title: "Pengantar Vibe Coding untuk Bisnis: Kapan Bikin Sendiri vs Sewa Developer"
+order: 1
+authors: ["abraham-yusuf"]
+excerpt: "Kenali apa itu vibe coding dengan AI coding assistant (Cursor, Claude Code, Codex, Bolt), proyek apa yang realistis dibuat sendiri oleh UMKM, dan batas amannya."
+---
+
+## Apa Itu Vibe Coding di 2026?
+
+Istilah **vibe coding** merujuk pada cara membangun aplikasi atau alat kerja kecil dengan mendeskripsikan tujuan dalam bahasa sehari-hari kepada asisten coding AI (seperti Cursor, Claude Code, OpenAI Codex, atau pembangun antarmuka seperti v0/Bolt), lalu menguji dan memperbaiki hasilnya secara iteratif.
+
+Bagi pemilik UMKM, freelancer, dan tim operasional kecil, ini membuka kemungkinan baru: hal-hal yang dulu harus menunggu developer berminggu-minggu — seperti kalkulator HPP internal, halaman katalog statis, atau formulir estimasi harga — kini bisa dibuat prototipenya dalam hitungan jam. Namun, tidak semua perangkat lunak aman dibangun dengan cara ini.
+
+## Yang Akan Kamu Pelajari
+
+- Perbedaan alat yang realistis dibuat sendiri vs sistem yang tetap butuh developer profesional.
+- Matriks risiko 3 zona (*Hijau / Kuning / Merah*) sebelum mulai membuat aplikasi.
+- Simulasi perbandingan biaya dan waktu untuk 3 contoh kebutuhan UMKM.
+
+## Matriks Risiko 3 Zona: Boleh Sendiri atau Wajib Developer?
+
+| Zona | Contoh Proyek | Risiko | Keputusan |
+|---|---|---|---|
+| **Hijau (Aman dicoba sendiri)** | Kalkulator HPP/margin offline, landing page profil/katalog statis, generator teks/format CSV di browser | Rendah — tidak menyimpan data pribadi sensitif atau memproses uang | Cocok untuk vibe coding |
+| **Kuning (Perlu review ekstra)** | Formulir order ke Google Sheets, dashboard laporan internal dengan login sederhana | Sedang — ada data transaksi & akses akun | Boleh buat prototipe, wajib audit keamanan dasar (Lesson 4) |
+| **Merah (Jangan vibe-coding sendiri)** | Gateway pembayaran custom, penyimpanan KTP/data kesehatan, aplikasi multi-tenant publik dengan transaksi uang | Tinggi — risiko kebocoran data, celah keamanan, dan tanggung jawab hukum | Pakai platform jadi (SaaS terpercaya) atau sewa developer berpengalaman |
+
+Aturan sederhana: semakin dekat sebuah aplikasi dengan **uang pelanggan, kata sandi, dan data pribadi**, semakin kecil ruang untuk "asal jalan".
+
+## Simulasi Ilustratif: Memilih Proyek Pertama
+
+Ini simulasi perencanaan, bukan angka pasar baku. Sebuah usaha katering punya 3 ide alat digital:
+1. **Kalkulator HPP & harga paket katering (HTML/JS tunggal di browser):** tidak butuh server, tidak simpan data pelanggan → **Zona Hijau** (estimasi buat & uji: 2–3 jam).
+2. **Halaman katalog menu + tombol pesan ke WA:** statis, tanpa login → **Zona Hijau** (estimasi: 2–4 jam).
+3. **Aplikasi dompet saldo pelanggan custom:** melibatkan saldo uang dan login → **Zona Merah** (jangan dibuat sendiri; pakai fitur resmi platform pembayaran).
+
+Dari 3 ide, `2` layak dibangun dengan AI coding assistant dan `1` dialihkan ke layanan jadi (`2 + 1 = 3` ✓).
+
+## Pola Pikir yang Tepat
+
+Vibe coding yang berhasil **bukan** mengetik satu kalimat *"bikinkan aplikasi toko lengkap"* lalu berharap sempurna. Cara kerjanya mirip bekerja dengan staf junior yang cepat mengetik:
+- Kamu bertindak sebagai **pemilik spesifikasi dan penguji** (menentukan aturan bisnis, angka, dan kasus pinggiran).
+- AI bertindak sebagai **penulis draf kode** yang mempercepat implementasi.
+- Setiap fitur diuji langsung dengan angka nyata sebelum dipakai tim.
+
+## Kesalahan Umum
+
+- **Membuat sistem terlalu besar di percobaan pertama** → kode menumpuk dan sulit diperbaiki saat muncul bug.
+- **Tidak memverifikasi rumus hitung di kode hasil AI** → tampilan bagus, tetapi rumus diskon/PPN keliru.
+- **Menyalin kode dari AI tanpa tahu di mana data disimpan** → risiko data hilang saat browser ditutup atau bocor ke publik.
+
+## Checklist
+
+- [ ] Bisa memetakan ide alat ke Zona Hijau, Kuning, atau Merah.
+- [ ] Memilih 1 proyek Zona Hijau (1 fungsi jelas) sebagai latihan pertama.
+- [ ] Memahami bahwa pemilik usaha tetap bertanggung jawab menguji logika dan angkanya.
+
+## Sumber dan Metode
+
+Pembagian zona risiko dan estimasi waktu adalah kerangka praktis untuk UMKM, bukan standar audit keamanan formal. Bacaan terkait: [Pengantar No-Code untuk UMKM](/learn/no-code-tools/01-pengantar-no-code-umkm) dan [Cakap AI & Data Privasi](/blog/cakap-ai-dan-data-privasi-umkm-ai).

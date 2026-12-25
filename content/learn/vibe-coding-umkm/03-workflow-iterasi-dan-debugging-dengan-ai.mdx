@@ -1,0 +1,72 @@
+---
+title: "Workflow Iterasi, Pengujian, dan Debugging dengan AI"
+order: 3
+authors: ["abraham-yusuf"]
+excerpt: "Cara menguji prototipe hasil AI secara disiplin: satu perubahan per putaran, cara melaporkan error dengan benar, dan mencegah AI merusak fitur yang sudah jalan."
+---
+
+## Kenapa Revisi ke-5 Sering Merusak Fitur yang Sudah Jalan?
+
+Pengalaman paling umum saat vibe coding: fitur A sudah jalan, lalu kamu minta tambah fitur B dan ubah warna C dalam satu pesan panjang — tiba-tiba tombol hitung berhenti bekerja. Penyebabnya dua hal: **perubahan terlalu banyak dalam satu langkah** dan **tidak ada salinan versi kerja terakhir**.
+
+Pelajaran ini mengajarkan ritme iterasi yang rapi supaya setiap perbaikan benar-benar membuat aplikasi maju, bukan mundur.
+
+## Yang Akan Kamu Pelajari
+
+- Aturan "1 fitur / 1 bug per prompt" dan cara menyimpan checkpoint sebelum revisi.
+- Format laporan bug 4 baris agar AI memperbaiki akar masalah, bukan menebak.
+- Checklist uji cepat 5 menit setelah setiap perubahan kode.
+
+## Ritme 4 Langkah Setiap Putaran Revisi
+
+1. **Simpan Checkpoint (Commit / Salin File):** sebelum minta perubahan besar, simpan versi yang sedang bekerja (pakai `git commit` atau minimal duplikat file `v1.html` → `v2.html`).
+2. **Minta 1 Perubahan Spesifik:** fokus pada satu perbaikan per pesan (misalnya *"Tambahkan tombol Ekspor CSV untuk tabel riwayat"* — jangan digabung dengan ganti seluruh layout).
+3. **Uji Kasus Normal + Kasus Pinggiran:** masukkan angka uji dari spesifikasi, lalu coba input aneh (kosong, angka 0, angka negatif, teks di kolom angka, buka di ukuran layar HP).
+4. **Catat dan Lanjut:** jika lolos, simpan checkpoint baru. Jika rusak, bandingkan atau kembali ke checkpoint terakhir.
+
+## Cara Melaporkan Error ke AI (Format 4 Baris)
+
+Hindari menulis *"Masih error, tolong perbaiki"*. AI tidak bisa melihat layarmu. Gunakan format 4 baris ini:
+
+```text
+1. Yang saya lakukan: mengisi biaya admin 10% lalu klik "Hitung".
+2. Hasil yang diharapkan: Harga jual tampil Rp40.000.
+3. Hasil yang terjadi: Layar menampilkan "NaN" di kolom harga jual.
+4. Pesan Console (F12 → Console): [tempel pesan error merah persis apa adanya].
+
+Tolong jelaskan penyebabnya dalam 2 kalimat dulu, lalu ubah HANYA bagian
+fungsi perhitungan tanpa mengubah tampilan lain.
+```
+
+Meminta AI **menjelaskan penyebab dalam 2 kalimat dulu** sebelum mengedit kode mencegah AI menulis ulang seluruh file secara serampangan.
+
+## Simulasi Ilustratif: Uji 6 Kasus Sebelum Dipakai Tim
+
+Ini simulasi lembar uji sederhana untuk kalkulator harga jual:
+
+| # | Kasus Uji | Input | Target Output | Hasil |
+|---|---|---|---|---|
+| 1 | Normal | 20.000 / 2.000 / 14.000 / 10% | Rp40.000 | Lulus |
+| 2 | Biaya admin 0% | 20.000 / 2.000 / 14.000 / 0% | Rp36.000 | Lulus |
+| 3 | Input kosong | semua kosong | Pesan validasi, bukan `NaN` | Gagal → diperbaiki |
+| 4 | Admin 100% | 20.000 / 2.000 / 14.000 / 100% | Pesan error validasi | Lulus |
+| 5 | Angka negatif | biaya bahan `-5000` | Ditolak validasi | Gagal → diperbaiki |
+| 6 | Layar HP (375px) | buka di mobile view | Tidak ada tombol terpotong | Lulus |
+
+Dari 6 kasus uji, `4` lulus langsung dan `2` bug tertangkap sebelum dipakai staf (`4 + 2 = 6` ✓). Setelah 2 bug diperbaiki, keenam kasus diuji ulang hingga `6/6` lulus.
+
+## Kesalahan Umum
+
+- **Tidak pernah membuka Console browser (DevTools)** → error JavaScript terlihat "diam saja", padahal pesan kesalahannya tertulis jelas di Console.
+- **Menggabungkan 5 permintaan dalam satu prompt revisi** → sulit tahu perubahan mana yang memicu bug.
+- **Menimpa file yang sudah bekerja tanpa cadangan** → kalau AI merusak kode, tidak bisa mundur cepat.
+
+## Checklist
+
+- [ ] Selalu simpan versi kerja (checkpoint/git) sebelum meminta perubahan baru.
+- [ ] Laporan bug selalu menyertakan langkah, hasil diharapkan, hasil aktual, dan pesan error.
+- [ ] Punya minimal 5–6 kasus uji (termasuk input kosong, 0, dan tampilan HP).
+
+## Sumber dan Metode
+
+Tabel 6 kasus uji (`4 + 2 = 6`) adalah simulasi prosedur pengujian manual sederhana. Untuk praktik debugging browser dasar, lihat dokumentasi [Chrome DevTools Console](https://developer.chrome.com/docs/devtools/console) (diakses 25 Desember 2026).
