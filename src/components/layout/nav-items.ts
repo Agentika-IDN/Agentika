@@ -21,3 +21,9 @@ export const mobileNavItems: NavItem[] = [
   { title: "AI Tools", href: "/ai-tools", icon: Wrench },
   { title: "FAQ", href: "/faq", icon: HelpCircle },
 ]
+
+// Tambahan khusus menu mobile (hamburger), misalnya halaman yang belum
+// ada di nav utama agar mudah diakses di layar kecil.
+export const mobileExtraItems: NavItem[] = [
+  { title: "Learning Paths", href: "/learn-paths", icon: BookOpen },
+]

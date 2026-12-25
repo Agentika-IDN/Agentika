@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { AGENTIKALogo } from "@/components/branding/agentika-logo"
-import { navItems } from "@/components/layout/nav-items"
+import { navItems, mobileExtraItems } from "@/components/layout/nav-items"
 import { useMobileNav } from "@/components/layout/mobile-nav-context"
 import {
   NavigationMenu,
@@ -161,6 +161,20 @@ export function Navbar() {
             </form>
             <nav className="mt-8 flex flex-col gap-2 sm:gap-3">
               {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "flex min-h-12 items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors hover:bg-muted/80",
+                    pathname === item.href ? "text-primary" : "text-foreground",
+                  )}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{item.title}</span>
+                  <span className="text-muted-foreground">&rarr;</span>
+                </Link>
+              ))}
+              {mobileExtraItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
