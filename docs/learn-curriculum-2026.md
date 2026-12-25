@@ -1,6 +1,6 @@
 # Kurikulum `/learn` 2026 — Draf Pengembangan Materi Pembelajaran (Agentika)
 
-Status: **DRAFT** (menunggu persetujuan sebelum menulis pelajaran baru di `content/learn/`). Diperbarui 25 Desember 2026.
+Status: **IMPLEMENTED** (25 Desember 2026 — 3 track baru 16 pelajaran + 4 stub `ai-basics` lepas `noindex` + 5 pelajaran `prompt-engineering-umkm` diekspansi + LP-6 `/learn-paths/06-ai-agents-dan-vibe-coding`).
 
 ## Audit inventaris `/learn` saat ini (47 pelajaran, 4 track)
 
