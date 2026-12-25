@@ -1,65 +1,112 @@
 ---
-title: 'Mengatur Pesan Ulang ke Supplier: Catat Waktu Pasok dan Syaratnya'
+title: 'Mengatur Pesan Ulang ke Supplier: Catat Waktu Pasok, Titik Pesan, dan Syaratnya'
 slug: 'kelola-supplier-restok-ai'
 category: 'ai-tutorial'
-tags: ['umkm', 'supplier', 'stok', 'ai-tutorial', 'bisnis']
+tags: ['umkm', 'supplier', 'stok', 'restok', 'operasional']
 date: '2026-10-28'
-updated: '2026-12-08'
+updated: '2026-12-25'
 author: 'Abraham Yusuf'
 authors: ['abraham-yusuf']
 published: true
-readingTime: 3
-wordCount: 548
+readingTime: 5
+wordCount: 1054
 language: 'id'
 difficulty: 'beginner'
-description: 'Bandingkan supplier dari catatan barang, waktu pasok, mutu, dan syarat transaksi; verifikasi harga dan ketersediaan sebelum membuat pesanan.'
+description: 'Kelola pesan ulang ke supplier: kartu riwayat pasok, rumus titik pesan ulang dengan buffer, bandingkan biaya total antar supplier, konfirmasi syarat, dan simulasi.'
 ---
 
-# Mengatur Pesan Ulang ke Supplier: Catat Waktu Pasok dan Syaratnya
+# Mengatur Pesan Ulang ke Supplier: Catat Waktu Pasok, Titik Pesan, dan Syaratnya
 
-Pemilik kedai yang mengandalkan satu bahan utama perlu tahu bukan hanya harga terakhir, tetapi juga berapa lama pesanan datang dan apakah kualitasnya konsisten. Pesan terlalu lambat dapat mengganggu layanan; memesan terlalu awal dapat menahan modal. Buat catatan supplier berdasarkan transaksi sendiri, simpan tanggal permintaan dan penerimaan, serta konfirmasi stok sebelum mengirim pembayaran. AI dapat membantu membandingkan catatan, tetapi penawaran, mutu, dan syarat tetap harus dicek langsung. Simpan bukti komunikasi agar perubahan jumlah atau waktu kirim tidak bergantung pada ingatan. Syarat terkini selalu dikonfirmasi sebelum transaksi.
+Pemilik kedai atau toko yang mengandalkan satu bahan utama perlu tahu bukan hanya harga terakhir, tetapi juga berapa lama pesanan datang, biaya kirimnya, dan konsistensi mutunya. Pesan terlalu lambat dapat menghentikan penjualan; memesan terlalu awal menahan modal dan memenuhi ruang simpan. Buat kartu supplier berdasarkan transaksi aktual, hitung titik pesan ulang dari pemakaian harian dan waktu pasok, lalu konfirmasi stok serta syarat terkini sebelum mengirim pembayaran.
 
 ## Yang akan kamu dapat
 
-- Format daftar supplier dan riwayat pembelian yang bisa diperiksa.
-- Cara mencatat rentang waktu pasok dan mutu barang.
-- Template pesan untuk mengonfirmasi pesanan sebelum membayar.
+- Format kartu supplier dan riwayat pembelian yang mudah diaudit.
+- Rumus sederhana titik pesan ulang (reorder point) + perbandingan biaya total 2 supplier.
+- Template konfirmasi pesanan, cek keamanan pembayaran, dan prompt AI anonim.
 
-Waktu praktik: 30–45 menit untuk menyiapkan tabel dan mencatat satu siklus pembelian.
+Waktu praktik: 30–45 menit untuk menyiapkan kartu supplier dan menghitung titik pesan ulang bahan utama.
 
 ## Buat kartu supplier dan riwayat order
 
-Catat nama usaha, kanal kontak, produk, satuan, tanggal tanya harga, tanggal pesan, tanggal barang diterima, biaya kirim, kondisi barang, dan syarat pembayaran yang disepakati. Beri tanggal pada harga karena harga dan ketersediaan dapat berubah. Jangan menyimpan kata sandi atau data pembayaran rahasia di tabel yang dibagikan tim.
+Catat nama usaha supplier, kanal kontak resmi, produk, satuan (kg, dus, pcs), tanggal tanya harga, tanggal pesan, tanggal barang diterima, waktu pasok aktual (selisih hari), harga satuan, ongkir, kondisi barang, dan syarat pembayaran (tunai/tempo). Beri tanggal pada setiap harga karena harga dan ketersediaan dapat berubah. Jangan menyimpan kata sandi atau data rekening sensitif di lembar kerja terbuka.
 
-| Produk | Supplier | Tanggal pesan | Diterima | Kondisi | Tindak lanjut |
-|---|---|---|---|---|---|
-| Bahan A | S-01 | tanggal transaksi | tanggal aktual | sesuai/perlu cek | konfirmasi stok |
+| Produk | Supplier | Tgl pesan | Tgl terima | Lead time | Kondisi | Tindak lanjut |
+|---|---|---|---|---:|---|---|
+| Bahan A (kg) | S-01 | 2 Nov | 5 Nov | 3 hari | Sesuai | Arsip bukti |
+| Bahan A (kg) | S-01 | 10 Nov | 14 Nov | 4 hari | 1 kemasan penyok | Catat & info supplier |
 
-Isi berdasarkan bukti pesanan dan penerimaan. Hindari menilai pemasok hanya dari satu transaksi.
+Isi berdasarkan bukti pesanan dan penerimaan nyata. Hindari menilai pemasok hanya dari satu transaksi.
 
-## Tentukan pesan ulang dan konfirmasi syarat
+## Hitung titik pesan ulang (reorder point) dengan buffer
 
-Gunakan titik pesan ulang dari catatan pemakaian dan waktu pasok aktual, lalu tambahkan pemeriksaan ketersediaan sebelum memesan. Konfirmasi satuan, jumlah, harga saat itu, biaya pengiriman, waktu kirim, kondisi barang, dan cara menyelesaikan ketidaksesuaian. Simpan persetujuan di kanal kerja yang disepakati.
+Agar tidak menebak kapan harus memesan, pakai rumus latihan:
+**Titik pesan ulang = (rata-rata pemakaian per hari × waktu pasok) + stok pengaman (buffer)**.
 
-Pesan contoh: “Mohon konfirmasi stok [produk] sebanyak [jumlah], harga dan satuannya, biaya kirim, perkiraan tanggal kirim, serta metode pembayaran. Saya akan meneruskan pesanan setelah detail cocok.” Jangan membayar hanya berdasarkan pesan yang belum terverifikasi jika ada perubahan rekening atau permintaan mendadak.
+Simulasi ilustratif (aritmetika, bukan data toko nyata): sebuah kedai memakai rata-rata **5 kg** bahan A per hari. Catatan 4 transaksi terakhir menunjukkan supplier S-01 mengirim dalam rentang **2–4 hari** (pakai batas atas **4 hari** agar lebih aman). Pemilik menetapkan buffer **2 hari pemakaian** (`5 × 2 = 10 kg`).
 
-## Simulasi ilustratif
+- Pemakaian selama waktu pasok: `5 kg × 4 hari = 20 kg`.
+- Stok pengaman (buffer): `10 kg`.
+- Titik pesan ulang: `20 + 10 = 30 kg` ✓.
 
-Ini simulasi, bukan penilaian supplier nyata. Catatan latihan menunjukkan satu supplier mengirim dalam rentang 2–4 hari pada beberapa order, sementara satu pengiriman datang lebih lambat. Pemilik memakai rentang tersebut untuk menandai ketidakpastian dan bertanya lebih awal sebelum stok menipis. Sumber: contoh cara membaca catatan; tidak membuktikan mutu atau performa supplier tertentu. Yang mungkin tidak berjalan: sampel kecil tidak mewakili periode ramai atau gangguan pengiriman.
+Artinya, saat stok menyentuh **30 kg**, pemilik mulai mengonfirmasi stok dan memesan — bukan menunggu rak kosong. Catatan penting: sampel kecil belum tentu mewakili lonjakan musim ramai atau gangguan ekspedisi, jadi tinjau ulang angka ini saat pola penjualan berubah.
 
-## Tinjau mutu dan alternatif
+## Bandingkan biaya total, bukan harga satuan saja
 
-Periksa barang saat diterima, catat jumlah dan kondisi, lalu hubungi supplier sesuai prosedur yang disepakati jika tidak cocok. Untuk bahan yang kritis, kenali alternatif yang memenuhi spesifikasi—bukan semata harga termurah. Bandingkan biaya total dan waktu ganti supplier; jangan memutuskan hanya dari satu selisih harga.
+Untuk bahan kritis, siapkan minimal satu alternatif yang memenuhi spesifikasi mutu. Bandingkan **biaya total sampai gudang** (harga × jumlah + ongkir + syarat minimum order) beserta waktu pasoknya.
 
-AI dapat merangkum tabel anonim, tetapi tidak boleh mengarang peringkat atau menganggap keterlambatan sekali sebagai pola. Tanyakan faktor yang belum tercatat dan verifikasi dengan dokumen.
+Simulasi perbandingan untuk pesanan **20 kg** bahan A:
 
-## Checklist pemesanan
+| Supplier | Harga/kg | Subtotal 20 kg | Ongkir | Total biaya | Biaya efektif/kg | Lead time |
+|---|---:|---:|---:|---:|---:|---|
+| S-01 | Rp48.000 | Rp960.000 | Rp40.000 | Rp1.000.000 | Rp50.000 | 3–4 hari |
+| S-02 | Rp50.000 | Rp1.000.000 | Rp0 (gratis) | Rp1.000.000 | Rp50.000 | 2 hari |
 
-- [ ] Harga, satuan, stok, ongkir, dan waktu kirim dikonfirmasi terkini.
-- [ ] Tanggal pesan dan penerimaan dicatat dari transaksi aktual.
-- [ ] Kondisi serta jumlah barang diperiksa saat datang.
-- [ ] Alternatif supplier memenuhi spesifikasi dan syarat yang jelas.
+Cek aritmetika: S-01 `20 × 48.000 + 40.000 = 960.000 + 40.000 = 1.000.000` (`÷ 20 = 50.000/kg` ✓); S-02 `20 × 50.000 + 0 = 1.000.000` (`÷ 20 = 50.000/kg` ✓). Meski harga satuan S-01 lebih murah Rp2.000/kg, biaya totalnya sama dan S-02 lebih cepat. Keputusan akhir tetap mempertimbangkan mutu, konsistensi, dan syarat pembayaran (tunai vs tempo).
+
+## Konfirmasi syarat dan cek keamanan sebelum membayar
+
+Sebelum mentransfer, konfirmasi tertulis: produk, satuan, jumlah, harga terkini, ongkir, perkiraan tanggal kirim, dan prosedur jika barang rusak/kurang.
+
+Template pesan:
+> “Mohon konfirmasi stok [produk] sebanyak [jumlah + satuan], harga saat ini, biaya kirim, perkiraan tanggal kirim, serta syarat pembayaran. Kami akan meneruskan pesanan setelah detail dan totalnya cocok.”
+
+Aturan keamanan: jika supplier mendadak mengirim nomor rekening berbeda dari catatan sebelumnya, **verifikasi lewat kanal telepon/kontak resmi lama** sebelum transfer. Jangan pernah membayar hanya karena pesan mendesak tanpa verifikasi.
+
+## Prompt AI untuk merangkum riwayat supplier (anonim)
+
+```text
+Kamu asisten pengadaan UMKM. Berikut tabel riwayat restok anonim
+(kode supplier, produk, qty, harga satuan, ongkir, tanggal pesan,
+tanggal terima, catatan mutu): [tempel data tanpa nama/rekening].
+
+Tugas:
+1. Hitung total biaya per order (qty × harga + ongkir) dan biaya efektif per unit.
+2. Hitung rentang lead time (min–maks hari) per kode supplier.
+3. Tandai baris dengan catatan mutu bermasalah atau data kosong.
+
+Aturan: jangan mengarang peringkat "supplier terbaik", jangan ubah nominal,
+dan tampilkan operasi hitungnya.
+```
+
+Verifikasi hasil AI dengan kalkulator dan catatan penerimaan asli.
+
+## Kesalahan umum
+
+- **Memesan baru saat stok habis** → kehilangan penjualan dan terpaksa beli harga eceran mahal.
+- **Melihat harga satuan tanpa ongkir/minimum order** → biaya efektif sebenarnya lebih mahal.
+- **Tidak mencatat tanggal pesan vs tanggal terima** → waktu pasok hanya berdasarkan ingatan.
+- **Langsung transfer ke rekening baru tanpa verifikasi** → risiko penipuan pengambilalihan akun.
+- **Bergantung penuh pada satu pemasok untuk bahan utama** → tidak punya cadangan saat pemasok libur/kosong.
+
+## Checklist pemesanan ulang
+
+- [ ] Titik pesan ulang (pemakaian × lead time + buffer) dicatat untuk bahan utama.
+- [ ] Harga, satuan, stok, ongkir, dan waktu kirim dikonfirmasi terkini sebelum order.
+- [ ] Perubahan rekening/syarat diverifikasi lewat kontak resmi sebelumnya.
+- [ ] Jumlah dan kondisi barang diperiksa saat datang sebelum menutup catatan/membayar penuh.
+- [ ] Ada minimal satu supplier alternatif yang memenuhi spesifikasi untuk bahan kritis.
 
 ## Sumber dan metode
 
-Simulasi hanya menggambarkan cara menghitung rentang dari catatan, bukan klaim harga atau layanan. Semua ketentuan pembelian harus dikonfirmasi pada supplier terkait pada tanggal transaksi. Diperbarui 8 Desember 2026. Bacaan terkait: [titik pesan ulang stok](/blog/kelola-stok-umkm-dengan-ai), [mencatat utang supplier](/blog/kelola-utang-supplier-ai), [jadwal produksi](/blog/jadwal-produksi-preorder-ai), dan [arus kas usaha](/blog/kelola-arus-kas-umkm-dengan-ai).
+Semua angka (`5 × 4 + 10 = 30 kg`; S-01 `960.000 + 40.000 = 1.000.000`; S-02 `1.000.000`) adalah simulasi aritmetika untuk menjelaskan cara hitung, bukan data harga pasar atau penilaian pemasok nyata. Syarat transaksi dan garansi mengikuti kesepakatan resmi dengan masing-masing supplier pada tanggal transaksi. Diperbarui 25 Desember 2026. Bacaan terkait: [kelola stok UMKM](/blog/kelola-stok-umkm-dengan-ai), [mencatat utang supplier](/blog/kelola-utang-supplier-ai), [stok yang lama tidak bergerak](/blog/kelola-stok-mati-ai), [jadwal produksi pre-order](/blog/jadwal-produksi-preorder-ai), dan [arus kas usaha](/blog/kelola-arus-kas-umkm-dengan-ai).
