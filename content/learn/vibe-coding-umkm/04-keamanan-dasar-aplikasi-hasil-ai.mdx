@@ -1,0 +1,74 @@
+---
+title: "Keamanan Dasar Aplikasi Hasil AI: API Key, Input, dan Data Pelanggan"
+order: 4
+authors: ["abraham-yusuf"]
+excerpt: "Lima celah keamanan paling sering muncul di aplikasi hasil vibe coding — dari API key bocor di frontend hingga database terbuka — dan cara memeriksanya."
+---
+
+## Cepat Jadi Bukan Berarti Otomatis Aman
+
+AI coding assistant sangat mahir membuat aplikasi yang *tampak* bekerja dengan mulus. Namun, secara default AI sering mengambil jalan pintas agar prototipe cepat jalan: menaruh kunci API langsung di kode browser, mematikan aturan keamanan database, atau menerima input pengguna tanpa validasi. Jika aplikasi itu hanya dibuka di laptop pribadimu, dampaknya kecil; begitu dipublikasikan ke internet, celah tersebut bisa langsung dimanfaatkan bot otomatis dalam hitungan menit.
+
+## Yang Akan Kamu Pelajari
+
+- 5 celah keamanan paling umum pada kode hasil AI dan cara memeriksanya.
+- Perbedaan kode *frontend* (terlihat semua orang) vs *backend* (rahasia).
+- Prompt audit keamanan mandiri sebelum publikasi.
+
+## 5 Celah Keamanan Paling Sering di Aplikasi Vibe Coding
+
+| # | Celah Umum | Dampaknya | Aturan Perbaikan |
+|---|---|---|---|
+| 1 | **API Key ditulis di kode frontend (HTML/JS browser)** | Siapa pun bisa buka *View Source*, mencuri API key, dan menghabiskan saldo API kamu | Simpan kunci hanya di *environment variables* server/backend (`.env` di server, jangan pernah di repo publik) |
+| 2 | **File `.env` ikut ter-upload ke GitHub publik** | Bot pemindai GitHub mencuri kunci dalam hitungan menit | Pastikan `.env` terdaftar di `.gitignore` sebelum `git add` pertama |
+| 3 | **Database/Storage tanpa aturan akses (mis. Firebase/Supabase terbuka)** | Siapa pun bisa membaca atau menghapus seluruh data pesanan/pelanggan | Aktifkan *Row Level Security (RLS)* atau aturan baca/tulis berbasis login |
+| 4 | **Tidak ada validasi input di server** | Pengguna bisa mengirim harga negatif (`-10000`) atau skrip berbahaya (XSS) | Validasi tipe, rentang angka, dan sanitasi teks di sisi server & frontend |
+| 5 | **Menyimpan data sensitif pelanggan di aplikasi latihan** | Kebocoran nomor HP, alamat, atau transaksi usaha | Untuk alat latihan/vibe coding, pakai data anonim atau simpan lokal di browser saja |
+
+## Pahami Batas Frontend vs Backend dalam 1 Menit
+
+- **Frontend (Browser):** semua HTML, CSS, dan JavaScript yang jalan di browser pengunjung bersifat **100% publik**. Jangan pernah menaruh rahasia (password admin, API key OpenAI/Gemini, token pembayaran) di sana.
+- **Backend / Serverless Function:** kode yang jalan di server (misalnya Cloudflare Workers, Vercel Functions, atau API server) dan tidak bisa dilihat isinya oleh pengunjung. Di sinilah kunci rahasia dan pengecekan izin tinggal.
+
+Jika alat UMKM kamu **tidak butuh memanggil API berbayar** (misalnya kalkulator HPP, generator pesan WA, atau katalog statis), membuatnya 100% statis tanpa backend justru **paling aman** karena tidak ada kunci rahasia maupun database yang bisa dibobol.
+
+## Prompt Audit Keamanan Sebelum Deploy
+
+Sebelum memublikasikan kode hasil AI, jalankan prompt review ini di sesi baru:
+
+```text
+Tinjau kode aplikasi ini khusus untuk audit keamanan dasar (jangan ubah
+fitur atau desain dulu). Periksa 5 hal berikut dan jawab "AMAN" atau
+"PERLU PERBAIKAN" dengan baris kodenya:
+1. Apakah ada API key, token, atau password tertulis langsung (hardcoded)?
+2. Apakah ada penggunaan innerHTML / eksekusi teks mentah dari input user (risiko XSS)?
+3. Apakah angka input (harga, qty, persen) sudah divalidasi dari nilai negatif/NaN/0?
+4. Apakah ada data pribadi pelanggan yang dikirim ke pihak ketiga tanpa perlu?
+5. Apakah file sensitif (.env) sudah dikecualikan di .gitignore?
+```
+
+## Simulasi Ilustratif: Checklist Audit 1 File Prototipe
+
+Pada simulasi pemeriksaan 5 poin di atas terhadap draf aplikasi form order:
+- Poin 1 (`hardcoded key`): **1 temuan** (webhook URL rahasia ditulis langsung di file HTML) → dipindahkan ke fungsi serverless.
+- Poin 2 (`innerHTML`): **1 temuan** (nama produk dirender dengan `innerHTML`) → diganti ke `textContent`.
+- Poin 3–5: **3 poin aman**.
+
+Total `2 temuan diperbaiki + 3 aman = 5 poin diperiksa` ✓ sebelum aplikasi dibagikan ke tim.
+
+## Kesalahan Umum
+
+- **Mengira "tautan tidak saya sebar ke mana-mana" berarti aman** → URL publik tetap bisa ditemukan crawler atau tersebar lewat pesan terusan.
+- **Menaruh password admin di kode JavaScript (`if (pass === "12345")`)** → siapa pun bisa membacanya lewat Inspect Element dalam 5 detik.
+- **Mengabaikan peringatan keamanan dari penyedia hosting/database**.
+
+## Checklist
+
+- [ ] Tidak ada API key, token, atau password di kode frontend maupun repo GitHub.
+- [ ] `.env` masuk `.gitignore` dan rahasia hanya disimpan di pengaturan environment hosting.
+- [ ] Input pengguna divalidasi dan tidak dirender mentah lewat `innerHTML`.
+- [ ] Data sensitif pelanggan tidak ditaruh di prototipe latihan tanpa kontrol akses memadai.
+
+## Sumber dan Metode
+
+Simulasi audit (`2 + 3 = 5 poin`) adalah ilustrasi proses review sebelum publikasi. Untuk referensi standar keamanan web yang lebih lengkap, rujuk [OWASP Top Ten](https://owasp.org/www-project-top-ten/) (diakses 25 Desember 2026). Lihat juga [Cakap AI & Data Privasi](/blog/cakap-ai-dan-data-privasi-umkm-ai) dan [Mengelola Banyak Akun & Kanal Usaha](/blog/kelola-banyak-akun-kanal-usaha-ai).

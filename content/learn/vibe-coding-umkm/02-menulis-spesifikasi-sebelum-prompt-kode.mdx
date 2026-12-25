@@ -1,0 +1,75 @@
+---
+title: "Menulis Spesifikasi 1 Halaman Sebelum Prompt Kode"
+order: 2
+authors: ["abraham-yusuf"]
+excerpt: "Cara menyusun spesifikasi 1 halaman (tujuan, input, rumus, edge cases, dan tampilan) sebelum meminta AI menulis kode agar hasil rapi dan sesuai kebutuhan usaha."
+---
+
+## Kenapa Prompt Kode Sering Menghasilkan Aplikasi Berantakan?
+
+Ketika kamu meminta AI *"bikinkan kalkulator harga jual UMKM"*, AI akan menebak semuanya sendiri: mata uangnya, apakah ada biaya ongkir, bagaimana pembulatan harga, hingga warna tombolnya. Akibatnya, kamu menghabiskan 10 putaran revisi untuk memperbaiki hal-hal yang sejak awal tidak pernah kamu jelaskan.
+
+Solusinya sederhana: habiskan **10 menit menulis spesifikasi 1 halaman** sebelum mengetik prompt pertama.
+
+## Yang Akan Kamu Pelajari
+
+- Template spesifikasi 5 blok untuk alat internal UMKM.
+- Cara menuliskan rumus hitung dan *edge case* (kasus pinggiran) dengan angka contoh.
+- Contoh prompt awal yang menghasilkan prototipe bersih di percobaan pertama.
+
+## Template Spesifikasi 1 Halaman (5 Blok)
+
+1. **Tujuan & Pengguna (1–2 kalimat):** alat ini dipakai siapa dan menyelesaikan satu tugas apa.
+2. **Input (Daftar Field):** nama input, tipe data (angka/teks/pilihan), nilai default, dan batas valid (mis. angka harus `≥ 0`).
+3. **Aturan Hitung / Logika (dengan Contoh Angka):** tulis rumus eksplisit plus 1 contoh hitung benar supaya AI bisa sekaligus memverifikasi logikanya.
+4. **Output & Aksi:** apa yang tampil di layar (mis. ringkasan angka + tombol salin teks / ekspor CSV).
+5. **Yang TIDAK Termasuk (Batas Ruang Lingkup):** cegah AI menambahkan fitur tidak perlu (mis. *"tanpa login, tanpa database server, cukup satu file HTML/JS"*).
+
+## Simulasi Ilustratif: Spec Kalkulator Margin & Harga Jual
+
+Contoh spesifikasi siap pakai untuk kalkulator harga produk:
+- **Tujuan:** membantu pemilik toko menghitung harga jual dan kontribusi per unit.
+- **Input:** `biaya_bahan` (angka ≥ 0), `biaya_kemasan` (angka ≥ 0), `biaya_admin_persen` (0–50%), `target_margin_rupiah` (angka ≥ 0).
+- **Rumus:**
+  - `modal_dasar = biaya_bahan + biaya_kemasan`
+  - `harga_sebelum_admin = modal_dasar + target_margin_rupiah`
+  - `harga_jual = harga_sebelum_admin / (1 - biaya_admin_persen / 100)`
+- **Contoh uji wajib (untuk dicek di aplikasi):**
+  - `biaya_bahan = 20.000`, `biaya_kemasan = 2.000` → `modal_dasar = 22.000` ✓.
+  - `target_margin_rupiah = 14.000` → `harga_sebelum_admin = 36.000` ✓.
+  - `biaya_admin_persen = 10%` → `harga_jual = 36.000 / 0,9 = 40.000` ✓ (biaya admin 10% dari 40.000 = 4.000; bersih diterima `40.000 − 4.000 − 22.000 = 14.000` ✓).
+- **Edge cases:** jika `biaya_admin_persen >= 100`, tampilkan pesan error *"Biaya admin harus di bawah 100%"* dan jangan membagi dengan nol.
+- **Batas:** 1 file HTML mandiri, responsif di HP, tanpa library berbayar, tanpa login.
+
+## Contoh Prompt Awal Berbasis Spec
+
+```text
+Bangun aplikasi web 1 file HTML (dengan CSS dan JavaScript inline) sesuai
+spesifikasi berikut: [tempel 5 blok spec di atas].
+
+Syarat tambahan:
+1. Format angka dalam Rupiah (pemisah ribuan titik).
+2. Tampilkan rincian perhitungan langkah demi langkah di bawah hasil utama.
+3. Sertakan tombol "Isi Contoh" yang otomatis mengisi angka contoh uji
+   (20.000, 2.000, 14.000, 10%) agar saya bisa langsung memverifikasi
+   hasil Rp40.000.
+4. Jangan menambahkan backend, login, atau dependensi eksternal.
+```
+
+Tombol **"Isi Contoh"** adalah trik praktis: dalam 1 klik, kamu langsung bisa mencocokkan angka di layar dengan hitungan manualmu.
+
+## Kesalahan Umum
+
+- **Lupa menyebut contoh angka uji** → AI memakai rumus margin vs markup yang tertukar tanpa ketahuan.
+- **Minta semua fitur sekaligus (dashboard + PDF + login + WA)** → hasil setengah jadi dan penuh bug.
+- **Tidak membatasi stack teknologi** → AI membuat proyek dengan 40 paket library padahal cukup 1 file HTML sederhana.
+
+## Checklist
+
+- [ ] Spesifikasi memuat 5 blok (tujuan, input, rumus + contoh angka, output, batas).
+- [ ] Minimal ada 1 kasus pinggiran (*edge case*) seperti input kosong atau angka 0.
+- [ ] Contoh angka uji sudah dihitung manual sebelum diberikan ke AI.
+
+## Sumber dan Metode
+
+Contoh kalkulator (`20.000 + 2.000 + 14.000 = 36.000`; `36.000 ÷ 0,9 = 40.000`; bersih `40.000 − 4.000 − 22.000 = 14.000`) adalah simulasi aritmetika latihan. Bacaan terkait: [Promo & Volume Kritis UMKM](/blog/promo-diskon-umkm-ai) dan [Prompt Engineering Fundamentals](/learn/ai-basics/prompt-engineering-fundamentals).

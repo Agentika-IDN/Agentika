@@ -1,0 +1,65 @@
+---
+title: "Deploy Tools Internal UMKM Gratis/Murah dan Cara Merawatnya"
+order: 5
+authors: ["abraham-yusuf"]
+excerpt: "Cara memublikasikan alat web internal UMKM ke Cloudflare Pages, Vercel, atau GitHub Pages dengan biaya minimal, lengkap dengan domain, pembaruan, dan backup."
+---
+
+## Dari Laptop ke HP Tim dalam 10 Menit
+
+Alat kalkulator HPP atau katalog web yang hanya tersimpan di laptopmu tidak akan dipakai rutin oleh staf. Supaya mudah dibuka dari HP kasir atau admin, kamu perlu memublikasikannya (*deploy*) ke layanan hosting statis. Kabar baiknya: untuk web statis dan tools internal ringan UMKM, banyak platform modern menyediakan paket gratis (*free tier*) yang sudah dilengkapi HTTPS otomatis.
+
+## Yang Akan Kamu Pelajari
+
+- Perbandingan 3 opsi hosting populer (Cloudflare Pages, Vercel, GitHub Pages).
+- Alur deploy bersih lewat GitHub (supaya setiap pembaruan otomatis terbit).
+- Rutinitas perawatan ringan agar alat tidak rusak saat dipakai tim.
+
+## Memilih Tempat Deploy untuk Tools UMKM
+
+| Platform | Cocok Untuk | Kelebihan Utama | Catatan Penting |
+|---|---|---|---|
+| **GitHub Pages** | Web statis murni (HTML/CSS/JS), kalkulator internal, profil | Sangat sederhana, langsung dari repo GitHub | Khusus situs statis (tanpa backend server) |
+| **Cloudflare Pages** | Web statis, katalog cepat, atau proyek Next.js/Workers | CDN global cepat, mendukung fungsi serverless ringan | Periksa batas kuota gratis terkini di dokumentasi resmi |
+| **Vercel** | Aplikasi Next.js / React / prototipe dari v0 | Preview URL otomatis untuk setiap perubahan (PR) | Perhatikan aturan penggunaan komersial pada paket gratis |
+
+Aturan praktis: selalu periksa halaman harga dan ketentuan penggunaan komersial masing-masing platform sebelum dipakai untuk operasional toko.
+
+## Alur Deploy Aman (5 Langkah)
+
+1. **Siapkan Repo GitHub:** simpan kode proyekmu di repositori GitHub (pilih **Private** bila berisi aturan internal toko).
+2. **Cek `.gitignore` & Keamanan:** pastikan tidak ada file `.env` atau data pelanggan mentah yang ikut ter-commit.
+3. **Hubungkan ke Platform Hosting:** pilih repo di Cloudflare Pages atau Vercel, atur perintah build (atau langsung folder statis jika cuma HTML/CSS/JS).
+4. **Uji di URL Preview Dulu:** buka tautan dari HP dan laptop, jalankan ulang seluruh kasus uji dari Lesson 3.
+5. **Pasang Subdomain (Opsional):** misalnya `tools.namatoko.com` agar mudah diingat tim.
+
+## Simulasi Ilustratif: Perbandingan Biaya Operasional Tahunan
+
+Ini simulasi perkiraan biaya infrastruktur ringan (bukan harga tetap; cek tarif terkini):
+- Hosting web statis (paket gratis sesuai syarat platform): **Rp0/tahun**.
+- 1 nama domain `.id` / `.com` (opsional, misalnya Rp200.000/tahun): **Rp200.000/tahun**.
+- Total biaya infrastruktur dasar: `0 + 200.000 = Rp200.000/tahun` (atau sekitar `200.000 ÷ 12 ≈ Rp16.667/bulan` ✓).
+
+Jika belum butuh domain khusus, kamu bahkan bisa mulai dari subdomain bawaan platform (`*.pages.dev` atau `*.vercel.app`) dengan biaya awal Rp0 untuk uji coba internal.
+
+## Cara Merawat Tools Agar Tidak Jadi "Proyek Terbengkalai"
+
+- **Tulis `README.md` singkat (10 baris):** jelaskan alat ini untuk apa, di mana kode disimpan, dan cara memperbarui daftar harga/produk.
+- **Perubahan lewat cabang/preview dulu:** jangan langsung mengedit kode produksi saat jam operasional ramai.
+- **Jadwalkan cek 3 bulan sekali:** pastikan tautan masih hidup, rumus harga/ongkir masih sesuai tarif terkini, dan tidak ada data usang.
+
+## Kesalahan Umum
+
+- **Upload file manual tanpa Git** → saat laptop rusak, kode sumber terbaru hilang dan tidak bisa diedit lagi.
+- **Memublikasikan repo yang berisi data pelanggan ke GitHub Public** → data langsung terindeks dan terbuka untuk umum.
+- **Lupa memperbarui konstanta di kode (mis. tarif admin marketplace berubah dari 8% ke 10%)** → staf memakai angka usang tanpa sadar.
+
+## Checklist
+
+- [ ] Kode tersimpan di repo Git (Private jika internal) tanpa file rahasia.
+- [ ] Sudah diuji di HP dan desktop setelah deploy (status 200, tombol & hitungan benar).
+- [ ] Ada catatan singkat (`README.md`) tentang cara memperbarui angka/tarif di kemudian hari.
+
+## Sumber dan Metode
+
+Simulasi biaya domain (`200.000 ÷ 12 ≈ 16.667/bulan`) adalah angka ilustrasi, bukan penawaran harga registrar. Untuk ketentuan paket gratis dan panduan deploy terkini, periksa dokumentasi resmi [Cloudflare Pages Docs](https://developers.cloudflare.com/pages/) atau [GitHub Pages Docs](https://docs.github.com/en/pages) (diakses 25 Desember 2026). Lihat juga [Bikin Landing Page Tanpa Coding](/learn/no-code-tools/02-landing-page-tanpa-coding).
