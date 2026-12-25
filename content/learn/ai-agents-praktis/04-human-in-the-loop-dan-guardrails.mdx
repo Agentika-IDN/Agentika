@@ -1,0 +1,75 @@
+---
+title: "Human-in-the-Loop dan Guardrails: Menjaga AI Agent Tetap Aman"
+order: 4
+authors: ["abraham-yusuf"]
+excerpt: "Cara memasang pagar pengaman (guardrails) dan titik persetujuan manusia pada AI agent bisnis: cegah halusinasi harga, kebocoran data, dan aksi di luar batas."
+---
+
+## Otonomi Tanpa Pagar = Risiko Operasional
+
+Di demo media sosial, AI agent sering ditampilkan bekerja 100% sendiri tanpa sentuhan manusia. Di bisnis nyata, satu kesalahan harga, satu janji refund tanpa dasar, atau satu pesan salah kirim bisa menghapus keuntungan seminggu dan merusak reputasi toko.
+
+Karena itu, prinsip utama agent bisnis di 2026 adalah **otonomi terukur**: otomatisasi persiapan (membaca, merangkum, mengecek, menyusun draf), tetapi pasang **guardrails** dan **Human-in-the-Loop (HITL)** di setiap titik yang menyentuh uang, janji layanan, atau data pribadi.
+
+## Yang Akan Kamu Pelajari
+
+- Tiga lapisan *guardrails*: input, proses/tool, dan output.
+- Matriks keputusan titik persetujuan manusia (HITL).
+- Cara membuat log audit sederhana dan tombol matikan cepat (*kill switch*).
+
+## Tiga Lapisan Guardrails untuk Agent UMKM
+
+### 1. Pagar Input (Sebelum AI Membaca)
+- Hapus atau samarkan data sensitif (nomor rekening, KTP, kata sandi) sebelum dikirim ke API model eksternal.
+- Batasi panjang input agar pesan super panjang/spam tidak menghabiskan kuota token.
+
+### 2. Pagar Proses & Tool (Saat AI Bekerja)
+- **Daftar izin ketat (*allowlist*):** agent hanya melihat tool yang benar-benar dibutuhkan tugas itu.
+- **Batas langkah (*max steps*):** batasi misalnya maksimal 3–5 pemanggilan tool per satu permintaan agar tidak terjadi *infinite loop*.
+- **Validasi kode/rumus:** perhitungan total harga, diskon, dan stok dilakukan oleh rumus spreadsheet atau fungsi kode — bukan oleh hitungan mental teks LLM.
+
+### 3. Pagar Output (Sebelum Hasil Dipakai)
+- Cek otomatis apakah teks balasan mengandung kata terlarang (misalnya janji "pasti sampai besok", "garansi uang kembali 100%" jika toko tidak punya kebijakan itu).
+- Wajibkan persetujuan klik manusia untuk aksi eksternal.
+
+## Matriks Titik Persetujuan Manusia (HITL)
+
+| Jenis Aksi Agent | Otomatis Penuh? | Mekanisme Pengaman |
+|---|---|---|
+| Merangkum catatan internal / klasifikasi tiket | Boleh | Cek sampel mingguan |
+| Mencatat baris ke tab `Draft_Order` | Boleh | Status awal selalu `Pending`, belum memotong stok final |
+| Mengirim balasan harga/promo ke pelanggan | **Tidak (awal)** | Mode draf → staf baca & klik Kirim |
+| Memberi diskon, refund, atau ubah jadwal kirim | **Tidak** | Wajib eskalasi ke pemilik |
+| Mengubah data master harga / transfer dana | **Dilarang untuk agent** | Sepenuhnya manual oleh pemilik |
+
+## Simulasi Ilustratif: Audit Mingguan Log Guardrail
+
+Ini simulasi pencatatan operasional, bukan data sistem nyata. Dalam satu minggu, mini-agent toko memproses **120 permintaan**:
+- **108 permintaan** lolos guardrail dan drafnya disetujui staf tanpa perubahan besar.
+- **9 permintaan** ditahan guardrail karena skor keyakinan rendah / produk ambigu → staf menangani manual.
+- **3 permintaan** ditolak guardrail output (1 mencoba menebak ongkir luar kota tanpa data, 2 mengandung permintaan refund yang memicu eskalasi).
+
+Cek total: `108 + 9 + 3 = 120 permintaan` ✓. Tanpa guardrail, 3 kasus berisiko itu bisa langsung terkirim ke pelanggan. Dengan guardrail dan log audit, ketiganya tertangkap sebelum keluar dan menjadi bahan perbaikan prompt minggu berikutnya.
+
+## Siapkan Kill Switch (Tombol Matikan Cepat)
+
+Setiap alur agent wajib punya satu saklar mati cepat (di n8n/Make cukup matikan *Active toggle*) yang bisa diakses pemilik dari HP. Kapan harus mematikan agent segera?
+- Saat katalog harga sedang berubah besar (promo musiman/lebaran).
+- Saat ditemukan 2 kesalahan beruntun pada jenis kasus yang sama.
+- Saat penyedia API mengalami gangguan atau biaya harian melonjak di atas batas.
+
+## Kesalahan Umum
+
+- **Mengandalkan kalimat "jangan berbohong" di prompt sebagai satu-satunya pengaman** → LLM tetap probabilistik; pagar harus ada di arsitektur & persetujuan manusia.
+- **Tidak mencatat log pemanggilan tool** → saat ada salah draf, pemilik tidak tahu apakah sumber datanya yang salah atau prompt-nya.
+- **Persetujuan manusia jadi formalitas ("klik setuju semua tanpa baca")** → buat tampilan ringkasan singkat (3–4 baris) agar staf benar-benar membaca sebelum menyetujui.
+
+## Checklist
+
+- [ ] Pagar input, batas langkah tool, dan validasi hitungan di luar LLM sudah diterapkan.
+- [ ] Aksi kirim pesan keluar, diskon, dan refund berada di belakang persetujuan manusia.
+- [ ] Log audit mingguan dan tombol matikan cepat (*kill switch*) siap dipakai.
+
+## Sumber dan Metode
+
+Angka log (`108 + 9 + 3 = 120`) adalah simulasi ilustratif, bukan statistik alat tertentu. Prinsip keamanan aplikasi LLM dan risiko prompt injection dapat dirujuk pada dokumen terbuka [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-models/) (diakses 25 Desember 2026). Lihat juga [Safety untuk AI Agent](/learn/ai-basics/ai-agents-safety) dan [Cakap AI & Data Privasi](/blog/cakap-ai-dan-data-privasi-umkm-ai).

@@ -1,0 +1,80 @@
+---
+title: "Membangun Mini-Agent Tanpa Coding dengan n8n atau Make"
+order: 3
+authors: ["abraham-yusuf"]
+excerpt: "Panduan langkah demi langkah merancang mini-agent operasional (triage pesan, ekstraksi order, dan draf balasan) menggunakan tool visual seperti n8n atau Make."
+---
+
+## Mulai dari Mini-Agent, Bukan Sistem Serba Bisa
+
+Kamu tidak perlu menulis ratusan baris kode Python untuk mencoba pola AI agent. Tool otomasi visual seperti **n8n** (yang punya node AI Agent bawaan) atau **Make** memungkinkan kamu merangkai pemicu, model AI, dan tool sederhana seperti Google Sheets dalam satu kanvas.
+
+Kunci keberhasilan di usaha kecil adalah ruang lingkup sempit: bangun **mini-agent satu tugas** (misalnya menyortir pesan masuk dan menyiapkan draf), uji pada 20 contoh nyata yang dianonimkan, baru pakai harian.
+
+## Yang Akan Kamu Pelajari
+
+- Arsitektur mini-agent 5 node untuk triage pesan & ekstraksi order.
+- Cara menulis instruksi sistem (*system prompt*) dengan keluaran JSON terstruktur.
+- Simulasi pengujian 20 pesan sebelum alur dinyalakan.
+
+## Arsitektur Mini-Agent 5 Node
+
+Gunakan pola berikut di n8n atau Make:
+
+1. **Trigger (Pemicu):** Pesan baru masuk dari formulir web, email order, atau webhook chat.
+2. **Pre-filter (Aturan Sederhana):** Buang spam atau pesan kosong sebelum menyentuh AI (hemat biaya).
+3. **AI Agent / LLM Node (dengan Tool Baca):**
+   - Membaca pesan masuk.
+   - Memanggil tool `cari_produk` di Google Sheets untuk mencocokkan nama barang dan harga resmi.
+   - Menghasilkan keluaran terstruktur: `kategori` (`tanya_stok`, `order_baru`, `komplain`, `lainnya`), `item`, `qty`, `perlu_konfirmasi`, dan `draf_balasan`.
+4. **Router (Percabangan):**
+   - Jika `komplain` → langsung tandai prioritas tinggi untuk pemilik (tanpa balasan otomatis).
+   - Jika `order_baru` → simpan ke tab `Order_Pending` di Google Sheets.
+5. **Notifikasi ke Staf (Human-in-the-Loop):** Kirim ringkasan + draf balasan ke kanal internal staf/pemilik untuk diperiksa lalu dikirim manual.
+
+## Contoh System Prompt untuk Node Agent
+
+```text
+Kamu asisten triage pesan toko. Tugasmu mengklasifikasikan pesan masuk
+dan menyiapkan draf balasan berdasarkan data dari tool `cari_produk`.
+
+Aturan wajib:
+1. Harga dan ketersediaan HANYA boleh diambil dari hasil tool `cari_produk`.
+2. Jika produk tidak ditemukan atau jumlah tidak jelas, isi `perlu_konfirmasi: true`
+   dan jangan menebak harga.
+3. Jika pesan mengandung keluhan barang rusak, refund, atau nada marah,
+   set kategori = "komplain" dan kosongkan draf balasan otomatis.
+4. Keluarkan hasil dalam format JSON sesuai skema yang ditentukan.
+```
+
+## Simulasi Ilustratif: Uji Coba 20 Pesan Sebelum Live
+
+Ini simulasi proses uji coba, bukan hasil benchmark tool tertentu. Sebelum menyalakan mini-agent, pemilik menyiapkan **20 contoh pesan** historis (nama & nomor HP sudah dihapus):
+- **14 pesan** terklasifikasi tepat dan draf balasannya siap pakai langsung.
+- **4 pesan** punya singkatan produk lokal yang tidak cocok dengan nama di Sheets → agent menandai `perlu_konfirmasi: true` (aman, tidak mengarang).
+- **2 pesan** keliru kategori (komplain halus dikira tanya biasa) → pemilik menambahkan 2 contoh kasus ke prompt dan memperketat kata kunci eskalasi.
+
+Cek total: `14 + 4 + 2 = 20 pesan` ✓. Tingkat siap pakai awal `14 ÷ 20 = 70%`, aman tertahan `4 ÷ 20 = 20%`, dan error yang diperbaiki `2 ÷ 20 = 10%` ✓. Setelah revisi prompt, 20 pesan yang sama diuji ulang sampai error komplain menjadi `0`.
+
+## Aturan Fallback Saat AI Error atau Kuota Habis
+
+Layanan AI bisa mengalami *rate limit* atau gangguan jaringan. Di n8n/Make, selalu pasang cabang **Error Handler**:
+- Jika node AI gagal merespons dalam 15 detik, teruskan pesan asli langsung ke daftar antrean manual staf dengan label `[AI_OFFLINE]`.
+- Jangan biarkan pesan pelanggan hilang diam-diam hanya karena error API.
+
+## Kesalahan Umum
+
+- **Membiarkan agent langsung membalas pelanggan tanpa mode draf di minggu pertama** → kesalahan kecil langsung terlihat publik.
+- **Tidak membatasi jumlah iterasi tool (*max iterations*)** → agent bisa berputar memanggil tool berulang kali dan menghabiskan kredit.
+- **Menyimpan kunci API langsung di teks prompt** → kunci harus disimpan di fitur *Credentials* resmi platform.
+
+## Checklist
+
+- [ ] Alur punya pre-filter sebelum memanggil AI.
+- [ ] Keluaran AI memakai format terstruktur (JSON) dengan field `perlu_konfirmasi`.
+- [ ] Ada cabang eskalasi khusus untuk komplain dan cabang fallback saat AI error.
+- [ ] Sudah diuji pada minimal 15–20 contoh pesan anonim sebelum aktif.
+
+## Sumber dan Metode
+
+Simulasi pengujian (`14 + 4 + 2 = 20`) adalah ilustrasi metode validasi sebelum produksi, bukan klaim akurasi n8n/Make. Fitur node AI berubah mengikuti pembaruan masing-masing platform — periksa dokumentasi resmi [n8n AI Documentation](https://docs.n8n.io/advanced-ai/) (diakses 25 Desember 2026). Lihat juga [Workflow Otomatis dengan Make.com & Zapier](/learn/ai-automation/04-workflow-otomatis-make-zapier) dan [10 Prompt Chat → Data Order](/blog/10-prompt-chat-ke-data-order).

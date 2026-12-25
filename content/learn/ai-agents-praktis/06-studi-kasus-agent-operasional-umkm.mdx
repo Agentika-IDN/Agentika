@@ -1,0 +1,70 @@
+---
+title: "Studi Kasus Simulasi: Agent Asisten Admin Pesanan UMKM"
+order: 6
+authors: ["abraham-yusuf"]
+excerpt: "Simulasi end-to-end membangun mini-agent asisten admin pesanan: alur data, tool baca, guardrails, perhitungan waktu & biaya, serta hal yang tetap manual."
+---
+
+## Menggabungkan Semua Konsep dalam Satu Skenario
+
+Di lima pelajaran sebelumnya, kita membahas kapan memakai agent, cara kerja MCP/tool calling, arsitektur mini-agent di n8n/Make, pagar pengaman (*human-in-the-loop*), serta perhitungan biaya dan evaluasi. Sekarang kita gabungkan semuanya dalam satu **simulasi ilustratif** (bukan data toko nyata) untuk usaha ritel kecil dengan 2 kanal penjualan (WhatsApp + 1 marketplace).
+
+## Kondisi Awal Simulasi
+
+- Volume: rata-rata **40 chat masuk/hari** (25 pertanyaan umum/stok, 10 pesanan baru via chat, 5 pertanyaan pengiriman/komplain).
+- Masalah utama: staf sering bolak-balik membuka tab katalog, tab stok, dan chat untuk mengetik balasan serupa, sehingga pesanan masuk sering terlambat dicatat ke lembar order.
+- Tujuan terukur: memotong waktu persiapan draf dan pencatatan order baru, **tanpa** membiarkan AI mengirim balasan atau memotong stok final secara otomatis.
+
+## Desain Sistem (4 Komponen)
+
+1. **Sumber Kebenaran Tunggal (Google Sheets):**
+   - Tab `Katalog_Stok` (SKU, nama produk, varian, harga resmi, stok tersedia).
+   - Tab `Order_Pending` (ID sementara, kanal, item, qty, status = `Menunggu_Konfirmasi`).
+2. **Tool yang Diberikan ke Agent (via n8n / MCP):**
+   - `cari_katalog_stok(kata_kunci)` — *read-only*.
+   - `simpan_order_pending(data_json)` — *write terbatas* (hanya bisa menambah baris di tab `Order_Pending`, tidak bisa menghapus atau mengubah stok).
+3. **Aturan Guardrail:**
+   - Pesan dengan kata kunci rusak, salah kirim, refund, atau nada marah langsung masuk antrean **Eskalasi Pemilik** tanpa lewat draf otomatis.
+   - Jika produk ambigu atau stok < qty diminta, agent wajib mengisi `perlu_konfirmasi: true`.
+4. **Titik Manusia (HITL):**
+   - Staf memeriksa draf balasan + baris `Order_Pending` tiap 30–60 menit, lalu menekan Kirim dan memindahkan order lunas ke tab `Order_Aktif`.
+
+## Simulasi Angka: Alur 40 Pesan dalam 1 Hari
+
+Cek distribusi 40 pesan masuk pada hari simulasi:
+- **18 pesan** tanya harga/stok standar → agent memanggil `cari_katalog_stok`, menyusun draf akurat → staf cek & kirim.
+- **7 pesan** tanya produk dengan istilah tidak baku → agent menandai `perlu_konfirmasi: true` → staf jawab manual.
+- **10 pesan** pesanan baru → agent mengekstrak item/qty ke `Order_Pending` + draf konfirmasi (tanpa menebak status bayar) → staf verifikasi bukti transfer & konfirmasi.
+- **5 pesan** keluhan/status pengiriman → router langsung mengeskalasi ke pemilik/staf senior.
+
+Cek total: `18 + 7 + 10 + 5 = 40 pesan` ✓.
+Perhatikan bahwa **tidak satu pun** dari 40 pesan itu terkirim otomatis tanpa mata manusia, namun `18 + 10 = 28 pesan` (**70%**) sudah disiapkan draf dan datanya secara terstruktur ✓.
+
+## Estimasi Biaya dan Evaluasi Mingguan
+
+Dengan asumsi simulasi **40 pesan/hari** (25 hari kerja = `40 × 25 = 1.000 eksekusi/bulan` ✓), rata-rata `2.000` input token dan `400` output token per eksekusi:
+- Input bulanan: `2.000.000 token` (2 juta).
+- Output bulanan: `400.000 token` (0,4 juta).
+- Pada tarif ilustrasi `$0,50/1M input` & `$1,50/1M output`: `2 × $0,50 + 0,4 × $1,50 = $1,00 + $0,60 = $1,60/bulan` (di luar biaya hosting n8n/Make bila berbayar) ✓.
+
+Setiap Jumat sore (15 menit), pemilik meninjau log:
+1. Berapa draf yang harus diedit total oleh staf? (Jika > 20%, perbaiki prompt atau rapikan nama SKU di katalog).
+2. Apakah ada pesan komplain yang lolos dari router eskalasi? (Target: `0`).
+3. Apakah semua baris `Order_Pending` sudah ditutup atau dibatalkan?
+
+## Hal yang Sengaja Tetap Manual
+
+- Verifikasi bukti transfer masuk di mutasi rekening bank.
+- Keputusan memberi diskon khusus, ganti barang, atau pengembalian dana.
+- Pembaruan harga promo dan penyesuaian stok fisik saat *stock opname*.
+
+## Checklist Siap Praktik
+
+- [ ] Punya 1 sumber kebenaran katalog & stok yang rapi sebelum menghubungkan agent.
+- [ ] Tool `read-only` dipisah dari `write` terbatas (`Order_Pending`).
+- [ ] Router eskalasi komplain dan fallback manual sudah diuji.
+- [ ] Ada jadwal review log mingguan 15 menit.
+
+## Sumber dan Metode
+
+Seluruh angka (`18+7+10+5 = 40`; `28÷40 = 70%`; `1.000 eksekusi/bulan`; biaya ilustrasi `$1,60/bulan`) adalah simulasi aritmetika, bukan laporan implementasi toko nyata. Bacaan lanjutan: [Merapikan Pesanan Multi-Kanal](/blog/rapikan-pesanan-multi-channel-ai), [10 Prompt Chat → Data Order](/blog/10-prompt-chat-ke-data-order), dan [Studi Kasus Order Otomatis](/learn/ai-automation/05-studi-kasus-order-otomatis).
