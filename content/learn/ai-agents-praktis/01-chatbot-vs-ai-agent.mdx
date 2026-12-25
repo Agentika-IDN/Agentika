@@ -1,0 +1,71 @@
+---
+title: "Chatbot vs Workflow vs AI Agent: Kapan Pakai yang Mana?"
+order: 1
+authors: ["abraham-yusuf"]
+excerpt: "Pahami perbedaan praktis antara chatbot biasa, otomatisasi workflow, dan AI agent di 2026 — lengkap dengan matriks keputusan agar tidak over-engineering."
+---
+
+## Dari Sekadar Chat ke Sistem yang Bertindak
+
+Banyak pemilik usaha dan tim kecil mendengar istilah **AI Agent** lalu mengira semua proses bisnis harus diganti dengan agent otonom. Padahal, memakai AI agent untuk tugas yang cukup diselesaikan dengan satu rumus spreadsheet atau auto-reply WhatsApp justru menambah biaya token, risiko kesalahan, dan kerumitan perawatan.
+
+Pelajaran pertama ini membantu kamu membedakan tiga tingkat pemakaian AI: **chatbot**, **workflow otomatis**, dan **AI agent** — supaya kamu memilih alat paling sederhana yang benar-benar memecahkan masalah.
+
+## Yang Akan Kamu Pelajari
+
+- Perbedaan cara kerja chatbot, workflow deterministik, dan AI agent.
+- Matriks keputusan 3 tingkat untuk tugas harian UMKM dan tim kecil.
+- Simulasi perbandingan biaya dan risiko sebelum membangun agent.
+
+## Tiga Tingkat Pemakaian AI
+
+| Tingkat | Cara Kerja | Contoh Nyata | Risiko Utama |
+|---|---|---|---|
+| **1. Chatbot** | Manusia bertanya → AI menjawab teks; manusia mengeksekusi | Minta draf balasan komplain, merangkum catatan rapat | Halusinasi jika fakta tidak dicek manusia |
+| **2. Workflow Otomatis** | Aturan tetap (*jika A maka B*), boleh selipkan 1 langkah AI | Form order masuk → tambah baris Google Sheets → kirim notifikasi WA | Kaku jika format input berubah mendadak |
+| **3. AI Agent** | AI diberi **tujuan + daftar tool**, lalu memutuskan urutan langkah & memanggil tool sendiri | Baca chat masuk → cek stok di Sheets → hitung total → siapkan draf balasan untuk disetujui staf | Salah panggil tool, loop tak perlu, biaya token tak terkendali |
+
+Kuncinya ada pada **siapa yang menentukan urutan langkah**. Pada workflow biasa, manusia yang menggambar alur tetapnya. Pada AI agent, model AI yang memilih tool mana yang dipanggil berdasarkan situasi input.
+
+## Kapan Cukup Chatbot atau Workflow?
+
+Gunakan **chatbot** jika tugasnya hanya sesekali dan hasil akhirnya berupa teks/ide yang langsung kamu sunting. Gunakan **workflow otomatis** jika langkahnya selalu sama 95% waktu (misalnya setiap ada pesanan baru di form, selalu catat ke spreadsheet dan kirim konfirmasi standar).
+
+Baru pertimbangkan **AI agent** ketika:
+1. Input tidak terstruktur dan bervariasi (misalnya chat pelanggan yang mencampur tanya stok, ubah alamat, dan minta rekomendasi dalam satu pesan).
+2. Tugas butuh mengambil data dari lebih dari satu sumber (misalnya cek katalog + cek status pengiriman) sebelum menyusun draf keputusan.
+3. Ada batas pengaman jelas (*human-in-the-loop*) sebelum aksi berdampak uang atau komunikasi keluar.
+
+## Simulasi Ilustratif: Memilih Tingkat untuk 100 Tugas Harian
+
+Ini simulasi perencanaan, bukan hasil uji lapangan. Misalkan admin toko menangani **100 pesan masuk/hari**:
+- **60 pesan** adalah pertanyaan jam buka, alamat, dan daftar harga standar → cukup **auto-reply / workflow** (biaya AI = Rp0).
+- **25 pesan** adalah pesanan dengan format jelas → cukup **workflow form/template ke Google Sheets**.
+- **15 pesan** adalah pertanyaan campuran (cek stok beberapa varian + hitung ongkir/paket) → kandidat **AI agent dengan persetujuan staf**.
+
+Cek proporsi: `60 + 25 + 15 = 100 pesan` ✓. Hanya **15%** tugas yang benar-benar butuh fleksibilitas AI agent. Memaksakan 100% pesan lewat AI agent membuang `85%` panggilan model untuk hal yang sudah pasti jawabannya.
+
+## Latihan Singkat (15 Menit)
+
+Daftar 5 pekerjaan berulang di usahamu minggu ini, lalu beri label `Chatbot`, `Workflow`, atau `Agent`:
+1. Tulis pemicu tugasnya (mis. chat masuk, nota belanja datang).
+2. Tulis apakah langkahnya selalu sama atau berubah-ubah.
+3. Tulis dampak jika terjadi salah satu langkah (rendah: salah ketik internal; tinggi: salah harga/salah transfer).
+
+Aturan praktis: tugas berdampak **tinggi** jangan pernah dijalankan penuh oleh agent tanpa persetujuan manusia.
+
+## Kesalahan Umum
+
+- **Langsung bangun agent untuk tugas yang belum punya SOP jelas** → agent hanya mempercepat kekacauan.
+- **Menyamakan "pakai API AI di Zapier" dengan agent** → satu panggilan LLM di tengah alur tetap adalah workflow, dan sering kali justru lebih stabil.
+- **Mengabaikan biaya pemeliharaan** → prompt dan tool agent perlu diuji ulang saat format data toko berubah.
+
+## Checklist Sebelum Lanjut ke Lesson 2
+
+- [ ] Bisa membedakan chatbot, workflow deterministik, dan AI agent.
+- [ ] Sudah memetakan minimal 3 tugas rutin ke tingkat yang paling sederhana.
+- [ ] Memahami bahwa aksi berdampak uang/pelanggan wajib punya persetujuan manusia.
+
+## Sumber dan Metode
+
+Contoh distribusi (`60 + 25 + 15 = 100`) adalah simulasi ilustratif untuk latihan pemetaan, bukan data toko nyata. Untuk referensi teknis pola agentic dan kapan memakai workflow vs agent, baca panduan arsitektur resmi seperti [Building Effective Agents — Anthropic](https://www.anthropic.com/research/building-effective-agents) (diakses 25 Desember 2026). Lihat juga [Pengantar Otomatisasi UMKM](/learn/ai-automation/01-pengantar-otomatisasi-umkm) dan [AI untuk Audit Kerja Berulang](/blog/ai-audit-kerja-berulang-otomasi).

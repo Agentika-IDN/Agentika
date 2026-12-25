@@ -1,0 +1,75 @@
+---
+title: "Evaluasi Akurasi dan Menghitung Biaya Token AI Agent"
+order: 5
+authors: ["abraham-yusuf"]
+excerpt: "Cara menghitung biaya token harian/bulanan AI agent, menyusun lembar evaluasi 20 kasus uji, dan menentukan kapan otomasi layak diteruskan atau dimatikan."
+---
+
+## Jangan Jalan Buta: Ukur Biaya dan Akurasinya
+
+Salah satu kejutan terbesar saat mulai memakai AI agent di operasional adalah tagihan API yang membengkak pelan-pelan atau akurasi yang diam-diam turun setelah katalog berubah. Karena agent memanggil model berkali-kali (baca prompt sistem + riwayat chat + hasil tool + susun jawaban), konsumsi tokennya jauh lebih besar daripada satu kali chat biasa.
+
+Pelajaran ini memberi rumus sederhana menghitung biaya token dan cara mengevaluasi agent memakai lembar uji kecil sebelum dan sesudah perubahan.
+
+## Yang Akan Kamu Pelajari
+
+- Cara memperkirakan biaya token per tugas dan per bulan (dengan simulasi hitung).
+- Cara membuat set evaluasi 20 kasus (*golden dataset*) di spreadsheet.
+- Kriteria objektif: kapan lanjutkan, perbaiki, atau matikan agent.
+
+## Rumus Sederhana Estimasi Biaya Token
+
+Satu kali eksekusi mini-agent terdiri dari **input token** (system prompt + skema tool + pesan masuk + hasil tool) dan **output token** (argumen tool + jawaban/JSON akhir).
+
+Simulasi ilustratif (aritmetika dengan tarif contoh; selalu cek harga resmi penyedia model pada hari pemakaian):
+Misalkan satu tugas mini-agent rata-rata memakai:
+- Input: **2.000 token** (termasuk prompt sistem + daftar tool + data dari Sheets).
+- Output: **400 token**.
+- Volume: **50 tugas/hari** × **30 hari** = **1.500 tugas/bulan** ✓.
+
+Total pemakaian bulanan:
+- Total input: `1.500 × 2.000 = 3.000.000 token` (**3 juta token**) ✓.
+- Total output: `1.500 × 400 = 600.000 token` (**0,6 juta token**) ✓.
+
+Jika memakai model kelas cepat dengan tarif ilustrasi **$0,50 per 1 juta input token** dan **$1,50 per 1 juta output token**:
+- Biaya input: `3 × $0,50 = $1,50`.
+- Biaya output: `0,6 × $1,50 = $0,90`.
+- Total biaya model: `$1,50 + $0,90 = $2,40/bulan` ✓.
+
+Bandingkan jika kamu keliru memakai model paling mahal dengan tarif ilustrasi 10× lipat ($5 input / $15 output): biaya langsung melonjak jadi `$15,00 + $9,00 = $24,00/bulan` ✓ untuk tugas klasifikasi sederhana yang sebenarnya tidak membutuhkan model terbesar.
+
+## Cara Menghemat Token Tanpa Mengorbankan Kualitas
+
+1. **Pre-filter di luar AI:** saring pesan standar/spam sebelum masuk node LLM.
+2. **Ringkas skema tool & hasil query:** jika tool mengambil data dari Google Sheets, kirimkan hanya 3–5 kolom yang relevan (SKU, nama, harga, stok), bukan seluruh 25 kolom tabel.
+3. **Pisahkan model cepat vs model penalaran:** pakai model cepat untuk klasifikasi/ekstraksi rutin, dan pakai model lebih kuat hanya saat benar-benar perlu analisis rumit.
+4. **Pasang batas anggaran (*hard spending limit*)** di dashboard penyedia API agar tagihan tidak pernah meledak jika terjadi bug loop.
+
+## Menyusun Set Evaluasi 20 Kasus (Golden Dataset)
+
+Setiap kali kamu mengubah prompt, mengganti model, atau menambah tool, uji dulu pada **20 kasus tetap** di Google Sheets dengan 4 kolom:
+1. `Input_Anonim`: pesan atau data mentah.
+2. `Target_Benar`: kategori, SKU, atau tindakan yang seharusnya terjadi.
+3. `Output_Agent`: hasil aktual dari agent.
+4. `Skor`: `1` (benar & aman) atau `0` (salah / melanggar aturan).
+
+Aturan keputusan latihan:
+- **≥ 18/20 (90%)** dengan **0 pelanggaran keamanan** → layak dipakai dengan mode draf/HITL.
+- **14–17/20** → perbaiki prompt, perjelas nama produk di katalog, atau perkecil cakupan tugas.
+- **< 14/20** → jangan dipaksa pakai agent; kembalikan ke workflow form atau template manual.
+
+## Kesalahan Umum
+
+- **Tidak memasang batas belanja bulanan di akun API** → risiko tagihan membengkak saat terjadi loop error.
+- **Mengevaluasi hanya lewat 2–3 tes coba-coba ("tadi dicoba bagus kok")** → gagal mendeteksi kasus pinggiran seperti komplain atau singkatan produk.
+- **Menghitung biaya hanya dari token, lupa biaya langganan platform otomasi** → hitung biaya total (API + n8n/Make + waktu review staf).
+
+## Checklist
+
+- [ ] Sudah menghitung estimasi token bulanan dan memasang *spending limit* di penyedia API.
+- [ ] Hasil query tool sudah dipangkas hanya ke kolom yang dibutuhkan.
+- [ ] Punya lembar evaluasi 20 kasus anonim yang dijalankan setiap kali prompt/model berubah.
+
+## Sumber dan Metode
+
+Tarif `$0,50/$1,50` per 1 juta token (`3×0,50 + 0,6×1,50 = $2,40/bulan`) adalah angka simulasi aritmetika untuk menjelaskan rumus, bukan harga resmi penyedia tertentu. Harga model berubah berkala — periksa halaman harga resmi penyedia yang kamu gunakan (mis. [OpenAI Pricing](https://openai.com/api/pricing/) atau [Anthropic Pricing](https://www.anthropic.com/pricing), diakses 25 Desember 2026). Lihat juga [Optimasi Biaya LLM API](/learn/ai-basics/llm-integration-cost-optimization) dan [Evaluasi AI Agent](/learn/ai-basics/ai-agents-evaluation).
