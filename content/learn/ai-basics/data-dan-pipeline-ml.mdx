@@ -1,37 +1,63 @@
 ---
-title: "Data & Pipeline ML"
+title: "Data & Pipeline ML: Sourcing, Pembersihan, Labeling, dan Split Dataset"
 order: 7
 author: "Abraham Yusuf"
 authors: ["abraham-yusuf"]
-noindex: true
-excerpt: "Data adalah bahan bakar ML — pahami sourcing, labeling, dan split dataset."
+excerpt: "Prinsip menyiapkan dataset berkualitas untuk machine learning dan evaluasi AI: sumber data, aturan labeling, mencegah data leakage, dan pembagian train/val/test."
 ---
 
-# Data & Pipeline ML
+## Prinsip Utama: Sampah Masuk, Sampah Keluar
 
-Model AI yang kuat lahir dari data yang rapi. Pipeline data memastikan kualitas sebelum training.
+Model AI sekuat apa pun tidak bisa memperbaiki data yang penuh duplikat, label bertabrakan, atau format campur aduk. **Pipeline data** adalah rangkaian langkah berulang yang mengubah data mentah menjadi dataset bersih, terversi, dan siap dipakai untuk melatih atau mengevaluasi model.
 
-## Sumber Data
+## Yang Akan Kamu Pelajari
 
-- Data internal (log produk, CRM, analytics)
-- Data publik (Kaggle, dataset pemerintah)
-- Data sintetis (hasil augmentasi)
+- Tiga sumber data utama dan aturan privasi/lisensinya.
+- Cara menyusun panduan *labeling* (*ground truth*) agar label konsisten antar penilai.
+- Pembagian dataset `Train / Validation / Test` dan cara mencegah *data leakage* (kebocoran data uji).
+
+## Sumber Data dan Pembersihan Awal
+
+Data untuk proyek AI biasanya berasal dari tiga sumber:
+1. **Data internal:** catatan transaksi, tiket layanan pelanggan, log aplikasi (wajib dianonimkan sebelum keluar dari sistem internal).
+2. **Data publik:** repositori terbuka seperti dataset pemerintah atau komunitas riset (wajib cek lisensi penggunaan komersial).
+3. **Data sintetis:** contoh tambahan yang dibuat secara terstruktur untuk melengkapi kasus langka (tetap wajib ditinjau manusia agar tidak memperkuat bias).
+
+Langkah pembersihan minimal sebelum data dipakai:
+- **Deduplikasi:** hapus baris ganda agar kasus yang sama tidak muncul di data latih sekaligus data uji.
+- **Standarisasi format:** satukan format tanggal, satuan, dan penulisan kategori.
+- **Tangani nilai kosong (*missing values*):** putuskan secara eksplisit apakah baris dibuang, diisi kategori `"tidak_diketahui"`, atau diperbaiki dari sumber asli — jangan menebak angka.
 
 ## Labeling & Ground Truth
 
-Labeling adalah proses memberi “jawaban benar” untuk melatih model.
+*Ground truth* adalah jawaban acuan yang disepakati sebagai benar. Tanpa panduan tertulis (*labeling guideline*), dua orang bisa memberi label berbeda pada contoh yang sama.
+- Tulis definisi tiap label beserta 2 contoh jelas dan 2 contoh abu-abu (*edge cases*).
+- Lakukan uji silang pada sampel kecil (mis. 30 baris dinilai oleh 2 orang) untuk mengecek tingkat kesepakatan sebelum melabeli ribuan baris.
 
-- Gunakan guideline labeling yang jelas.
-- Audit sampel secara berkala.
+## Pembagian Train / Validation / Test (Simulasi Ilustratif)
 
-## Train / Validation / Test
+Misalkan kamu punya **1.000 contoh data** bersih yang sudah dideduplikasi. Pembagian standar `70% / 15% / 15%`:
+- **Train (70% = 700 baris):** dipakai model untuk belajar pola.
+- **Validation (15% = 150 baris):** dipakai untuk membandingkan versi prompt, fitur, atau *hyperparameter*.
+- **Test (15% = 150 baris):** dikunci dan hanya disentuh di akhir untuk mengukur performa sebenarnya pada data yang belum pernah dilihat.
 
-1. **Train**: melatih model.
-2. **Validation**: tuning hyperparameter.
-3. **Test**: evaluasi final tanpa bias.
+Cek total: `700 + 150 + 150 = 1.000 baris` ✓.
 
-## Checklist Pipeline
+**Waspadai Data Leakage:** jika baris yang sama (atau data masa depan) bocor masuk ke set latih, skor validasi terlihat sangat tinggi di laptop tetapi langsung jatuh saat dipakai di dunia nyata. Untuk data berbasis waktu (mis. penjualan harian), selalu bagi berdasarkan **urutan waktu** (bulan 1–8 untuk latih, bulan 9–10 untuk uji), bukan acak.
 
-- Deduplicate data
-- Tangani missing values
-- Simpan versioning dataset
+## Kesalahan Umum
+
+- **Tidak menyimpan versi dataset (`v1`, `v2`)** → saat skor model berubah, tidak bisa dilacak apakah penyebabnya perubahan kode atau perubahan data.
+- **Memakai data uji berulang kali untuk menyetel prompt/parameter** → set uji kehilangan fungsinya sebagai pengukur objektif.
+- **Menyimpan PII pelanggan mentah di dataset eksperimen** → risiko privasi tinggi.
+
+## Checklist Pipeline Data
+
+- [ ] Duplikat dibersihkan, format diseragamkan, dan nilai kosong punya aturan jelas.
+- [ ] Panduan *labeling* tertulis dan diuji pada sampel kecil.
+- [ ] Pembagian `Train / Validation / Test` bebas kebocoran (*no leakage*) dan terversi.
+- [ ] Data pribadi dihapus/disamarkan sebelum eksperimen.
+
+## Sumber dan Metode
+
+Pembagian `700 + 150 + 150 = 1.000` adalah simulasi ilustratif proporsi dataset standar. Bacaan terkait: [Memindahkan Data Antar Aplikasi (CSV)](/blog/memindahkan-data-antar-aplikasi-csv) dan [Evaluasi Model AI](/learn/ai-basics/evaluasi-model-ai).
