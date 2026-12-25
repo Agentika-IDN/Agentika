@@ -1,32 +1,64 @@
 ---
-title: "Evaluasi Model AI"
+title: "Evaluasi Model AI: Metrik Klasifikasi, Regresi, dan Evaluasi LLM"
 order: 9
 author: "Abraham Yusuf"
 authors: ["abraham-yusuf"]
-noindex: true
-excerpt: "Metode mengevaluasi model agar akurat, stabil, dan siap dipakai produksi."
+excerpt: "Cara mengukur performa model AI secara jujur: confusion matrix, precision vs recall, MAE/RMSE, evaluasi LLM berbasis rubrik, dan pemantauan drift di produksi."
 ---
 
-# Evaluasi Model AI
+## Akurasi Saja Sering Menipu
 
-Model yang bagus bukan hanya akurat, tapi juga konsisten dan aman digunakan.
+Bayangkan sebuah sistem deteksi transaksi mencurigakan di mana 98% transaksi normal dan hanya 2% yang mencurigakan. Jika sebuah model bodoh selalu menebak *"semua transaksi normal"*, akurasinya tetap **98%** — padahal ia gagal menangkap **100%** kasus yang sebenarnya ingin dicari!
 
-## Metrik Umum
+Karena itu, memilih **metrik evaluasi yang tepat** sama pentingnya dengan memilih model itu sendiri.
 
-- **Classification**: accuracy, precision, recall, F1
-- **Regression**: MAE, RMSE
-- **LLM**: win rate, human eval, task success rate
+## Yang Akan Kamu Pelajari
 
-## Validasi dan Cross-Validation
+- Perbedaan *Accuracy*, *Precision*, *Recall*, dan *F1-Score* dengan contoh angka nyata.
+- Metrik regresi (*MAE* vs *RMSE*) dan pendekatan evaluasi khusus LLM.
+- Pemantauan pasca-rilis (*data drift* dan regresi kualitas).
 
-Validasi membantu memastikan model tidak overfitting. Gunakan cross-validation saat data terbatas.
+## Metrik Klasifikasi (Simulasi 100 Kasus Uji)
 
-## Evaluasi di Produksi
+Ini simulasi aritmetika untuk sebuah classifier komplain pelanggan pada **100 pesan uji** (20 pesan benar-benar komplain, 80 bukan komplain):
+- **True Positive (TP) = 16:** pesan komplain yang berhasil ditangkap model.
+- **False Negative (FN) = 4:** pesan komplain yang terlewat (dikira pesan biasa).
+- **False Positive (FP) = 4:** pesan biasa yang keliru ditandai sebagai komplain.
+- **True Negative (TN) = 76:** pesan biasa yang tepat ditandai bukan komplain.
 
-- Monitor drift data
-- Catat error dan feedback user
-- A/B testing untuk iterasi
+Cek total: `16 + 4 + 4 + 76 = 100 pesan` ✓.
 
-<Callout type="info">
-  Evaluasi bukan fase sekali jalan — lakukan terus-menerus setelah peluncuran.
-</Callout>
+Dari keempat angka itu kita hitung:
+- **Accuracy:** `(TP + TN) ÷ 100 = (16 + 76) ÷ 100 = 92%` ✓.
+- **Precision** *(dari semua yang dituduh komplain, berapa yang benar?)*: `TP ÷ (TP + FP) = 16 ÷ (16 + 4) = 16 ÷ 20 = 80%` ✓.
+- **Recall** *(dari semua komplain nyata, berapa yang berhasil tertangkap?)*: `TP ÷ (TP + FN) = 16 ÷ (16 + 4) = 16 ÷ 20 = 80%` ✓.
+
+**Cara memilih prioritas:**
+- Jika **kasus terlewat jauh lebih mahal** (mis. komplain berat atau fraud), prioritaskan **Recall tinggi**.
+- Jika **alarm palsu jauh lebih mengganggu** (mis. memblokir akun pelanggan baik), prioritaskan **Precision tinggi**.
+
+## Metrik Regresi (Prediksi Angka)
+
+- **MAE (Mean Absolute Error):** rata-rata selisih absolut antara prediksi dan kenyataan. Mudah dibaca dalam satuan asli (mis. rata-rata meleset `±3 unit/hari`).
+- **RMSE (Root Mean Squared Error):** memberi hukuman lebih berat pada kesalahan yang sangat besar — berguna jika meleset besar sekali saja berakibat fatal (mis. kehabisan stok utama).
+
+## Evaluasi Khusus Aplikasi LLM
+
+Berbeda dari klasifikasi angka, keluaran LLM berbentuk teks bebas. Gunakan kombinasi tiga lapis evaluasi:
+1. **Cek Otomatis (Deterministik):** apakah format JSON valid? Apakah nominal tidak berubah dari input? Apakah kata terlarang tidak muncul?
+2. **Golden Dataset + Rubrik:** uji 20–50 skenario tetap memakai rubrik skor (mis. akurasi fakta, kepatuhan aturan, kelengkapan) setiap kali mengganti prompt atau versi model.
+3. **Human Review pada Sampel Produksi:** tinjau sampel acak mingguan (mis. 5–10% output) untuk menangkap pola kesalahan baru.
+
+## Pemantauan di Produksi (Data Drift)
+
+Model yang akurat bulan ini bisa menurun bulan depan karena perilaku pengguna berubah, ada produk baru, atau istilah baru muncul (*data drift*). Catat umpan balik pengguna, pantau rasio edit manual oleh staf, dan jadwalkan evaluasi ulang berkala.
+
+## Checklist Evaluasi
+
+- [ ] Memilih metrik yang mencerminkan risiko bisnis (bukan hanya *accuracy*).
+- [ ] Punya set uji terkunci (*golden dataset*) sebelum mengubah prompt atau model.
+- [ ] Menjalankan pemeriksaan berkala setelah sistem aktif di produksi.
+
+## Sumber dan Metode
+
+Simulasi *confusion matrix* (`16+4+4+76 = 100`; accuracy `92%`; precision `80%`; recall `80%`) adalah latihan aritmetika evaluasi klasifikasi. Lihat juga [Evaluasi AI Agent](/learn/ai-basics/ai-agents-evaluation) dan [Evaluasi Akurasi & Biaya Token AI Agent](/learn/ai-agents-praktis/05-evaluasi-dan-biaya-ai-agent).

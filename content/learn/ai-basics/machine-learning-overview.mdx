@@ -1,64 +1,69 @@
 ---
-title: "Machine Learning Overview"
+title: "Machine Learning Overview: Cara Komputer Belajar dari Data"
 order: 4
 author: "Abraham Yusuf"
 authors: ["abraham-yusuf"]
-noindex: true
-excerpt: "Pengenalan machine learning, supervised, unsupervised, dan reinforcement learning."
+excerpt: "Pengenalan praktis machine learning (supervised, unsupervised, reinforcement learning), alur pipeline, perbedaan ML klasik vs LLM, dan contoh simulasi."
 ---
 
-# Machine Learning Overview
+## Apa Itu Machine Learning?
 
-Machine Learning (ML) adalah cabang AI yang memungkinkan komputer belajar dari data tanpa diprogram secara eksplisit.
+**Machine Learning (ML)** adalah cabang kecerdasan buatan yang membuat sistem menemukan pola dari data historis, bukan dari daftar aturan `if-else` yang ditulis manual satu per satu. Alih-alih programmer menuliskan 1.000 aturan untuk membedakan email spam dan bukan spam, sistem diberi ribuan contoh berlabel lalu mempelajari kombinasi sinyal yang paling membedakan keduanya.
 
-## Tipe Machine Learning
+Di era LLM (seperti ChatGPT, Gemini, dan Claude), memahami ML klasik tetap penting karena banyak masalah prediksi tabel — seperti memperkirakan permintaan stok atau mendeteksi transaksi aneh — sering lebih cepat, murah, dan stabil diselesaikan dengan ML klasik dibanding LLM.
 
-### 1. Supervised Learning
-Model belajar dari data berlabel (input + output yang diketahui).
+## Yang Akan Kamu Pelajari
 
-**Contoh:** Klasifikasi email spam, prediksi harga rumah, deteksi objek dalam gambar.
+- Tiga paradigma utama ML: *supervised*, *unsupervised*, dan *reinforcement learning*.
+- Alur kerja 7 tahap dari pengumpulan data hingga pemantauan di produksi.
+- Kapan memakai ML klasik vs LLM (dan simulasi sederhana klasifikasi).
 
-**Algoritma populer:** Linear Regression, Decision Trees, Random Forest, SVM
+## Tiga Tipe Utama Machine Learning
 
-### 2. Unsupervised Learning
-Model menemukan pola dalam data tanpa label.
+### 1. Supervised Learning (Pembelajaran Terawasi)
+Model belajar dari pasangan **input + jawaban benar (label)**.
+- **Klasifikasi (output kategori):** deteksi spam, klasifikasi sentimen ulasan (positif/netral/negatif), prediksi pelanggan berisiko berhenti (*churn*).
+- **Regresi (output angka):** perkiraan permintaan harian dalam unit, estimasi waktu pengiriman.
+- **Algoritma umum:** Linear/Logistic Regression, Decision Tree, Random Forest, Gradient Boosting (XGBoost/LightGBM).
 
-**Contoh:** Segmentasi pelanggan, deteksi anomali, rekomendasi produk.
+### 2. Unsupervised Learning (Pembelajaran Tanpa Label)
+Model mencari struktur atau kelompok tersembunyi tanpa diberi jawaban benar terlebih dahulu.
+- **Clustering:** mengelompokkan pola belanja pelanggan (mis. pembeli rutin nominal kecil vs pembeli borongan musiman).
+- **Deteksi anomali:** menandai transaksi yang sangat menyimpang dari kebiasaan normal.
+- **Algoritma umum:** K-Means, DBSCAN, PCA.
 
-**Algoritma populer:** K-Means, DBSCAN, PCA
+### 3. Reinforcement Learning (Pembelajaran Penguatan)
+Agent belajar lewat serangkaian aksi di lingkungan dengan umpan balik berupa *reward* (hadiah) atau *penalty* (hukuman).
+- **Contoh:** penyesuaian kontrol robotika, optimasi penjadwalan dinamis, serta tahap penyelarasan LLM modern (*Reinforcement Learning from Human Feedback / RLHF*).
 
-### 3. Reinforcement Learning
-Model belajar melalui trial-and-error dengan sistem reward.
+## Alur Pipeline Machine Learning
 
-**Contoh:** Game AI (AlphaGo), robot navigation, trading bot.
-
-## Pipeline Machine Learning
-
+```text
+1. Rumuskan Masalah → 2. Kumpulkan & Bersihkan Data → 3. Rekayasa Fitur →
+4. Latih Model → 5. Evaluasi pada Data Uji → 6. Deploy → 7. Pantau Drift
 ```
-Data Collection -> Preprocessing -> Feature Engineering ->
-Model Training -> Evaluation -> Deployment -> Monitoring
-```
 
-## Metrik Evaluasi
+Kesalahan pemula paling sering adalah menghabiskan 80% waktu di tahap 4 (ganti-ganti algoritma), padahal 80% kualitas model biasanya ditentukan di tahap 1 dan 2 (definisi masalah yang tepat + data bersih).
 
-| Task | Metrik |
-|------|--------|
-| Klasifikasi | Accuracy, Precision, Recall, F1 |
-| Regresi | MSE, RMSE, MAE, R-squared |
-| Ranking | NDCG, MAP |
+## Simulasi Ilustratif: Kapan Pakai ML Klasik vs LLM?
 
-## Tools ML Populer
+Bayangkan sebuah usaha ingin mengelompokkan **500 baris transaksi** untuk mencari anomali nominal dan mengelompokkan **200 teks ulasan**:
+- Untuk **500 baris angka** (tanggal, nominal, qty, kanal): aturan statistik sederhana atau ML klasik tabular bekerja deterministik, cepat, dan biaya hampir Rp0.
+- Untuk **200 teks ulasan** bebas bahasa Indonesia campur bahasa daerah: LLM jauh lebih praktis karena langsung memahami konteks bahasa tanpa perlu melabeli ribuan data latih dari nol.
 
-- **Python**: Bahasa utama ML
-- **scikit-learn**: Library ML klasik
-- **TensorFlow/PyTorch**: Deep learning frameworks
-- **Hugging Face**: Model dan dataset hub
-- **Jupyter Notebook**: Environment interaktif
+Total `500 + 200 = 700` item ditangani oleh alat yang sesuai jenis datanya (`tabular` vs `teks bebas`) ✓.
 
-## ML di Dunia Nyata
+## Kesalahan Umum
 
-- **Healthcare**: Diagnosis penyakit dari scan medis
-- **Finance**: Deteksi fraud, credit scoring
-- **E-commerce**: Rekomendasi produk
-- **Transportation**: Self-driving cars
-- **Web3**: On-chain analytics, MEV detection
+- **Memakai ML untuk masalah yang cukup diselesaikan rumus sederhana** (mis. titik pesan ulang stok cukup pakai rata-rata pemakaian × lead time + buffer).
+- **Menguji model pada data yang sama persis dengan data latih** → skor terlihat 99%, tetapi gagal total pada data baru (*overfitting*).
+
+## Checklist
+
+- [ ] Bisa membedakan supervised, unsupervised, dan reinforcement learning.
+- [ ] Paham kapan ML klasik/aturan sederhana lebih tepat daripada LLM.
+- [ ] Paham urutan dasar pipeline ML dari data hingga pemantauan.
+
+## Sumber dan Metode
+
+Contoh pemilahan `500` baris tabular dan `200` teks ulasan adalah ilustrasi konseptual. Untuk referensi teknis dasar ML klasik, lihat dokumentasi [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html) (diakses 25 Desember 2026). Lanjutkan ke [Data & Pipeline ML](/learn/ai-basics/data-dan-pipeline-ml) dan [Evaluasi Model AI](/learn/ai-basics/evaluasi-model-ai).
