@@ -19,8 +19,17 @@ export default function PrivasiPage() {
             Kebijakan Privasi
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
-            Terakhir diperbarui: 3 November 2026. Pengelola situs: tim
-            Veragent.
+            Terakhir diperbarui: 27 Desember 2026. Pengelola situs: Agentika
+            (Agentika-IDN), platform AI untuk UMKM Indonesia. Untuk pertanyaan
+            data pribadi atau permintaan hak Anda, gunakan halaman{" "}
+            <a href="/kontak" className="underline">
+              Kontak
+            </a>{" "}
+            atau email{" "}
+            <a href="mailto:halo@agentika.web.id" className="underline">
+              halo@agentika.web.id
+            </a>
+            .
           </p>
         </div>
 
@@ -55,6 +64,51 @@ export default function PrivasiPage() {
           <p className="mt-2 text-muted-foreground">
             Situs ini tidak memiliki sistem akun, jadi kami tidak menyimpan
             kata sandi atau profil pengguna.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-semibold mb-2">Retensi data</h2>
+          <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+            <li>
+              <strong>Alamat email buletin:</strong> disimpan selama Anda
+              berlangganan dan dihapus setelah Anda berhenti berlangganan
+              (tautan unsubscribe di setiap email).
+            </li>
+            <li>
+              <strong>Komentar:</strong> tersimpan sesuai kebijakan dan
+              retensi platform GitHub/Giscus; Anda bisa minta koreksi atau
+              penghapusan lewat kanal kontak dengan menyebut URL halamannya.
+            </li>
+            <li>
+              <strong>Data analitik & pembatasan laju:</strong> hanya untuk
+              operasi situs; data IP untuk pembatasan laju kedaluwarsa
+              bersama jendela batasnya (tidak disimpan permanen untuk
+              profiling).
+            </li>
+          </ul>
+          <p className="mt-2 text-muted-foreground">
+            Kami tidak menjual data pribadi pengunjung dan tidak memberi
+            data itu kepada pihak ketiga untuk tujuan iklan di luar
+            penayangan iklan Google.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-semibold mb-2">Hak Anda</h2>
+          <p className="text-muted-foreground">
+            Anda bisa meminta akses, koreksi, atau penghapusan data pribadi
+            Anda yang tersimpan di situs ini (misalnya alamat email
+            buletin atau komentar yang Anda kirimkan). Untuk itu, kirim
+            permintaan melalui{" "}
+            <a href="/kontak" className="underline">
+              halaman Kontak
+            </a>{" "}
+            dengan menyebut data yang Anda maksud. Kami akan merespons
+            sesuai kebijakan dan kewajiban hukum yang berlaku. Jika Anda
+            merasa hak Anda tidak dipenuhi, Anda bisa mengajukan
+            pengaduan ke otoritas perlindungan data yang berwenang di
+            wilayah Anda.
           </p>
         </div>
 

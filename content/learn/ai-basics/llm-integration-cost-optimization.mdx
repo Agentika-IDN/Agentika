@@ -2,12 +2,12 @@
 title: "Optimasi Biaya LLM API"
 order: 15
 authors: ["admin"]
-excerpt: "Strategi mengurangi biaya LLM API: caching, model selection, token optimization, dan batching."
+excerpt: "Strategi mengurangi biaya LLM API: pemilihan model, caching, optimasi konteks, batching, dan monitoring biaya."
 ---
 
 # Optimasi Biaya LLM API
 
-Biaya LLM API bisa signifikan dalam produksi. GPT-4o: $2.50/1M input tokens, $10/1M output tokens. Tanpa optimasi, sebuah chatbot bisa menghabiskan $100+/hari.
+Biaya LLM API bisa signifikan dalam produksi. Tanpa optimasi, sebuah chatbot bisa menghabiskan biaya yang tidak terduga.
 
 ## Strategi 1: Model Selection Tepat
 
@@ -16,16 +16,18 @@ Tidak semua tugas butuh model mahal:
 ```typescript
 function selectModel(task: string): string {
   const modelMap: Record<string, string> = {
-    classify: "gpt-4o-mini",     // $0.15/1M
+    classify: "gpt-4o-mini",     // model murah
     summarize: "gpt-4o-mini",
     translate: "gpt-4o-mini",
-    analyze: "gpt-4o",           // $2.50/1M
+    analyze: "gpt-4o",           // model lebih kuat
     code: "gpt-4o",
     reason: "o3",                // Complex reasoning
   };
   return modelMap[task] ?? "gpt-4o-mini";
 }
 ```
+
+Aturan praktis: mulai dari model termurah yang memadai; naikkan kelas model hanya jika evaluasi menunjukkan kualitas tidak cukup (lihat [Evaluasi Model Fine-tuned](/learn/ai-basics/fine-tuning-evaluation)).
 
 ## Strategi 2: Response Caching
 
@@ -51,7 +53,7 @@ async function cachedLLMCall(messages: Message[], model: string) {
 }
 ```
 
-**Savings**: 30-60% untuk aplikasi dengan query berulang.
+**Perhatian:** jangan cache respons yang bersifat personal/pribadi atau yang mengandung data pengguna yang tidak boleh dibagikan; tentukan umur cache sesuai kebutuhan dan sensitivitas data.
 
 ## Strategi 3: Token Optimization
 
@@ -92,8 +94,9 @@ async function batchClassify(texts: string[]): Promise<string[]> {
 
   return parseBatchResponse(response);
 }
-// 10 request menjadi 1 API call = 90% cost saving
 ```
+
+Dengan batch, beberapa permintaan digabung menjadi satu panggilan model, sehingga biaya per permintaan bisa turun. Namun pastikan hasil tetap bisa dipisah per input dan tidak memotong konteks penting.
 
 ## Strategi 5: Max Tokens yang Realistis
 
@@ -105,6 +108,18 @@ const completion = await openai.chat.completions.create({
   stream: true,
 });
 ```
+
+## Simulasi Biaya Bulanan (Ilustratif)
+
+Skenario: 100 user/hari, rata-rata 10 pesan/user/hari, tiap pesan 300 input + 100 output token.
+
+- Pesan per hari: `100 × 10 = 1.000 pesan`
+- Input per hari: `1.000 × 300 = 300.000 token`
+- Output per hari: `1.000 × 100 = 100.000 token`
+- Total per hari: `300.000 + 100.000 = 400.000 token`
+- Per bulan (30 hari): `400.000 × 30 = 12.000.000 token` ✓
+
+Biaya rupiah bergantung tarif provider per 1 juta token; rumusnya `(token ÷ 1.000.000) × tarif`. Karena itu, tetapkan anggaran harian dan alarm sebelum deploy, bukan setelah tagihan muncul.
 
 ## Monitoring Biaya
 
@@ -126,10 +141,12 @@ async function trackCost(model: string, inputTokens: number, outputTokens: numbe
 }
 ```
 
+Perhatikan: angka tarif di contoh adalah ilustrasi — gunakan tarif resmi terbaru provider saat menghitung anggaran.
+
 ## Checklist Optimasi
 
 - Gunakan model termurah yang memadai untuk tugas
-- Cache response untuk query berulang
+- Cache response untuk query berulang (dengan aturan privasi)
 - Optimalkan conversation context (ringkas, potong)
 - Set max_tokens yang realistis
 - Batch request kapan memungkinkan
@@ -138,4 +155,8 @@ async function trackCost(model: string, inputTokens: number, outputTokens: numbe
 
 ## Latihan
 
-Hitung estimasi biaya bulanan untuk chatbot yang melayani 100 user/hari dengan rata-rata 10 pesan per user. Bandingkan cost antara GPT-4o dan GPT-4o-mini.
+Hitung estimasi biaya bulanan untuk chatbot yang melayani 100 user/hari dengan rata-rata 10 pesan per user. Bandingkan cost antara model mahal dan model murah.
+
+## Sumber dan Metode
+
+Contoh volume `1.000 × 300 = 300.000`, `1.000 × 100 = 100.000`, `400.000 × 30 = 12.000.000 token/bulan` adalah simulasi ilustratif. Tarif adalah variabel provider; cek dokumentasi resmi. Untuk strategi pemilihan model berbasis kualitas, lihat [Evaluasi Model Fine-tuned](/learn/ai-basics/fine-tuning-evaluation).

@@ -2,7 +2,7 @@
 title: "Dasar API LLM: Menghubungkan Aplikasi dengan AI"
 order: 11
 authors: ["admin"]
-excerpt: "Memahami cara menggunakan API LLM untuk mengintegrasikan AI ke dalam aplikasi."
+excerpt: "Memahami cara menggunakan API LLM untuk mengintegrasikan AI ke aplikasi: request, parameter, error handling, dan praktik biaya."
 ---
 
 # Dasar API LLM
@@ -65,6 +65,8 @@ const data = await response.json();
 const reply = data.choices[0].message.content;
 ```
 
+> Catatan: hapus referensi "asisten Web3" bila aplikasimu bukan tentang Web3; system prompt harus sesuai tugas nyata produksi.
+
 ## OpenAI SDK (Recommended)
 
 ```typescript
@@ -100,6 +102,8 @@ try {
 }
 ```
 
+Prinsip *retry*: gunakan jeda yang tumbuh (backoff) dan batasi jumlah percobaan; jangan loop tanpa batas karena bisa memperparah rate limit dan biaya.
+
 ## Tips Praktis
 
 1. **Selalu gunakan environment variables** untuk API key
@@ -108,6 +112,26 @@ try {
 4. **Monitor penggunaan** token untuk kontrol biaya
 5. **Cache response** untuk query yang sering diulang
 
+## Simulasi Biaya & Volume (Ilustratif)
+
+Misalkan aplikasi memproses 1.000 permintaan per hari, rata-rata 800 input token + 200 output token:
+
+- Input per hari: `1.000 × 800 = 800.000 token`
+- Output per hari: `1.000 × 200 = 200.000 token`
+- Total: `800.000 + 200.000 = 1.000.000 token/hari` ✓
+
+Dengan tarif input/output yang berbeda per model, biaya = `(input × tarif input) + (output × tarif output)`; cek harga terbaru di dokumentasi provider. Karena itu, **batasi `max_tokens`** dan cache jawaban yang sama agar biaya tidak naik tak terkendali.
+
+## Kesalahan Umum
+
+- Menyimpan API key di kode front-end (berisiko bocor) — simpan di server/provider yang aman.
+- Tanpa timeout/retry terdokumentasi → respons lambat atau gagal total.
+- Menerima jawaban tanpa validasi format → data aplikasi rusak.
+
 ## Latihan
 
 Buat fungsi sederhana yang menerima prompt dan mengembalikan response dari LLM. Tambahkan error handling dan logging.
+
+## Sumber dan Metode
+
+Contoh `800.000 + 200.000 = 1.000.000 token/hari` adalah simulasi volume penggunaan, bukan kutip harga provider. Untuk prinsip evaluasi kualitas setelah integrasi, lihat [Evaluasi Model AI](/learn/ai-basics/evaluasi-model-ai).

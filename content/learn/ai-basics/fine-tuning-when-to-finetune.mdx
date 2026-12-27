@@ -2,7 +2,7 @@
 title: "Kapan Harus Fine-tuning Model AI?"
 order: 17
 authors: ["admin"]
-excerpt: "Memahami kapan fine-tuning diperlukan versus prompt engineering, RAG, atau few-shot learning."
+excerpt: "Kapan fine-tuning benar-benar diperlukan versus prompt engineering, RAG, atau few-shot — beserta kerangka keputusan dan contoh kasus usaha."
 ---
 
 # Kapan Harus Fine-tuning?
@@ -25,6 +25,14 @@ Fine-tuning bukan solusi untuk semua masalah. Seringkali, prompt engineering ata
 - **Consistent formatting** — Output harus selalu dalam format tertentu
 - **Reduce prompt size** — Instruksi panjang bisa dipangkas setelah fine-tuning
 - **Latency** — Prompt lebih pendek = response lebih cepat
+
+## Alur Keputusan Sederhana
+
+1. Masalahnya **pengetahuan** (model tidak tahu fakta terbaru/khusus usaha)? → coba **RAG**.
+2. Masalahnya **perilaku/format/nada** dan Anda punya ≥100 contoh? → coba **fine-tuning**.
+3. Hanya perlu pola jawaban cepat dan murah? → **prompt + few-shot** dulu.
+
+Contoh: chatbot layanan pelanggan yang sering menjawab di luar konteks biasanya lebih dulu dipecah: (a) cek apakah keluhan berasal dari **informasi yang tidak ada** (pakai RAG), bukan **gaya jawaban yang tidak konsisten** (baru pertimbangkan fine-tuning).
 
 ## Alternatif Fine-tuning
 
@@ -64,6 +72,16 @@ Jika punya model besar yang bagus:
 | Few-shot | Gratis | Rendah | Butuh contoh konsisten |
 | RAG | ~$50/bln (hosting) | Sedang | Butuh knowledge base |
 | Fine-tuning | $100-1000+ | Tinggi | Butuh behavior change |
+
+## Contoh Penilaian (Simulasi)
+
+Skenario: asisten katalog yang harus **selalu** menulis deskripsi dalam format 3 baris (kesan, bahan, cara rawat) dan memakai nama internal produk. Base model sering bebas format.
+
+- Coba prompt + 5 contoh → masih ada 3 dari 10 output keluar format.
+- Coba RAG → tidak menyelesaikan masalah format (knowledge sudah ada).
+- Fine-tuning dengan ~200 contoh format → kemungkinan format lebih konsisten, tetapi butuh evaluasi & biaya.
+
+Kesimpulan: kalau masalahnya **format/perilaku** dan data cukup, fine-tuning masuk akal; kalau masalahnya **fakta**, RAG lebih tepat.
 
 ## Checklist Sebelum Fine-tuning
 

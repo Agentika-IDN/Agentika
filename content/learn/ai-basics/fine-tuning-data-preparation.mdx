@@ -2,7 +2,7 @@
 title: "Menyiapkan Dataset untuk Fine-tuning"
 order: 18
 authors: ["admin"]
-excerpt: "Panduan menyiapkan dataset berkualitas untuk fine-tuning LLM: format, cleaning, dan validasi."
+excerpt: "Panduan menyiapkan dataset berkualitas untuk fine-tuning LLM: format, cleaning (termasuk PII), validasi, split, dan latihan."
 ---
 
 # Menyiapkan Dataset untuk Fine-tuning
@@ -16,9 +16,9 @@ Kualitas dataset menentukan kualitas model. "Garbage in, garbage out" berlaku du
 ```json
 {
   "messages": [
-    {"role": "system", "content": "Kamu adalah asisten Web3."},
-    {"role": "user", "content": "Apa itu gas fee?"},
-    {"role": "assistant", "content": "Gas fee adalah biaya transaksi di blockchain Ethereum..."}
+    {"role": "system", "content": "Kamu adalah asisten untuk katalog produk UMKM."},
+    {"role": "user", "content": "Berapa harga kemeja batik?"},
+    {"role": "assistant", "content": "Kemeja batik Rp185.000, tersedia ukuran S–XL."}
   ]
 }
 ```
@@ -30,11 +30,15 @@ Kualitas dataset menentukan kualitas model. "Garbage in, garbage out" berlaku du
 {"messages": [{"role": "system", "content": "..."}, {"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]}
 ```
 
+Setiap baris harus valid JSON dan berakhir dengan pesan `assistant`. Baris rusak akan mengganggu proses upload/training, sehingga validasi wajib.
+
 ## Minimum Dataset Size
 
 - **OpenAI**: 10 contoh minimum, 50-100 recommended
 - **Llama**: 100-1000 contoh untuk hasil bagus
 - **Rule of thumb**: Semakin banyak semakin baik, tapi kualitas > kuantitas
+
+Contoh ilustratif: 300 contoh, masing-masing ±400 token → sekitar `300 × 400 = 120.000 token` data latih (ukuran, bukan biaya).
 
 ## Data Quality Checklist
 
@@ -48,6 +52,8 @@ Buruk (inkonsisten):
   Q: "Apa itu DeFi?" → A: "DeFi itu..." (gaya A)
   Q: "Jelaskan DeFi" → A: "Decentralized Finance adalah..." (gaya B)
 ```
+
+Tetapkan satu gaya jawaban (mis. 2–4 kalimat, hindari jargon tanpa penjelasan) dan terapkan ke semua contoh.
 
 ### 2. Panjang Output yang Konsisten
 
@@ -68,6 +74,8 @@ print(f"Stdev: {statistics.stdev(lengths):.0f} kata")
 print(f"Min: {min(lengths)}, Max: {max(lengths)}")
 ```
 
+Jika max/min terlalu jauh (mis. jawaban 20 kata vs 800 kata), model cenderung meniru pola ekstrem tersebut.
+
 ### 3. Deduplication
 
 ```python
@@ -84,6 +92,8 @@ for line in open("training_data.jsonl"):
 
 print(f"Removed {len(seen) - len(unique_data)} duplicates")
 ```
+
+Hati-hati: duplikat persis memang harus dibuang, tetapi pertanyaan berbeda dengan jawaban mirip tetap bisa dipertahankan (itu variasi yang dibutuhkan).
 
 ### 4. Format Validation
 
@@ -104,6 +114,12 @@ def validate_entry(entry):
     return True
 ```
 
+## Pembersihan Tambahan (Sebelum Training)
+
+- **PII:** ganti nama lengkap/nomor HP/alamat dengan placeholder seperti `[NAMA]`, `[NO_HP]`, `[ALAMAT]`; hapus jika tidak diperlukan untuk tugas.
+- **Konten sensitif:** hapus data keuangan pribadi, kesehatan, atau identitas pihak ketiga kecuali benar-benar menjadi bagian tugas.
+- **Format campur:** seragamkan penulisan angka/detik (mis. `Rp185.000` vs `185000`) agar model tidak belajar dua konvensi.
+
 ## Data Augmentation
 
 Jika data terbatas, augmentasi bisa membantu:
@@ -119,6 +135,8 @@ def augment_question(question):
     ]
     return random.choice(templates)
 ```
+
+Jangan terlalu banyak membuat varian buatan yang tidak nyata; lebih baik beberapa contoh nyata daripada ratusan halus.
 
 ## Train/Validation Split
 
@@ -136,6 +154,12 @@ val_data = data[split_idx:]
 # Validation penting untuk mencegah overfitting
 ```
 
+Contoh: `100 contoh → 90 train + 10 validation` (`90 + 10 = 100` ✓). Jika dataset sangat kecil, pertimbangkan cross-validation agar setiap contoh bisa ikut diuji.
+
 ## Latihan
 
 Buat 20 contoh training data untuk fine-tuning chatbot yang menjawab pertanyaan tentang airdrop. Pastikan format konsisten dan tidak ada duplikat.
+
+## Sumber dan Metode
+
+Contoh `300 × 400 = 120.000 token` dan `90 + 10 = 100` adalah simulasi ilustratif. Format respons lanjutan lihat [Proses Training Fine-tuning LLM](/learn/ai-basics/fine-tuning-training-process).
