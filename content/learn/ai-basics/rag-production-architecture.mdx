@@ -2,7 +2,7 @@
 title: "Arsitektur RAG: Retrieval-Augmented Generation"
 order: 22
 authors: ["admin"]
-excerpt: "Memahami arsitektur RAG: menggabungkan retrieval dari knowledge base dengan generative LLM."
+excerpt: "Arsitektur RAG: dasar, komponen, parameter retrieval (k, rerank), sumber jawaban, dan kegagalan umum."
 ---
 
 # Arsitektur RAG: Retrieval-Augmented Generation
@@ -55,6 +55,8 @@ const dbDocs = await prisma.article.findMany({
 });
 ```
 
+Simpan metadata penting (sumber, tanggal, judul) di tiap dokumen — ini yang nanti jadi "sources" saat menjawab.
+
 ### 2. Text Splitting
 
 ```typescript
@@ -69,13 +71,15 @@ const splitter = new RecursiveCharacterTextSplitter({
 const chunks = await splitter.splitDocuments(docs);
 ```
 
+Chunk terlalu besar → konteks melelahkan model dan kehilangan presisi; terlalu kecil → buang konteks yang dibutuhkan. Uji dengan kasus nyata (mis. FAQ dengan pertanyaan bahasa sehari-hari).
+
 ### 3. Embedding
 
 ```typescript
 import { OpenAIEmbeddings } from "@langchain/openai";
 
 const embeddings = new OpenAIEmbeddings({
-  model: "text-embedding-3-small", // $0.02/1M tokens
+  model: "text-embedding-3-small", // biaya per token lebih rendah
 });
 
 // Embed chunks
@@ -90,7 +94,7 @@ const vectors = await embeddings.embedDocuments(
 import { PineconeStore } from "@langchain/pinecone";
 
 const vectorStore = await PineconeStore.fromDocuments(chunks, embeddings, {
-  pineconeIndex: pinecone.index("web3ai-hub"),
+  pineconeIndex: pinecone.index("nama-index"),
   namespace: "learn",
 });
 ```
@@ -123,6 +127,29 @@ async function ask(question: string) {
 }
 ```
 
+## Parameter Retrieval yang Penting
+
+- **k (jumlah dokumen):** mulai kecil (mis. 3–5); naikkan jika jawaban sering "tidak ada informasi padahal sebenarnya ada".
+- **Re-ranking:** ambil lebih banyak kandidat (mis. 20), urutkan ulang dengan model/score lebih kuat, lalu pakai top 3–5 untuk LLM. Ini sering lebih efektif daripada sekadar menaikkan k.
+- **Filter metadata:** batasi ruang (mis. hanya artikel terbit, hanya bahasa Indonesia) agar hasil tidak bocor ke dokumen lama/salah topik.
+
+## Simulasi Ilustratif: Mengapa Re-ranking Bisa Menolong
+
+Ambil kebutuhan: jawab pertanyaan "apa batas stok minimal?" dari 20 kandidat.
+
+| Pendekatan | Dokumen relevan masuk ke konteks | Akibat |
+|-----------|----------------------------------|--------|
+| k=5 tanpa rerank | 2 dari 5 jawaban relevan | Jawaban sebagian/ kurang tepat |
+| k=20 + rerank, kirim top-4 | 4 dari 4 relevan | Jawaban lebih lengkap (biaya konteks naik) |
+
+Ilustrasi sederhana: `2/5 = 40%` relevansi di k=5; setelah rerank `4/4 = 100%` untuk kasus ini (bukan janji umum — tergantung data). Ini menjelaskan kenapa menaikkan k saja bisa mahal tanpa memastikan kualitas.
+
+## Sumbangsih Jawaban & Keterbatasan
+
+- Sajikan sumber (judul/link/tanggal) bila memungkinkan, terutama untuk informasi yang bisa berubah (harga, kebijakan).
+- Jika konteks tidak ada jawaban, model harus mengatakan itu — jangan mengisi dari pengetahuan umum.
+- Dokumen tertinggal waktu (mis. harga lama) perlu diberi tanggal/diarsipkan.
+
 ## RAG vs Fine-tuning
 
 | Aspek | RAG | Fine-tuning |
@@ -135,3 +162,7 @@ async function ask(question: string) {
 ## Latihan
 
 Buat pipeline RAG sederhana yang mengindeks 5 artikel blog dan bisa menjawab pertanyaan tentang kontennya.
+
+## Sumber dan Metode
+
+Contoh `2/5 = 40%` dan `4/4 = 100%` adalah ilustrasi kasus, bukan hasil pengukuran nyata. Untuk prinsip embeddings/chunking, lihat [Embeddings untuk RAG](/learn/ai-basics/rag-production-embeddings).

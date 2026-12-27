@@ -2,7 +2,7 @@
 title: "AI Agents dan Autonomous Systems"
 order: 6
 authors: ["admin"]
-excerpt: "Mengenal AI agents, autonomous systems, dan bagaimana mereka berinteraksi dengan Web3."
+excerpt: "Pengenalan AI agent dan sistem otonom: arsitektur, komponen, kapan layak dipakai untuk usaha kecil, dan batas aman serta pengawasan manusia."
 ---
 
 # AI Agents dan Autonomous Systems
@@ -30,6 +30,17 @@ Observation -> Reflection -> Next Action (loop)
 3. **Tools**: API, browser, code interpreter
 4. **Planning**: Chain-of-thought, ReAct, Tree of Thoughts
 
+## Simulasi Ilustratif: Satu Tugas, Dua Pendekatan
+
+Tugas: "Kirim konfirmasi pesanan ke pelanggan yang sudah bayar, lalu update status di spreadsheet."
+
+| Pendekatan | Cara kerja | Risiko utama |
+|-----------|-----------|-------------|
+| **Chatbot + template** | Pemicu otomatis kirim pesan tetap | Tidak bisa menilai kondisi khusus |
+| **AI agent** | Membaca status pesanan, memutuskan, lalu menulis ke spreadsheet | Salah baca data / menulis ke kolom salah |
+
+Kunci agar agent aman: **baca dulu (read-only), tulis hanya setelah keputusan jelas**, dan selalu ada pintu untuk manusia memastikan hasilnya.
+
 ## Framework AI Agent Populer
 
 | Framework | Bahasa | Fokus |
@@ -39,6 +50,10 @@ Observation -> Reflection -> Next Action (loop)
 | AutoGen | Python | Multi-agent conversations |
 | ElizaOS | TypeScript | Web3 AI agents |
 | Vercel AI SDK | TypeScript | Web AI apps |
+
+## Kapan Agent Layak Dipakai (vs Hanya Chatbot)?
+
+Gunakan agent bila pekerjaan punya: (1) urutan langkah yang bisa dipetakan, (2) data yang bisa dibaca otomatis, dan (3) hasil yang bisa dicek. Jika salah satu tidak ada, mulailah dari chatbot atau otomasi sederhana dulu.
 
 ## AI Agents x Web3
 
@@ -59,6 +74,13 @@ Kombinasi AI + blockchain membuka kemungkinan baru:
 - Voting delegation berdasarkan preferensi
 - Treasury management
 
+## Batas & Pengawasan (wajib)
+
+- **Jangan beri izin tulis penuh sejak awal.** Mulai dari mode baca saja, lalu tambahkan izin tulis secara bertahap.
+- **Pisahkan tindakan berisiko** (pembayaran, penghapusan data, komitmen publik) untuk diputuskan manusia.
+- **Catat setiap langkah** (input, keputusan, tindakan) supaya bisa ditelusuri saat ada keluhan.
+- **Sediakan tombol berhenti** yang bisa diakses orang di usaha Anda, bukan hanya developer.
+
 ## Masa Depan AI Agents
 
 - **Agent-to-Agent Communication**: AI agents berinteraksi satu sama lain
@@ -69,6 +91,16 @@ Kombinasi AI + blockchain membuka kemungkinan baru:
 ## Mulai Eksperimen
 
 1. Coba ChatGPT dengan Custom Instructions
-2. Eksplor LangChain atau Vercel AI SDK
-3. Build simple agent dengan tool calling
-4. Integrasikan dengan Web3 (wallet, smart contract)
+2. Eksplorasi alat agent/otomasi yang sesuai (mis. n8n/Make untuk alur berbasis pemicu)
+3. Build simple agent dengan tool calling untuk satu tugas kecil (mis. rangkum pesanan)
+4. Integrasikan dengan data internal Anda — bukan ke sistem yang tidak bisa dipantau
+
+## Checklist
+
+- [ ] Tugas terpilih punya urutan langkah, data terbaca, dan hasil yang bisa dicek.
+- [ ] Izin awal hanya read; tulis diaktifkan bertahap.
+- [ ] Ada log tindakan + jalur manusia untuk tindakan berisiko.
+
+## Sumber dan Metode
+
+Contoh "konfirmasi pesanan" adalah ilustrasi kasus, bukan hasil pengukuran. Rujukan umum arsitektur agent/tool calling: dokumentasi platform yang Anda pakai (mis. [Vercel AI SDK](https://sdk.vercel.ai/) dan [LangChain docs](https://python.langchain.com/docs/), diakses 27 Desember 2026). Lanjutkan ke [Human-in-the-Loop & Guardrails](/learn/ai-agents-praktis/04-human-in-the-loop-dan-guardrails).

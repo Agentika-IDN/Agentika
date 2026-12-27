@@ -2,7 +2,7 @@
 title: "Evaluasi Model Fine-tuned"
 order: 20
 authors: ["admin"]
-excerpt: "Cara mengukur kualitas model fine-tuned: metrics, benchmark, dan evaluasi manual."
+excerpt: "Cara mengukur kualitas model fine-tuned: loss/validation, rubrik human, set uji, red flags overfitting, dan A/B testing di produksi."
 ---
 
 # Evaluasi Model Fine-tuned
@@ -56,6 +56,16 @@ async function evaluateWithLLM(question: string, answer: string) {
 }
 ```
 
+## Contoh Rubrik Manual (Lebih Praktis untuk Kecil)
+
+| Aspek | Skor 1 | Skor 3 | Skor 5 |
+|-------|-------|-------|-------|
+| Akurasi fakta | Salah/fiktif | Sebagian benar | Sesuai sumber |
+| Format output | Tidak terkendali | Cukup rapi | Persis format |
+| Nada | Kaku/terlalu santai | Netral | Sesuai brand |
+
+Nilai akhir per aspek (bukan satu angka gabungan) supaya kelemahan tidak tersembunyi oleh rata-rata.
+
 ## Benchmark Process
 
 ### Step 1: Siapkan Test Set
@@ -64,6 +74,8 @@ async function evaluateWithLLM(question: string, answer: string) {
 # Pisahkan 10-20% data untuk testing (JANGAN pakai training data!)
 test_data = load_jsonl("test_data.jsonl")
 ```
+
+Pastikan test set memang tidak dipakai saat training. Jika tidak, skor terlihat bagus tapi tidak generalisasi.
 
 ### Step 2: Run Both Models
 
@@ -93,6 +105,20 @@ print(f"Fine-tuned avg score: {mean(ft_scores):.2f}")
 print(f"Improvement: {mean(ft_scores) - mean(base_scores):.2f}")
 ```
 
+## Simulasi Ilustratif: Baseline vs Fine-tuned
+
+Dari 40 pertanyaan uji (20 fakta katalog, 20 format/deskripsi):
+
+| Kelompok | Baseline benar | Fine-tuned benar |
+|----------|----------------|------------------|
+| Fakta | 14/20 | 17/20 |
+| Format | 12/20 | 19/20 |
+| **Total** | **26/40 (65%)** | **36/40 (90%)** |
+
+Cek: `14 + 12 = 26` ✓ dan `17 + 19 = 36` ✓; persentase `26/40 = 65%`, `36/40 = 90%` ✓.
+
+Pelajaran: perbaikan terbesar ada di **format** (12 → 19), sedangkan **fakta** naik lebih sedikit (14 → 17). Jadi fine-tuning membantu gaya/format, tetapi fakta tetap perlu sumber terverifikasi (RAG/data). Jangan perlakukan kenaikan total sebagai bukti semua aspek membaik.
+
 ## Red Flags
 
 - **Fine-tuned model lebih konsisten tapi kurang akurat** → Overfitting ke gaya
@@ -119,6 +145,12 @@ async function getResponse(question: string, userId: string) {
 }
 ```
 
+Pastikan pembagian A/B acak/stabil per pengguna (bukan bergantung urutan request), dan ukur metrik yang nyata (kesalahan yang dilaporkan pengguna, revisi staf, konversi), bukan hanya skor kelayakan.
+
 ## Latihan
 
 Buat evaluasi sederhana: siapkan 10 pertanyaan test, bandingkan base model vs fine-tuned model, dan hitung skor rata-rata.
+
+## Sumber dan Metode
+
+Angka simulasi `14+12 = 26` dan `17+19 = 36` (`26/40 = 65%`, `36/40 = 90%`) adalah latihan evaluasi, bukan hasil percobaan nyata. Untuk kerangka evaluasi model lebih umum, lihat [Evaluasi Model AI](/learn/ai-basics/evaluasi-model-ai).

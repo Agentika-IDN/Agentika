@@ -34,6 +34,40 @@ export default function KontakPage() {
               halo@agentika.web.id
             </a>
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Respons biasanya dalam 1–2 hari kerja (Senin–Jumat, di luar
+            hari libur). Untuk permintaan koreksi atau penghapusan data
+            pribadi, sebutkan halaman dan bagian yang dimaksud supaya
+            bisa ditindaklanjuti lebih cepat.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-semibold mb-2">Yang Bisa Anda Kirim</h2>
+          <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+            <li>
+              <strong>Koreksi konten:</strong> URL halaman, bagian yang
+              keliru, dan (bila ada) sumber yang mendukung.
+            </li>
+            <li>
+              <strong>Usulan tool/materi:</strong> kasus penggunaan dan
+              kendala yang ingin Anda bantu selesaikan.
+            </li>
+            <li>
+              <strong>Kerja sama:</strong> jenis pekerjaan, lingkup, dan
+              tenggat yang Anda butuhkan.
+            </li>
+            <li>
+              <strong>Privacy/data:</strong> permintaan akses, koreksi, atau
+              penghapusan data pribadi Anda.
+            </li>
+          </ul>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Sebaiknya jangan kirim data pribadi yang tidak perlu (mis.
+            nomor kartu, kata sandi, atau dokumen identitas). Untuk
+            halaman yang memang membutuhkan dokumen, kami akan menyebutkan
+            kanal dan alasan yang aman.
+          </p>
         </div>
 
         <div>

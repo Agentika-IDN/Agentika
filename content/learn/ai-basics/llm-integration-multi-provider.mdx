@@ -2,7 +2,7 @@
 title: "Multi-Provider LLM Architecture"
 order: 16
 authors: ["admin"]
-excerpt: "Arsitektur yang mendukung multiple LLM provider: abstraction layer, load balancing, dan unified interface."
+excerpt: "Arsitektur multi-provider LLM: lapisan abstraksi, strategi routing (termurah/tercepat/terbaik/fallback), config, dan pengujian fallback."
 ---
 
 # Multi-Provider LLM Architecture
@@ -128,6 +128,17 @@ class LLMRouter {
 }
 ```
 
+## Strategi Routing per Tugas (Contoh)
+
+| Tugas | Strategi | Alasan |
+|-------|----------|--------|
+| Klasifikasi sentimen/otomasi | cheapest | Akurasi kasar cukup, volume tinggi |
+| Chat layanan pelanggan | fastest | Pengalaman pengguna sensitif terhadap latency |
+| Kode/ analisis rumit | best | Kualitas lebih penting dari biaya |
+| Kunci utama (produksi) | fallback | Selalu ada cadangan kalau provider utama gagal |
+
+Contoh biaya (ilustratif): jika 60% permintaan diklasifikasikan sebagai "cheap" dan 40% "best", dan biaya rata-rata per permintaan masing-masing `Rp100` dan `Rp400`, maka rata-rata biaya = `(0,6 × 100) + (0,4 × 400) = 60 + 160 = Rp260` per permintaan ✓. Dengan 1.000 permintaan/hari: `1.000 × 260 = Rp260.000/hari` (simulasi, tanpa biaya infrastruktur).
+
 ## Unified Config
 
 ```yaml
@@ -158,6 +169,14 @@ routing:
     chat: fastest
 ```
 
+## Pengujian Fallback
+
+Buat test sengaja memutus koneksi provider utama dan verifikasi respons tetap berhasil dari provider cadangan, serta log yang jelas provider mana yang dipakai. Tanpa test ini, fallback biasanya baru "diketahui gagal" saat pelanggan kecewa.
+
 ## Latihan
 
 Implementasikan `LLMRouter` dengan 3 provider (OpenAI, Anthropic, Google). Buat test yang memverifikasi fallback bekerja ketika provider utama gagal.
+
+## Sumber dan Metode
+
+Contoh `(0,6 × 100) + (0,4 × 400) = 260` dan `1.000 × 260 = 260.000` adalah simulasi biaya ilustratif. Untuk prinsip evaluasi kualitas tiap provider, lihat [Evaluasi Model Fine-tuned](/learn/ai-basics/fine-tuning-evaluation).

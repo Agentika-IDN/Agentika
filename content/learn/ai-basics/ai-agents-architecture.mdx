@@ -2,7 +2,7 @@
 title: "Arsitektur AI Agent"
 order: 27
 authors: ["admin"]
-excerpt: "Memahami arsitektur AI Agent: komponen, loop, dan perbedaan dengan chatbot biasa."
+excerpt: "Arsitektur AI Agent: komponen, loop, perbedaan dengan chatbot, desain tool, guardrails, dan cara mengevaluasi."
 ---
 
 # Arsitektur AI Agent
@@ -78,6 +78,13 @@ async function agentLoop(goal: string, maxIterations = 10) {
 }
 ```
 
+## Desain Tool yang Aman (Penting)
+
+1. **Satu tool satu tindakan** dengan input jelas dan validasi (mis. `get_order_status(orderId)` — bukan `execute_anything`).
+2. **Izin minimal:** tool baca untuk analisis; tool tulis hanya untuk tindakan yang disetujui/dijalankan dengan pagar.
+3. **Hasil tool bisa salah/diambil dari sumber eksternal** → perlakukan sebagai data, bukan instruksi (jangan biarkan isi tool memberi perintah ke LLM).
+4. **Batas jumlah langkah & biaya:** max iterasi + batas token/kuota agar tidak loop/abusive.
+
 ## ReAct Pattern
 
 Reasoning + Acting — pola agent paling populer:
@@ -122,6 +129,18 @@ const result = await researchAgent.run(
 );
 ```
 
+Untuk topik yang menuntut kebenaran faktual, wajibkan sitasi/sumber dan tolak jawaban tanpa sumber.
+
+## Evaluasi & Monitoring Agent
+
+- **Ukur tugas, bukan percakapan:** kasus uji dengan hasil yang bisa dicek (mis. data order yang benar, summary memakai sumber benar).
+- **Catat:** jumlah langkah, tool yang dipakai, total token/biaya, dan kasus berhenti.
+- **Perhatikan loop:** jika agent sering mencapai batas iterasi, masalahnya biasanya tool/goal, bukan "meminta agent lebih pintar".
+
 ## Latihan
 
 Buat agent sederhana yang bisa: (1) menerima topik, (2) mencari informasi, (3) merangkum, dan (4) menyimpan hasil. Gunakan ReAct pattern.
+
+## Sumber dan Metode
+
+Contoh pola ReAct adalah ilustrasi alur kerja. Untuk batas aman dan pengawasan manusia, lihat [Human-in-the-Loop & Guardrails](/learn/ai-agents-praktis/04-human-in-the-loop-dan-guardrails) dan [Evaluasi Akurasi & Biaya Token AI Agent](/learn/ai-agents-praktis/05-evaluasi-dan-biaya-ai-agent).

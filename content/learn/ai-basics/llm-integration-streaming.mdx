@@ -2,19 +2,21 @@
 title: "Streaming Response dari LLM"
 order: 13
 authors: ["admin"]
-excerpt: "Mengimplementasikan streaming response untuk UX yang lebih baik saat menggunakan LLM API."
+excerpt: "Mengimplementasikan streaming response LLM: keuntungan UX, penanganan error, kontrol token, dan kapan sebaiknya tidak streaming."
 ---
 
 # Streaming Response dari LLM
 
-LLM membutuhkan waktu 1-30 detik untuk menghasilkan response. Tanpa streaming, user melihat loading spinner lalu teks muncul sekaligus. Dengan streaming, teks muncul token-by-token seperti mengetik — UX jauh lebih baik.
+LLM membutuhkan waktu untuk menghasilkan response. Tanpa streaming, user melihat loading spinner lalu teks muncul sekaligus. Dengan streaming, teks muncul token-by-token seperti mengetik — UX jauh lebih baik.
 
 ## Mengapa Streaming?
 
 - **Perceived latency lebih rendah** — user melihat progres
-- **Time to first token** ~1 detik vs 10-30 detik untuk full response
+- **Time to first token lebih cepat** — pengguna langsung tahu alur jalan
 - **User bisa mulai membaca** sebelum response selesai
-- **Standar industri** — semua chatbot modern menggunakan streaming
+- **Standar industri** — banyak chatbot modern menggunakan streaming
+
+Catatan: angka spesifik waktu (detik) sangat tergantung jaringan, model, dan panjang jawaban — anggap sebagai gambaran kualitas UX, bukan janji angka.
 
 ## Backend: Server-Sent Events (SSE)
 
@@ -138,6 +140,29 @@ import remarkGfm from "remark-gfm";
 4. **Handle error mid-stream** — tampilkan partial content dan pesan error
 5. **Token counting** — hitung token setelah stream selesai untuk billing
 
+## Simulasi Ilustratif: Waktu Terasa vs Biaya
+
+Stream biasanya mempercepat *rasa* respons, bukan otomatis mengurangi kerja model. Jika model menghasilkan jawaban yang sama panjang, jumlah token (dan biaya) bisa tetap terkait dengan panjang jawaban itu. Karena itu, batasi `max_tokens` bila jawaban tidak perlu panjang, dan simpan jawaban final untuk audit.
+
+Contoh sederhana: 200 permintaan dengan rata-rata 250 token output per permintaan → `200 × 250 = 50.000 token output` (simulasi volume; harga per token tergantung model/provider).
+
+## Kesalahan Umum
+
+- Tanpa timeout → stream menggantung dan pengguna retry berulang (biaya naik).
+- Tanpa tombol stop → pengguna tidak bisa membatalkan generasi panjang.
+- Output JSON tidak divalidasi setelah stream selesai → data aplikasi rusak.
+
+## Checklist
+
+- [ ] Ada timeout, penanganan error tengah aliran, dan opsi batal.
+- [ ] Jawaban final disimpan untuk audit.
+- [ ] Validasi format output dilakukan setelah stream selesai.
+- [ ] Token usage dicatat (bila tersedia) untuk kendali biaya.
+
 ## Latihan
 
 Buat endpoint `/api/summarize` yang menerima URL artikel dan streaming hasil ringkasan ke frontend. Gunakan Vercel AI SDK.
+
+## Sumber dan Metode
+
+Contoh `200 × 250 = 50.000 token output` adalah simulasi volume. Untuk dasar API, lihat [Dasar API LLM](/learn/ai-basics/llm-integration-api-basics); untuk kendali biaya, lihat [Optimasi Biaya LLM API](/learn/ai-basics/llm-integration-cost-optimization).

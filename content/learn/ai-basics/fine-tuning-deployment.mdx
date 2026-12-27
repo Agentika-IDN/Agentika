@@ -2,7 +2,7 @@
 title: "Deploy Model Fine-tuned ke Produksi"
 order: 21
 authors: ["admin"]
-excerpt: "Cara mendeploy model fine-tuned ke produksi: endpoint setup, monitoring, dan maintenance."
+excerpt: "Cara mendeploy model fine-tuned ke produksi: routing model, monitoring, versi & rollback, jadwal retraining, dan kendali biaya."
 ---
 
 # Deploy Model Fine-tuned ke Produksi
@@ -25,6 +25,8 @@ const completion = await openai.chat.completions.create({
   ],
 });
 ```
+
+> Ganti ID contoh dengan model fine-tuned milik Anda; jangan hard-code ID di banyak tempat — simpan di konfigurasi agar mudah diubah.
 
 ## Deployment Architecture
 
@@ -74,6 +76,8 @@ class ModelRouter {
 }
 ```
 
+Catatan: cek kualitas sederhana seperti di atas hanya filter dasar; untuk kualitas nyata gunakan rubrik evaluasi (lihat [Evaluasi Model Fine-tuned](/learn/ai-basics/fine-tuning-evaluation)) dan monitoring.
+
 ## Monitoring Produksi
 
 ```typescript
@@ -94,7 +98,9 @@ const ALERTS = {
 };
 ```
 
-## Versioning
+Tambahkan metrik yang relevan dengan bisnis: jumlah permintaan yang butuh eskalasi ke manusia, ketepatan jawaban (jika ada ground truth), dan biaya rata-rata per permintaan.
+
+## Versi & Rollback
 
 ```typescript
 // Simpan model version dan bisa rollback
@@ -112,6 +118,8 @@ function rollback(version: string) {
   console.log("Rolled back to", version);
 }
 ```
+
+Kriteria rollback sederhana: penurunan skor eval signifikan, kenaikan error rate di ambang alert, atau keluhan kualitas yang naik pada kelompok pengguna tertentu. Rollback sebaiknya bisa dilakukan dalam hitungan menit, bukan rekonstruksi manual.
 
 ## Retraining Schedule
 
@@ -145,6 +153,12 @@ async function trackFineTunedCost(model: string, usage: any) {
 }
 ```
 
+Simulasi: jika biaya base harian `Rp200.000` dan multiplier `1.5`, maka biaya fine-tuned estimasi `200.000 × 1,5 = Rp300.000/hari` ✓. Tetapkan budget harian dan alarm sebelum deploy, bukan setelah tagihan muncul.
+
 ## Latihan
 
 Desain deployment plan untuk fine-tuned chatbot: model routing, monitoring metrics, retraining schedule, dan rollback strategy.
+
+## Sumber dan Metode
+
+Contoh `200.000 × 1,5 = Rp300.000` adalah simulasi biaya ilustratif. Untuk kerangka evaluasi sebelum produksi, lihat [Evaluasi Model Fine-tuned](/learn/ai-basics/fine-tuning-evaluation).

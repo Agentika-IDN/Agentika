@@ -2,7 +2,7 @@
 title: "Proses Training Fine-tuning LLM"
 order: 19
 authors: ["admin"]
-excerpt: "Langkah-langkah melakukan fine-tuning LLM: dari dataset ke model yang sudah di-training."
+excerpt: "Langkah-langkah melakukan fine-tuning LLM: dari pengumpulan data bersih, format JSONL, hyperparameter, hingga evaluasi dan biaya."
 ---
 
 # Proses Training Fine-tuning LLM
@@ -12,6 +12,12 @@ Fine-tuning mengambil model pre-trained dan melatihnya lebih lanjut dengan data 
 ## Fine-tuning via OpenAI API
 
 ### 1. Upload Dataset
+
+Dataset JSONL untuk fine-tuning biasanya berisi pasangan `messages` (system/user/assistant) per baris. Contoh baris:
+
+```json
+{"messages": [{"role": "system", "content": "Kamu adalah asisten untuk katalog produk UMKM."}, {"role": "user", "content": "Berapa harga kemeja batik?"}, {"role": "assistant", "content": "Kemeja batik Rp185.000, tersedia ukuran S–XL."}]}
+```
 
 ```bash
 curl https://api.openai.com/v1/files \
@@ -55,11 +61,20 @@ curl https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/events \
 const completion = await openai.chat.completions.create({
   model: "ft:gpt-4o-mini-2024-07-18:org:custom-suffix:id", // Fine-tuned model ID
   messages: [
-    { role: "system", content: "Kamu adalah asisten Web3." },
-    { role: "user", content: "Apa itu gas fee?" },
+    { role: "system", content: "Kamu adalah asisten katalog UMKM." },
+    { role: "user", content: "Berapa harga kemeja batik?" },
   ],
 });
 ```
+
+## Menyiapkan Dataset yang Layak (Sebelum Training)
+
+- **Konsisten:** satu gaya jawaban, satu tingkat formalitas, satu format output.
+- **Bervariasi tapi realistis:** sertakan pertanyaan yang sebenarnya masuk (termasuk pertanyaan bahasa sehari-hari), bukan hanya kalimat rapi buatan sendiri.
+- **Bersih:** hapus duplikat, satuannya konsisten, dan PII (nama lengkap, nomor HP, alamat) disamarkan/dihapus.
+- **Cukup banyak, tapi tidak berlebihan:** mulai dari 100–500 contoh; jumlah sangat kecil biasanya tidak cukup untuk perubahan perilaku signifikan.
+
+Contoh sederhana: 200 contoh Q&A katalog, masing-masing ±500 token → sekitar `200 × 500 = 100.000 token` data latih (bukan biaya, hanya perkiraan ukuran input).
 
 ## Hyperparameters
 
@@ -112,6 +127,19 @@ OpenAI GPT-4o-mini fine-tuning:
 Contoh: 100 contoh × 500 tokens = 50K tokens
 Training cost: ~$0.15 (sangat murah!)
 ```
+
+Simulasi biaya training (ilustratif): `100 × 500 = 50.000 token`; pada harga training `3.00 / 1.000.000 token` → `50.000 × 3.00 / 1.000.000 = 0,15` dolar ✓. Biaya inference tetap terpisah dan bergantung jumlah pemakaian harian.
+
+## Evaluasi Setelah Training
+
+Jangan menilai hanya dengan "terlihat bagus". Pakai set uji yang belum dipakai saat training:
+
+1. **Uji 20–50 pertanyaan** yang representatif (termasuk yang sulit/abnormal).
+2. **Rubrik sederhana:** akurasi informasi, kepatuhan format, konsistensi nada (skor 1–5 per aspek).
+3. **Bandingkan** model fine-tuned vs base model pada prompt yang sama.
+4. **Periksa kasus gagal:** apakah kelalaiannya hal faktual (harga/ketersediaan) atau hanya gaya?
+
+Jika fine-tuning tidak mengunggul base model pada rubrik, solusi yang lebih murah biasanya prompt engineering atau RAG.
 
 ## Latihan
 

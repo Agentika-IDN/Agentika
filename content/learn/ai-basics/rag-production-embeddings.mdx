@@ -2,7 +2,7 @@
 title: "Embeddings untuk RAG"
 order: 23
 authors: ["admin"]
-excerpt: "Memahami text embeddings: apa itu, bagaimana cara kerjanya, dan cara memilih model embedding."
+excerpt: "Memahami text embeddings: cara kerja, pemilihan model, chunking sebelum embedding, dan pemantauan kualitas retrieval."
 ---
 
 # Embeddings untuk RAG
@@ -66,6 +66,12 @@ async function embedBatch(texts: string[]): Promise<number[][]> {
 }
 ```
 
+## Chunking Sebelum Embed (Praktis)
+
+Jangan embed dokumen panjang sekaligus: potong bagian yang maknanya utuh, biasanya 400–800 kata dengan overlap kecil (mis. 50–100 kata) supaya konteks di batas potongan tidak terputus.
+
+Contoh ilustratif: dokumen 6.000 kata, chunk 600 kata, overlap 100 kata → kira-kira `6.000 / 600 = 10` potongan awal (overlap menambah sedikit). Simpan metadata tiap chunk (sumber, judul, tanggal) supaya jawaban bisa menyebutkan sumbernya.
+
 ## Similarity Search
 
 ```typescript
@@ -117,6 +123,24 @@ const response = await openai.embeddings.create({
 // Hasilnya tetap berkualitas tinggi untuk Bahasa Indonesia
 ```
 
+## Evaluasi Retrieval (Bukan Hanya "Ternyata Bagus")
+
+Ukur apakah chunk yang relevan benar-benar muncul di top-k:
+
+- **Recall@k:** dari jumlah chunk yang relevan, berapa yang masuk dalam top-k. Contoh: jika ada 4 chunk relevan dan 3 masuk top-5 → recall@5 = `3/4 = 75%`.
+- **Kualitas hasil:** cek apakah jawaban memakai chunk yang benar (jangan hanya skor kemiripan tinggi).
+- **Uji kasus batas:** pertanyaan dengan istilah bahasa sehari-hari vs istilah formal.
+
+## Kesalahan Umum
+
+- Chunk terlalu besar/pecah tanpa konteks → hasil campur aduk.
+- Tanpa metadata/sumber → jawaban tidak bisa diverifikasi.
+- Membandingkan model embedding berbeda tanpa evaluasi sendiri.
+
 ## Latihan
 
 Embed 10 pertanyaan tentang blockchain dan visualisasikan similarity matrix-nya. Pertanyaan mana yang paling mirip?
+
+## Sumber dan Metode
+
+Contoh `6.000 / 600 = 10 potongan` dan recall `3/4 = 75%` adalah simulasi ilustratif. Rujukan dokumen model embedding untuk dimensi/batas terbaru, dan lihat [Riset Dokumen Panjang & NotebookLM](/learn/multimodal-dan-reasoning-ai/02-riset-dokumen-panjang-dan-notebooklm) untuk pola membaca dokumen panjang.

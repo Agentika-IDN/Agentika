@@ -2,7 +2,7 @@
 title: "Prompt Design Patterns untuk Aplikasi"
 order: 12
 authors: ["admin"]
-excerpt: "Teknik merancang prompt yang efektif untuk integrasi LLM dalam aplikasi produksi."
+excerpt: "Pola desain prompt untuk aplikasi produksi: system prompt, few-shot, chain-of-thought, structured output, template, dan guardrails."
 ---
 
 # Prompt Design Patterns
@@ -62,6 +62,8 @@ Jawab dengan format:
 **Jawaban**: ...`;
 ```
 
+Catatan: untuk tugas yang butuh akurasi fakta, jangan mengandalkan "reasoning" saja — tetap sediakan konteks/ sumber yang bisa diverifikasi.
+
 ## Structured Output Pattern
 
 Paksa output dalam format tertentu:
@@ -81,6 +83,8 @@ Format output:
 
 Kembalikan HANYA JSON, tanpa penjelasan tambahan.`;
 ```
+
+Selalu tambahkan validasi di kode (mis. parse JSON dan cek field wajib) karena model bisa menyertakan teks tambahan.
 
 ## Template Variables Pattern
 
@@ -102,6 +106,8 @@ const prompt = buildPrompt(template, {
 });
 ```
 
+Manfaat: template bisa diuji ulang dan di-version tanpa menyentuh data tiap permintaan.
+
 ## Guardrails Pattern
 
 Tambahkan batasan eksplisit:
@@ -119,6 +125,8 @@ Konteks yang tersedia:
 ` + context;
 ```
 
+Guardrails di prompt membantu, tetapi tetap perlu validasi di aplikasi (mis. cek harga/stok dari sistem, bukan dari jawaban model).
+
 ## Best Practices
 
 1. **Pisahkan system prompt** dari user input (jangan gabung)
@@ -127,6 +135,18 @@ Konteks yang tersedia:
 4. **Version control prompt** — track perubahan seperti kode
 5. **Monitor quality** — buat metrik evaluasi output
 
+## Checklist Prompt Siap Produksi
+
+- [ ] Ada aturan jelas: persona, bahasa, panjang, batasan.
+- [ ] Ada contoh (few-shot) untuk tugas rumit.
+- [ ] Format output bisa divalidasi otomatis.
+- [ ] Ada jalur "jawab sopan bila tidak tahu" dan eskalasi.
+- [ ] Sudah diuji pada input aneh: kosong, panjang, bahasa campuran, prompt injection.
+
 ## Latihan
 
 Buat system prompt dan few-shot examples untuk chatbot yang menjawab pertanyaan tentang airdrop crypto. Pastikan ada guardrails untuk mencegah nasihat investasi.
+
+## Sumber dan Metode
+
+Pola ini adalah praktik umum desain prompt; detail parameter bervariasi antar provider. Untuk evaluasi hasil, lihat [Evaluasi Model AI](/learn/ai-basics/evaluasi-model-ai).
