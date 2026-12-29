@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { getAllFilesMetadata } from "@/lib/mdx"
 import { getPublishedBlogPosts } from "@/lib/blog"
+import { aiTools, isToolContentFilled } from "@/lib/ai-tools"
 import { env } from "@/lib/env"
 
 const baseUrl = env.NEXT_PUBLIC_APP_URL ?? "https://www.agentika.web.id"
@@ -16,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/blog", priority: 0.9 },
     { path: "/learn", priority: 0.9 },
     { path: "/learn-paths", priority: 0.85 },
+    { path: "/ai-tools", priority: 0.8 },
     { path: "/faq", priority: 0.8 },
     { path: "/tentang", priority: 0.6 },
     { path: "/penulis/abraham-yusuf", priority: 0.5 },
@@ -55,11 +57,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
+  const toolRoutes: MetadataRoute.Sitemap = aiTools
+    .filter(isToolContentFilled)
+    .map((tool) => ({
+      url: `${baseUrl}/ai-tools/${tool.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }))
+
   return [
     ...staticRoutes,
     ...blogRoutes,
     ...learnRoutes,
     ...learnPathRoutes,
+    ...toolRoutes,
   ]
 }
 
