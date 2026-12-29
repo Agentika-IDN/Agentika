@@ -14,7 +14,9 @@ import { env } from "@/lib/env"
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return aiTools.map((tool) => ({ slug: tool.slug }))
+  return aiTools
+    .filter(isToolContentFilled)
+    .map((tool) => ({ slug: tool.slug }))
 }
 
 export async function generateMetadata({
@@ -29,8 +31,7 @@ export async function generateMetadata({
     title: `${tool.name} - ${tool.tagline}`,
     description: tool.description,
     alternates: { canonical: `/ai-tools/${tool.slug}` },
-    // Nonaktifkan indeksasi halaman direktori tipis selama peninjauan AdSense
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
   }
 }
 
@@ -41,7 +42,7 @@ export default async function ToolDetailPage({
 }) {
   const { slug } = await params
   const tool = getToolBySlug(slug)
-  if (!tool) notFound()
+  if (!tool || !isToolContentFilled(tool)) notFound()
 
   const alternatives = getToolsByCategory(tool.category)
     .filter((t) => t.slug !== tool.slug)

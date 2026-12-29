@@ -4,10 +4,13 @@ import { CardContent, CardDescription, CardHeader, CardTitle } from '@/component
 import { aiTools, getAllCategories, getFeaturedTools } from '@/lib/ai-tools'
 import { ToolsFilter } from '@/components/ai-tools/ToolsFilter'
 
-export const metadata: Metadata = {
-  title: 'AI Tools Directory',
-  description: 'Direktori 110 AI tools untuk konten, produktivitas, dan bisnis dalam 5 kategori: Writing, Coding, Image, Video, dan Audio.',
-  alternates: { canonical: '/ai-tools' },
+export async function generateMetadata(): Promise<Metadata> {
+  const categories = getAllCategories()
+  return {
+    title: 'AI Tools Directory',
+    description: `Direktori ${aiTools.length} AI tools untuk konten, produktivitas, dan bisnis online dalam ${categories.length} kategori: Writing, Coding, Image, Video, Audio, dan lainnya.`,
+    alternates: { canonical: '/ai-tools' },
+  }
 }
 
 export default function AiToolsPage() {
