@@ -34,11 +34,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      "en-US": `${APP_URL}/en`,
-      "id-ID": `${APP_URL}/id`,
-      "x-default": APP_URL,
-    },
   },
 }
 
@@ -58,7 +53,6 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://og-images.pearlanalytics.ai" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
@@ -73,17 +67,17 @@ export default async function RootLayout({
             {children}
           </ThemeProvider>
         </Providers>
+        {/* Skrip third-party dimuat malas (setelah window load + idle):
+            baseline CWV 11 Nov 2026 — AdSense ~167 KiB dan GTM ~75 KiB
+            tercatat sebagai unused JavaScript saat load. Kode tetap dimuat
+            (bukan dihapus) supaya verifikasi situs AdSense yang sedang
+            berjalan tidak terganggu; slot iklan tetap dikendalikan
+            adsense.json (globallyEnabled + slotId). */}
+        <LazyThirdPartyScripts
+          adsenseClientId={adSettings.clientId || undefined}
+          gaId={GA_ID}
+        />
       </body>
-      {/* Skrip third-party dimuat malas (setelah window load + idle):
-          baseline CWV 11 Nov 2026 — AdSense ~167 KiB dan GTM ~75 KiB
-          tercatat sebagai unused JavaScript saat load. Kode tetap dimuat
-          (bukan dihapus) supaya verifikasi situs AdSense yang sedang
-          berjalan tidak terganggu; slot iklan tetap dikendalikan
-          adsense.json (globallyEnabled + slotId). */}
-      <LazyThirdPartyScripts
-        adsenseClientId={adSettings.clientId || undefined}
-        gaId={GA_ID}
-      />
     </html>
   )
 }

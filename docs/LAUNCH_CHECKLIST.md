@@ -1,12 +1,13 @@
 # Launch Checklist — AGENTIKA
 
 > Checklist sebelum dan sesudah deploy ke production
-> (Cloudflare Workers). Terakhir diperbarui: 9 Nov 2026.
+> (Cloudflare Workers). Terakhir diperbarui: 31 Desember 2026.
 
 ## 1. Gate kode
 
 - [ ] `npm run typecheck` lolos
-- [ ] `npm run test` lolos (23 unit test)
+- [ ] `npm run prebuild` lolos (regenerasi `search-index.json` + `content-bundle.generated.ts`)
+- [ ] `npm run test` lolos (semua unit test di `tests/**/*.test.ts`)
 - [ ] `npm run lint` lolos
 - [ ] `npm run build` lolos
 
@@ -22,6 +23,8 @@
 ## 3. Domain dan DNS
 
 - [ ] Zona `agentika.web.id` status active di Cloudflare
+- [ ] Always Use HTTPS aktif (`on`) dan Minimum TLS Version `1.2`
+- [ ] `workers_dev: false` pada `wrangler.production.jsonc`
 - [ ] Apex `agentika.web.id` redirect 308 → `https://www.agentika.web.id`
       (Redirect Rule `apex-ke-www` aktif)
 - [ ] Custom domain `www` + apex terpasang di Worker `agentika`
