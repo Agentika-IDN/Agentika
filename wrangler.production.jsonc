@@ -47,7 +47,7 @@
     "PROMPT_GENERATOR_ENABLED": "true",
     "UPSTASH_REDIS_REST_URL": "https://optimal-cub-129008.upstash.io"
   },
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [
     {
       "pattern": "www.agentika.web.id",

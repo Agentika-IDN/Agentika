@@ -5,7 +5,7 @@
 > Setiap fase menghasilkan versi yang *shippable* dan dapat menghasilkan traffic/revenue.
 >
 > Live: [agentika.web.id](https://www.agentika.web.id) · Stack: Next.js 16 + React 19 + TypeScript + Tailwind v4, konten MDX, deploy Cloudflare Workers.
-> Diperbarui: 29 Desember 2026.
+> Diperbarui: 31 Desember 2026.
 
 ---
 
@@ -21,20 +21,20 @@
 
 ---
 
-## 📍 Posisi Saat Ini (Oktober 2026)
+## 📍 Posisi Saat Ini (Desember 2026)
 
-Situs sudah **live dan fungsional**. Fondasi teknis selesai; fokus berikutnya adalah
-**konten, monetisasi, dan fitur AI** — bukan pembangunan ulang platform.
+Situs sudah **live dan fungsional**. Fondasi teknis, konten inti, dan endpoint AI dasar sudah terpasang di produksi; fokus berikutnya adalah
+**konsistensi konten, optimasi SEO/CWV, aktivasi monetisasi penuh, dan pengalaman AI**.
 
 | Area | Status |
 |------|--------|
 | Blog (81 artikel ID terbit, MDX, URL flat /blog/slug, hashtag, SEO) | ✅ |
 | Learn — 63 lesson di 7 track (ai-basics 32, ai-agents-praktis 6, dan empat track 5) plus 6 learning path | ✅ |
 | AI Tools Directory (113 tools, 8 kategori, filter, halaman detail, dan bandingkan) | ✅ |
-| FAQ, newsletter, mobile nav, dark mode | ✅ |
+| FAQ, newsletter (Resend), mobile nav, dark mode | ✅ |
 | Search hashtag (/search) — via menu hamburger | ✅ |
-| AdSense (konfigurasi ada, aktivasi belum penuh) | 🔄 |
-| AI features (SDK terinstal, API belum dibangun) | 📋 |
+| AdSense (`ads.txt`, CSP & trust pages sudah live; menunggu persetujuan penuh/slot aktif) | 🔄 |
+| AI features (`/api/learn-chat`, `/api/ai-writer`, `/api/prompt-generator` aktif via Workers AI + Upstash rate limit) | 🔄 |
 
 ---
 
@@ -109,17 +109,16 @@ Situs sudah **live dan fungsional**. Fondasi teknis selesai; fokus berikutnya ad
 
 ## Phase 4 — AI Features 📋 (Q1–Q2 2027)
 
-> **Goal:** Manfaatkan SDK AI yang sudah terinstal untuk pengalaman personal.
+> **Goal:** Maksimalkan fitur AI berbasis Cloudflare Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`) yang sudah terpasang di produksi.
 
-SDK sudah tersedia: OpenAI, Anthropic, Google, Vercel AI SDK (multi-provider).
-API key dikonfigurasi via environment variables.
+Endpoint API (`/api/learn-chat`, `/api/ai-writer`, `/api/prompt-generator`) dan variabel produksi (`AI_CHAT_ENABLED`, `AI_WRITER_ENABLED`, `PROMPT_GENERATOR_ENABLED`) sudah aktif dengan rate limit Upstash Redis.
 
-- 📋 **AI Chat Sidebar di Learn** — tanya jawab dengan konteks halaman yang sedang dibaca (streaming)
-- 📋 **AI Writer** — generate draft artikel dari topik (mendukung PRD konten Phase 1)
-- 📋 **Template Prompt Generator** — user isi kebutuhan usaha → dapat prompt siap pakai
-- 📋 Rate limiting & guardrail biaya per fitur
+- 🔄 **AI Chat Sidebar di Learn** — endpoint aktif; evaluasi kualitas & UX lanjutan
+- 🔄 **AI Writer** — endpoint aktif; integrasi alur editorial lanjutan
+- 🔄 **Template Prompt Generator** — endpoint aktif; perluas template per industri UMKM
+- 🔄 Rate limiting & guardrail biaya per fitur (Upstash Redis)
 
-**Deliverable:** 3 fitur AI live dengan kontrol biaya. 🤖
+**Deliverable:** 3 fitur AI stabil dan terpantau biayanya. 🤖
 
 ---
 

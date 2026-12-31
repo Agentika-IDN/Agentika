@@ -32,18 +32,14 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
   {
-    key: "X-XSS-Protection",
-    value: "1; mode=block",
-  },
-  {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://giscus.app",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://og-images.pearlanalytics.ai https://*.amazonaws.com https://images.unsplash.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.google.com",
-      "connect-src 'self' https://api.coingecko.com wss: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.googlesyndication.com",
+      "img-src 'self' data: blob: https://*.amazonaws.com https://images.unsplash.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.google.com",
+      "connect-src 'self' wss: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.googlesyndication.com",
       "frame-src 'self' https://www.youtube.com https://www.googletagmanager.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://giscus.app",
       "frame-ancestors 'none'",
     ].join("; "),
@@ -74,7 +70,6 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     dangerouslyAllowSVG: false,
     remotePatterns: [
-      { protocol: "https", hostname: "og-images.pearlanalytics.ai" },
       { protocol: "https", hostname: "**.amazonaws.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
@@ -90,16 +85,6 @@ const nextConfig: NextConfig = {
     ]
   },
   
-  // Ensure proper handling of API routes
-  async rewrites() {
-    return [
-      {
-        source: "/api/newsletter/subscribe",
-        destination: "/api/newsletter/subscribe",
-      },
-    ]
-  },
-
   // Blog flat URLs: 301 redirect legacy /blog/<category>/<slug> to /blog/<slug>.
   // Disk folders under content/blog/ remain for organization; public URLs are flat.
   // Learn URLs: 301 redirect legacy /<category>/<slug> (pre-/learn/ prefix, 404 in GSC)
@@ -136,10 +121,13 @@ const nextConfig: NextConfig = {
       { source: "/blog/prompt-engineering/50-template-prompt-engineering-umkm", destination: "/blog/template-prompt-copywriting-produk-umkm" },
     ]
     const learnTrackIndexes = [
+      "ai-agents-praktis",
       "ai-automation",
       "ai-basics",
+      "multimodal-dan-reasoning-ai",
       "no-code-tools",
       "prompt-engineering-umkm",
+      "vibe-coding-umkm",
     ]
     const legacyCategories = [
       "ai-tools",

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Learning Paths — Urutan Belajar UMKM",
   description:
     "Belajar lewat urutan: operasional pesanan, keuangan kecil, pelatihan staf, konten & promosi, dan dasar AI.",
+  alternates: { canonical: "/learn-paths" },
 }
 
 export default function LearnPathsIndex() {
@@ -34,7 +35,11 @@ export default function LearnPathsIndex() {
         ))}
       </ul>
       <p className="mt-8 text-sm text-muted-foreground">
-        Mulai dari [LP-5 Dasar AI](/learn-paths/05-dasar-ai-onboarding) atau lihat{" "}
+        Mulai dari{" "}
+        <Link href="/learn-paths/05-dasar-ai-onboarding" className="underline">
+          LP-5 Dasar AI
+        </Link>{" "}
+        atau lihat{" "}
         <Link href="/learn" className="underline">
           semua pelajaran
         </Link>

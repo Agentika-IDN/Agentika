@@ -31,7 +31,7 @@ Database biasa (PostgreSQL, MongoDB) tidak optimal untuk similarity search pada 
 
 ## pgvector (Recommended untuk Mulai)
 
-Karena web3ai-hub sudah pakai PostgreSQL, pgvector paling mudah:
+Jika aplikasi sudah memakai PostgreSQL, `pgvector` adalah opsi paling praktis tanpa infrastruktur baru:
 
 ```sql
 -- Install extension
@@ -82,14 +82,14 @@ const results = await prisma.$queryRaw`
 import { Pinecone } from "@pinecone-database/pinecone";
 
 const pinecone = new Pinecone();
-const index = pinecone.index("web3ai-hub");
+const index = pinecone.index("agentika-docs");
 
 // Upsert vectors
 await index.upsert([
   {
     id: "article-123",
     values: embeddingVector,
-    metadata: { title: "Apa itu DeFi?", category: "web3" },
+    metadata: { title: "Otomatisasi Balas Chat WA Bisnis", category: "automation" },
   },
 ]);
 
